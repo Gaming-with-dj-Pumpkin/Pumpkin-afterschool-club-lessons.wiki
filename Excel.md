@@ -598,3 +598,406 @@ There we go! The function recognised the pattern and filled in the formulas for 
 
 Adding headers helped the function to understand the relationship between the data.
 
+# Excel Move Cells
+
+Moving Cells
+There are two ways to move cells: Drag and drop or by copy and paste.
+
+Drag and Drop
+Let's start by typing or copying some values that we can work with:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/d04b4540-55c1-45d6-8ada-87e206bcbc05)
+
+
+Next, start by marking the area A1:B4:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/7f8218ac-1e3d-4b78-8c01-21ad4517d68e)
+
+
+You can drag and drop the range by pressing and holding the left mouse button on the border. The mouse cursor will change to the move symbol when you hover over the border.
+
+Drag and drop it when you see the symbol.
+
+Move the range to B2:C5 as shown in the picture:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/b68231a3-3078-44eb-bb0f-f2bca6e5980e)
+
+
+Great! Now you have created more space, so that we have room for more data.
+
+Note: It is important to give context to the data, making the spreadsheet easy to understand. This can be done by adding text which explains the data.
+
+Let's go ahead and give the data more context. Type or copy the following values:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/383be126-4720-4482-9285-8b8f3bd6b7d0)
+
+
+Yes, that is right, we are looking at Pokemons! Giving context to the data is always helpful.
+
+Next, lets see how we can move data by using cut and paste.
+
+Cut and Paste
+Ranges can be moved by cutting and pasting values from one place to another.
+
+Tip: You can cut using the hotkey CTRL+X and paste by CTRL+V. This saves you time.
+
+Mark the range A1:C5
+
+Right click the marked area, and click on the "Cut" command, which has scissors as its icon:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/fbd0b1cc-6868-41ae-8740-96330e19016d)
+
+
+Cutting makes the range white-grey with dotted borders. This indicates that the range is cutted and ready for pasting.
+
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/76b1905e-8a82-405b-87ae-b094d72557d1)
+
+
+Right click the paste destination B6 and left click the paste icon.
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/4882b151-a4e0-46ca-9708-724350231d7b)
+
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/d04d9940-8830-45bb-b127-a253031d0153)
+
+
+You have successfully cutted and pasted the range from A1:C5 to B6:D10.
+
+Copy and paste
+Copy and paste works in the same way as cut and paste. The difference is that it does not remove the original cells.
+
+Let's copy the cells back from B6:D10 to A1:C5.
+
+Tip: You can copy using the hotkey CTRL+C and paste by CTRL+V. This saves you time. Try it!
+
+Mark the range B6:D10.
+
+Right click the marked area, and click on the "Copy" command which has two papers as its icon.
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/64859bd8-00ea-46ca-861e-4c79bba3afa9)
+
+
+Copying gives the range a dotted green border. This indicates that the range is copied and ready for pasting.
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/2b141a55-2c16-45b0-92c8-1963b51e3c69)
+
+
+Right click the paste destination A1 and left click the paste icon:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/aad23d51-3eb5-4634-97a5-04e839f80ab6)
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/e411adfa-9960-4e07-af8e-07b213d524d3)
+
+The difference between cutting and copying, is that cutting removes the originals, while copying leaves the originals.
+
+Next, let's delete the original data and keep the data in the A1:C5 range.
+
+Delete Data
+Select the original cells and remove them by pressing the "Delete" button on the keyboard:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/bd07a7f8-1721-48b2-a193-ba668eac90c6)
+
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/3f9fd111-3760-4941-bf7c-52d4c5904a55)
+
+
+# Excel Add Cells
+
+Adding New Columns
+Columns can be added and deleted. You access the menu by right clicking the column letter. New columns are added to the same place you clicked.
+
+Let's try to create a new column B.
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/d75a318d-6e44-4d91-be48-e2aca8442bc2)
+
+
+Right click on the column and select "Insert Columns":
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/977fbe42-805e-45ae-b3a7-8eb7fa236131)
+
+And a new column is created:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/b7466be7-1268-4e77-b4c6-31a0e9abfbc0)
+
+
+Next, we need to get some Pokémon trainers in there. Type or copy the following data in the new column B:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/66e22d0e-bb12-4d8c-91ff-2cf78af9cead)
+
+
+Adding New Rows
+Rows can also be added and deleted. You access the menu by right clicking the row number. New rows are added to the same place you clicked.
+
+Let's try to create a new row 4.
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/132d562c-2819-4dfb-8ac9-67b6f470f4b4)
+
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/5ce747f1-0545-4a48-ab5e-6acb76b910c0)
+
+
+We forgot to add Iva's Pokemon, Marowak. Lets add his data to the new row 4, by typing or copying the following values:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/5bbe6766-f80f-4826-afbf-d5f31f62e783)
+
+# Excel Delete Cells
+
+Delete Cells
+Cells can be deleted by selecting them, and pressing the delete button.
+
+Note: The delete function will not delete the formatting of the cell, just the value inside of it.
+
+Let's have a look at three examples.
+
+Example 1
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/53ebd4fc-eae6-4c56-b755-e6c597a3aadd)
+
+
+Pressing the delete button:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/af56c119-44ac-4b27-8feb-e306a51842c8)
+
+Example 2
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/07de8df7-1734-4c2d-b57a-636f9ad4e92c)
+
+
+Pressing the delete button:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/f8a0fa4a-e156-4888-9189-869d82530db3)
+
+
+Example 3
+With formatting:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/5a30c1ee-fc4a-4732-8b80-ffe6ae129c93)
+
+Pressing the delete button:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/aabb9e29-681c-43a1-a466-0da383083158)
+
+Note that it only deletes the value in the cells, and not the formatting (the color).
+
+Note: You will learn more about formatting, and how to style cells in a later chapter.
+
+# Excel Undo and Redo
+
+Undo
+The Undo function lets you reverse an action.
+
+Undo is helpful if you regret an action and want to go back to how it was before.
+
+Examples of use
+
+Undo deleting a formula
+Undo adding a column
+Undo removing a row
+Note: You cannot Undo things that you do in the File Menu, such as deleting a sheet, saving a spreadsheet or changing the options. The thumb rule is that you can Undo things you do in your sheet.
+
+There are two ways to access the Undo command.
+
+1) Pressing the Undo button in the Ribbon:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/86756080-909d-4ffc-b77c-3bae62017f85)
+
+2) Using the keyboard shortcut CTRL + Z / Command + Z
+
+Let's have a look at an example:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/481fa0ac-b70b-4e00-8bda-7088d879da45)
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/e0342eae-d21b-415a-b3a1-66b0892ea240)
+
+
+Note: It is recommended to practice using the keyboard shortcut. It saves you time!
+
+Redo
+The Redo function has the opposite effect as Undo, it reverses the Undo action.
+
+Redo is helpful if you regret using Undo.
+
+Note: The Redo command is only available if you have used Undo.
+
+There are two ways to access the Redo command.
+
+1) Pressing the Redo button in the Ribbon:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/89030456-a4fe-457e-b446-0b0a4df53c48)
+
+
+2) Using the keyboard shortcut CTRL + Y / Command + Y
+
+Tip: Practice for yourself to get familiar with Undo and Redo.
+
+# Excel Formulas
+
+Formulas
+A formula in Excel is used to do mathematical calculations. Formulas always start with the equal sign (=) typed in the cell, followed by your calculation.
+
+Formulas can be used for calculations such as:
+
+* `=1+1`
+* `=2*2`
+* `=4/2=2`
+It can also be used to calculate values using cells as input.
+
+Let's have a look at an example.
+
+Type or copy the following values:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/9609344b-24f1-4749-8824-5a8f86d5618e)
+
+
+Now we want to do a calculation with those values.
+
+Step by step:
+
+1. Select C1 and type (=)
+1. Left click A1
+1. Type (+)
+1. Left click A2
+1. Press enter
+
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/88145182-0777-4302-aa4a-f0f0d986ae0b)
+
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/54e00a1e-7495-42fe-994d-2a9243889d08)
+
+
+You got it! You have successfully calculated A1(2) + A2(4) = C1(6).
+
+Note: Using cells to make calculations is an important part of Excel and you will use this alot as you learn.
+
+Lets change from addition to multiplication, by replacing the (+) with a (*). It should now be =A1*A2, press enter to see what happens.
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/e4dbb2ec-a9c0-4031-9742-8b590ff45831)
+
+
+You got C1(8), right? Well done!
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/e77e70ec-fb69-4fc3-ab86-15c73ac9fd52)
+
+Excel is great in this way. It allows you to add values to cells and make you do calculations on them.
+
+Now, try to change the multiplication (*) to subtraction (-) and dividing (/).
+
+Delete all values in the sheet after you have tried the different combinations.
+
+Let's add new data for the next example, where we will help the Pokemon trainers to count their Pokeballs.
+
+Type or copy the following values:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/6c7ac781-5d24-49fb-a1f1-8c5819852600)
+
+
+The data explained:
+
+Column A: Pokemon Trainers
+Row 1: Types of Pokeballs
+Range B2:D4: Amount of Pokeballs, Great balls and Ultra balls
+Note: It is important to practice reading data to understand its context. In this example you should focus on the trainers and their Pokeballs, which have three different types: Pokeball, Great ball and Ultra ball.
+
+Let's help Iva to count her Pokeballs. You find Iva in A2(Iva). The values in row 2 B2(2), C2(3), D2(1) belong to her.
+
+Count the Pokeballs, step by step:
+
+1. Select cell E2 and type (=)
+1. Left click B2
+1. Type (+)
+1. Left click C2
+1. Type (+)
+1. Left click D2
+1. Hit enter
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/0b805e27-5e46-4d23-ade3-6dbc3f0c7a41)
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/0b0eac2c-b788-4ece-abc4-5e66288ebab2)
+
+Did you get the value E2(6)? Good job! You have helped Iva to count her Pokeballs.
+
+Now, let's help Liam and Adora with counting theirs.
+
+Do you remember the [fill function](https://www.w3schools.com/excel/excel_filling.php) that we learned about earlier? It can be used to continue calculations sidewards, downwards and upwards. Let's try it!
+
+Lets use the fill function to continue the formula, step by step:
+
+Select E2
+Fill E2:E4
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/e319724f-c28c-4f7d-bcaf-1b54873b0e17)
+
+
+That is cool, right? The fill function continued the calculation that you used for Iva and was able to understand that you wanted to count the cells in the next rows as well.
+
+Now we have counted the Pokeballs for all three; Iva(6), Liam(12) and Adora(15).
+
+Let's see how many Pokeballs Iva, Liam and Adora have in total.
+
+The total is called SUM in Excel.
+
+There are two ways to calculate the SUM.
+
+Adding cells
+SUM function
+Excel has many pre-made functions available for you to use. The SUM function is one of the most used ones. You will learn more about functions in a later chapter.
+
+Let's try both approaches.
+
+Note: You can navigate to the cells with your keyboard arrows instead of left clicking them. Try it!
+
+Sum by adding cells, step by step:
+
+1. Select cell E5, and type =
+1. Left click E2
+1. Type (+)
+1. Left click E3
+1. Type (+)
+1. Left click E4
+1. Hit enter
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/201724fe-10de-4b37-afd3-056c5c21bdd1)
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/a36fceb6-37cd-47e4-a5c8-9813f1603bdc)
+
+
+The result is E5(33).
+
+Let's try the SUM function.
+
+Remember to delete the values that you currently have in E5.
+
+SUM function, step by step:
+
+1. Type E5(=)
+1. Write SUM
+1. Double click SUM in the menu
+1. Mark the range E2:E4
+1. Hit enter
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/61ec9e11-2005-43b0-934b-470ae9e9fa40)
+
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/192a96f5-03a0-4866-ab56-7bc7205d719e)
+
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/04f21910-4adb-4c85-88ea-6c2ce41d22a0)
+
+
+Great job! You have successfully calculated the SUM using the SUM function.
+
+Iva, Liam and Adora have 33 Pokeballs in total.
+
+Let's change a value to see what happens. Type B2(7):
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/79f4736c-b1bc-461c-9ab4-7270b577d45d)
+
+
+The value in cell B2 was changed from 2 to 7. Notice that the formulas are doing calculations when we change the value in the cells, and the SUM is updated from 33 to 38. It allows us to change values that are used by the formulas, and the calculations remain.
+
+Chapter Summary
+Values used in formulas can be typed directly and by using cells. The formula updates the result if you change the value of cells, which is used in the formula. The fill function can be used to continue your formulas upwards, downwards and sidewards. Excel has pre-built functions, such as SUM.
+
+In the next chapter you will learn about relative and absolute references.
