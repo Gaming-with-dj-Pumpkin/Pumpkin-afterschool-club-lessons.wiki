@@ -5,21 +5,22 @@ With our "Try it Yourself" editor, you can edit the HTML code and view the resul
 
 Example
 
-<!DOCTYPE html>
-<html>
-<head>
-<title>Page Title</title>
-</head>
-<body>
+`<!DOCTYPE html>`
+`<html>`
+`<head>`
+`<title>Page Title</title>`
+`</head>`
+`<body>`
 
-<h1>This is a Heading</h1>
-<p>This is a paragraph.</p>
+`<h1>This is a Heading</h1>`
+`<p>This is a paragraph.</p>`
 
-</body>
-</html>
+`</body>`
+`</html>`
 
 
 HTML Examples
+
 In this HTML tutorial, you will find more than 200 examples. With our online "Try it Yourself" editor, you can edit and test each example yourself!
 
 
