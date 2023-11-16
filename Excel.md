@@ -521,3 +521,80 @@ Next, fill A1:A10 to see what happens:
 The result is that it counts from A1(Hello 1) to A10(Hello 10). Only the numbers have changed.
 
 It recognised the pattern of the numbers and continued it for us. Words and numbers can be combined, as long as you use a recognizable pattern for the numbers.
+
+# Excel Double Click to Fill
+Double Click to Fill
+The fill function can be double clicked to complete formulas in a range
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/54020cac-11b8-4754-a1ec-b1073cd762b5)
+
+Note: For the double click to work it has to see a recognizable pattern.
+
+For example: by using headers, or with the formulas in the columns or rows next to the data.
+
+Double Click to Fill Example
+Let's use the Double click fill function to calculate the AttackB2:B20 + Defense C2:C20 for the Pokemons in the range D2:D20.
+
+Select D2
+Type =
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/93f48f18-5e52-4aaa-900b-3911e50979af)
+
+Select B2
+Type +
+Select C2
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/8c056860-2b92-423b-8488-f0f30b63b21e)
+
+Hit enter
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/73d4d685-d9e7-42e6-a438-9b7b6770c25d)
+
+Double click the fill function
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/1317b481-6090-4546-a4f7-651a0a610cb9)
+
+Way to go! The function understands the pattern and completes the calculation for D2:D20. Note that it stops when there is no more data to calculate, at row 20.
+
+A Non-Working Example
+Delete values in the range D1:D20
+
+Enter the formula "=B2+C2" in E2
+
+Note: There is no header for Columns D and E. There are blank cells in between.
+
+Double click the fill function.
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/1da59e37-7e81-4e30-8500-630230ea245a)
+
+
+Waiting...
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/c4eef6a0-0309-4a56-a93f-9c78330d15b8)
+
+
+The fill function is just loading without filling the rows. It is not understanding the pattern.
+
+Give it more clues.
+
+Add a header to see what happens. Enter "Atk+def" in E1
+
+Double click the fill function.
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/6616a494-35bb-4bed-84bb-d02a589cc1a3)
+
+
+Loading... Still nothing...
+
+One more header. Enter "Random" in D1
+
+Double click the fill function.
+
+Is the gap closed?
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/bc20d55c-f075-4885-9014-bbb422f6507e)
+
+
+There we go! The function recognised the pattern and filled in the formulas for each row.
+
+Adding headers helped the function to understand the relationship between the data.
+
