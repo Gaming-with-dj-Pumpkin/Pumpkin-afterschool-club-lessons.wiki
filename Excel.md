@@ -1001,3 +1001,730 @@ Chapter Summary
 Values used in formulas can be typed directly and by using cells. The formula updates the result if you change the value of cells, which is used in the formula. The fill function can be used to continue your formulas upwards, downwards and sidewards. Excel has pre-built functions, such as SUM.
 
 In the next chapter you will learn about relative and absolute references.
+
+# Excel Relative References
+
+Relative and Absolute References
+Cells in Excel have unique references, which is its location.
+
+References are used in formulas to do calculations, and the fill function can be used to continue formulas sidewards, downwards and upwards.
+
+Excel has two types of references:
+
+Relative references
+Absolute references
+Absolute reference is a choice we make. It is a command which tells Excel to lock a reference.
+
+The dollar sign ($) is used to make references absolute.
+
+Example of relative reference: A1
+
+Example of absolute reference: $A$1
+
+Relative reference
+References are relative by default, and are without dollar sign ($).
+
+The relative reference makes the cells reference free. It gives the fill function freedom to continue the order without restrictions.
+
+Let's have a look at a relative reference example, helping the Pokemon trainers to count their Pokeballs (B2:B7) and Great balls (C2:C7).
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/30646e14-4d6b-4507-ad07-20380246baa8)
+
+
+The result is: D2(5):
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/3773c978-3bd5-4b26-9b0a-b38d99bd0b54)
+
+Next, fill the range D2:D7:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/42fdeeca-9d0e-442f-87fe-8ed8336111da)
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/3d232333-e906-4722-b48a-ef82ab61bd5b)
+
+The references being relative allows the fill function to continue the formula for rows downwards.
+
+Have a look at the formulas in `D2:D7`. Notice that it calculates the next row as you fill.
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/102b023a-334f-4569-96ea-ef5953570ef1)
+
+A Non-Working Example
+Let's try an example that will not work.
+
+Fill D2:G2, filling to the right instead of downwards. Resulting in strange numbers:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/2f0b18fd-35b3-4eeb-8e46-277f008d69f7)
+
+
+Have a look at the formulas.
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/a908f983-8a7f-44c5-82ca-aa79b6a7b954)
+
+
+It assumes that we are calculating sidewards and not downwards.
+
+The numbers that we want to calculate need to be in the same direction as we fill.
+
+# Excel Absolute References
+
+Absolute References
+Absolute reference is when a reference has the dollar sign ($).
+
+It locks a reference in the formula.
+
+Add $ to the formula to use absolute references.
+
+The dollar sign has three different states:
+
+Absolute for column and row. The reference is absolutely locked.
+Example =$A$1
+
+Absolute for the column. The reference is locked to that column. The row remains relative.
+Example =$A1
+
+Absolute for the row. The reference is locked to that row. The column remains relative.
+Example =A$1
+Let's have a look at an example helping the Pokemon trainers to calculate prices for Pokeballs
+
+Type or copy the following data:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/becfe55b-caf4-459b-b525-5f75b1f03dc3)
+
+Data explained
+
+There are 6 trainers: Iva, Liam, Adora, Jenny, Iben and Kasper.
+They have different amount of Pokeballs each in their shop cart
+The price per Pokeball is 2 coins
+Help them to calculate the prices for the Pokeballs.
+
+The price's reference is B11, we do not want the fill function to change this, so we lock it.
+
+The reference is absolutely locked by using the formula $B$11.
+
+How to do it, step by step:
+
+1. Type C2(=)
+1. Select B11
+1. Type ($) before the B and 11 ($B1)
+1. Type (*)
+1. Select B2
+1. Hit enter
+1. Auto fill C2:C7
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/798440bc-e0c4-4063-bd10-b3b11d04cc60)
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/d7b47386-add3-4811-8e61-71fec4e18831)
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/326b3d69-9526-4d6b-87a6-bfaf1ac851d0)
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/2a2daa9b-d143-4c6f-8daf-0d4b01c3a0dc)
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/8d956ac3-abc8-4b7e-b482-1998cb391c9b)
+
+Congratulations! You successfully calculated the prices for the Pokeballs using an absolute reference.
+
+# Excel Addition Operator
+
+Addition Operator
+Addition uses the + symbol in Excel, and is also known as plus.
+
+There are two ways to do addition in Excel. Either by using the + symbol in a formula or by using the SUM function.
+
+How to add cells:
+
+Select a cell and type (=)
+Select a cell
+Type (+)
+Select another cell
+Hit enter
+You can add more cells to the formula by typing (+) between the cells.
+
+Let's have a look at some examples.
+
+Adding Two Manual Entries
+1. Type A1(=)
+1. Type 5+5
+1. Hit enter
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/d4335c43-f005-4ebf-8984-9c8a9a45dfd5)
+
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/971fd716-28cc-41d5-a2c6-a95a1bac0f21)
+
+Congratulations! You have successfully added 5+5=10.
+
+Adding Two Cells
+First let's add some numbers to work with. Type the following values:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/e297c6b5-67a5-41a5-b1a1-79d4c4922666)
+
+How to do it, step by step:
+
+1. Type B1(=)
+1. Select A1
+1. Type (+)
+1. Select A2
+1. Hit enter
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/6db61ea0-e7c8-4ba0-82e8-9eb0c01746de)
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/931a94e8-f4db-4eaa-a756-f80a0adac088)
+
+Great! 30 is the result by adding A1 and A2.
+
+Adding Several Cells
+First let's add some numbers to work with. Type the following values:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/ee9afdc1-51d7-4f9b-bd51-5e4bf7a1971a)
+
+Step by step to add several cells:
+
+1. Type B1(=)
+1. Select A1
+1. Type (+)
+1. Select A2
+1. Type (+)
+1. Select A3
+1. Type (+)
+1. Select A4
+1. Type (+)
+1. Select A5
+1. Hit enter
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/6e79bb32-917f-4ac4-b6f8-214207d47a4a)
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/f2581e92-76d8-4318-8e04-4c3d841fa226)
+
+Good job! You have successfully added five cells!
+
+Adding with SUM
+Let's keep the numbers from the last exercise. If you did last exercise, remove the value in `B1`.
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/caad61d0-36be-46aa-8f0a-a33dfeade75d)
+
+
+Step by step to add with SUM:
+
+1. Type B1(=SUM)
+1. Double click the SUM command
+1. Mark the range A1:A5
+1. Hit enter
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/9f248cba-562e-4479-bcd1-4f4df11f3abe)
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/946cfd85-dfbb-4004-ab7a-f85641804cd5)
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/dd647cbf-6800-4055-84dd-e3932f764b54)
+
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/adc86929-d3db-4862-8c44-cdba175139fe)
+
+
+Note: SUM saves you time! Keep practicing this function.
+
+Adding Using Absolute Reference
+You can also lock a cell and add it to other cells.
+
+How to do it, step by step:
+
+Select a cell and type (=)
+Select the cell you want to lock, add two dollar signs ($) before the column and row
+Type (+)
+Fill a range
+Let's have a look at an example where we add B(5) to the range A1:A10 using absolute reference and the fill function.
+
+Type the values:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/dc94e8e2-d26f-47a9-a410-404ce80cdee8)
+
+
+
+
+Step by step:
+
+1. Type C1(=)
+1. Select B1
+1. Type dollar sign before column and row $B
+1. Type (+)
+1. Select A1
+1. Hit enter
+1. Fill the range C1:C10
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/79f1c094-806c-4ab1-8fc9-ce87760ea75c)
+
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/918a3f47-e611-4581-a889-996c08204345)
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/8da76947-af49-4b66-afb9-cb26c7a7e2ba)
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/55c47a10-6fbd-476c-93d6-87f13d3d251c)
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/e1cbff2e-00d6-4e53-b56e-f372e1feb26e)
+
+Great! You have successfully used absolute reference to add B1(5) with the range A1:A10.
+
+# Excel Subtraction Operator
+
+Subtraction Operator
+Subtraction uses the - symbol, and is also known as minus.
+
+How to subtract cells:
+
+1. Select a cell and type (=)
+1. Select the minuend
+1. Type (-)
+1. Select the subtrahend
+1. Hit enter
+Note: The minuend is the number to which the subtrahend subtracts from.
+
+You can add more cells to the formula by typing (-) between the cells.
+
+Let's have a look at some examples.
+
+Subtracting Two Manual Entries
+Let's start with adding in a formula. Start with a clean sheet
+
+Step by step:
+
+1. Type A1(=)
+1. Type 100-50
+1. Hit enter
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/0254669e-d8f4-4503-8191-67e74c5aa718)
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/f399fd13-c2a9-49bb-be8b-17d4db6904fb)
+
+Tip: You can add more values into the formula by typing (-) between the cells.
+
+Subtracting Using Two Cells
+Let's add some numbers to work with. Type the following values:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/8b0e3946-4f94-4a36-94e7-140efa2bb019)
+
+Subtracting using two cells, step by step:
+
+1. Type A3(=)
+1. Select A1
+1. Type (-)
+1. Select A2
+1. Hit enter
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/4148ff73-ed7d-4226-a517-3b4b9cf4a80a)
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/9d7b9414-1fd3-4f47-8b40-cb42edb08e25)
+
+Subtracting Using Many Cells
+Let's subtract using many cells. First, type the following values:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/940d38a1-6613-483a-bbf6-8d12d88b6399)
+
+Step by step:
+
+1. Type B1(=)
+1. Select A1
+1. Type (-)
+1. Select A2
+1. Type (-)
+1. Select A3
+1. Type (-)
+1. Select A4
+1. Type (-)
+1. Select A5
+1. Hit enter
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/620bee30-c166-4a21-99dd-47f8d75a68a7)
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/41e0d490-71f8-4dfc-a0f7-1e277ced28a9)
+
+
+Subtracting Using Absolute Reference
+You can lock a cell and subtract it from other cells.
+
+How to do it, step by step:
+
+1. Select a cell and type (=)
+1. Select the minuend
+1. Type (-)
+1. Select the subtrahend and add two dollar signs ($) before the column and row
+1. Hit enter
+1. Fill the range
+
+Note: The minuend is the number to which the subtrahend subtracts from.
+
+Let's have a look at an example where we subtract B(5) from the range A1:A10 using absolute reference and fill function.
+
+Type the values:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/ef0f9246-aa73-42c0-ba3e-0f2b9d54bf51)
+
+Step by step:
+
+1. Type C1(=)
+1. Select A1
+1. Type (-)
+1. Select B1 and type dollar sign before column and row $B
+1. Hit enter
+1. Fill C1:C10
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/ec7f6e85-23ef-41c8-863b-abc10830e0ad)
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/b27bf9f7-74a9-45c3-9683-0a1cdb6f6e8e)
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/b812992e-587a-492b-b40e-1453601f400f)
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/e53f4bf4-0899-4309-bbb8-90e680b5d27d)
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/737e4d7f-7c68-4cae-8cbd-165016562856)
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/abfd89e6-277d-4f1d-b5c5-168d44adc323)
+
+You got it! You have successfully used absolute reference to subtract `B1(5)` from the minuend range `A1:A10.`
+
+# Excel Multiplication Operator
+
+Multiplication Operator
+Multiplication uses the * symbol in Excel.
+
+How to multiply cells:
+
+1. Select a cell and type (=)
+1. Select a cell
+1. Type (*)
+1. Select another cell
+1. Hit enter
+You can add more cells to formula by typing (*) between the cells.
+
+Let's have a look at some examples.
+
+Multiplying Manual Entries
+Let's start with adding in a formula. Start with a clean sheet.
+
+Step by step:
+
+1. Type A1(=)
+1. Type 2*2
+1. Hit enter
+
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/4b1a57c1-51b9-4993-b1a1-4af02dcf61a1)
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/bbc591b5-6d30-4475-acca-a6f85b1ecfa4)
+
+## Multiplying Two Cells
+
+Let's add some numbers to work with. Type the following values:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/fc8d81d9-7d7e-4fef-b232-242f8f9ed8a9)
+
+Step by step:
+
+1. Type A3(=)
+1. Select A1
+1. Type (*)
+1. Select A2
+1. Hit enter
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/679b8216-2d35-4ae5-9844-8a9c29ce388f)
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/ff17e90c-24b1-4822-8abe-2c1a33bbd42e)
+
+Multiplying Using Absolute Reference
+You can lock a cell and multiply it with other cells.
+
+How to do it, step by step:
+
+Select a cell and type (=)
+Select the cell you want to lock and add two dollar signs ($) before the column and row
+Type (*)
+Select another cell
+Hit enter
+Fill the range
+Let's have a look at an example where we multiply B(5) with the range A1:A10 using [absolute reference](https://www.w3schools.com/excel/excel_abs_ref.php) and the [fill function](https://www.w3schools.com/excel/excel_filling.php).
+
+Type the values:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/12bfff34-8b7f-41c2-bcd5-21aa158089d5)
+
+Step by step:
+
+1. Type C1(=)
+1. Select B1 type dollar sign before column and row $B
+1. Type (*)
+1. Select A1
+1. Hit enter
+1. Fill C1:C10
+
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/7badd7f5-69de-4b0e-b0cc-e0d8277102cd)
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/261a4f5c-e27f-48bd-92d8-8544b209903b)
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/cf10ecb2-2339-4080-ab8b-400f268c5d1e)
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/33b3875a-609c-4663-ad24-0b9c9c77b7ae)
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/f0604c13-faac-447a-8cc0-0e628240bafb)
+
+You got it! You have successfully used [absolute reference](https://www.w3schools.com/excel/excel_abs_ref.php) to multiply B1(5) with the range A1:A10.
+
+# Excel Division Operator
+
+Division Operator
+Division uses the / symbol in Excel.
+
+How to do division cells:
+
+1. Select a cell and type (=)
+1. Select a cell
+1. Type (/)
+1. Select another cell
+1. Hit enter
+You can add more cells to the formula by typing (/) between the cells.
+
+Let's have a look at some examples.
+
+Dividing Manual Entries
+Let's start with adding in a formula. Start with a clean sheet.
+
+Step by step:
+
+1. Type A1(=)
+1. Type 4/2
+1. Hit enter
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/58061bf8-2f03-4771-bbae-5ba81f6f1e76)
+
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/dedba2cb-c48a-4225-8871-1e6d38589bdc)
+
+### Dividing Two Cells
+
+Let's add some numbers to work with. Type the following values:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/00cc027c-bf7d-42fc-983b-118920f77cf9)
+
+
+Step by step:
+
+1. Type A3(=)
+1. Select A1
+1. Type (/)
+1. Select A2
+1. Hit enter
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/b53892c1-cdb0-4b4c-ba56-d59fecf05b81)
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/28be86f8-599c-46a8-b133-eb099c366273)
+
+Dividing Using Absolute Reference
+You can lock a cell and divide it with other cells.
+
+How to do it, step by step:
+
+1. Select a cell and type (=)
+1. Select the dividend
+1. Type (/)
+1. Select the divisor lock and add two dollar signs ($) before the column and row
+1. Hit enter
+1. Fill the range
+
+Note: Dividend is the number being divided by the divisor.
+
+Let's have a look at an example where we divide B(5) with the range A1:A10 using absolute reference and fill function.
+
+Type the values:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/f25b41c5-a9d8-4caf-b34b-66eb81eb56a2)
+
+Step by step:
+
+1. Type C1(=)
+1. Select A1
+1. Type (/)
+1. Select B1 type dollar sign before column and row $B
+1. Hit enter
+1. Fill C1:C10
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/3ed1e86f-c32f-4343-911c-a8a728d4daf8)
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/6a47bf06-c7a1-4240-bcc4-d593f4a5e095)
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/01530145-2422-43fe-b1ed-432b4a4cb58f)
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/3a1d188e-22e1-48a8-b205-70473e9ac056)
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/e23ae4ae-26cd-4f36-8663-b494f89c7c75)
+
+Good job! You have successfully used absolute reference to divide B1(5) with the range A1:A10.
+
+# Excel Parentheses
+
+Parentheses
+Parentheses () is used to change the order of an operation.
+
+Using parentheses makes Excel do the calculation for the numbers inside the parentheses first, before calculating the rest of the formula.
+
+Parentheses are added by typing () on both sides of numbers, like (1+2).
+
+Examples
+No parentheses
+
+=10+5*2
+
+The result is 20 because it calculates (10+10)
+
+With parentheses
+
+=(10+5)*2
+
+The result is 30 because it calculates (15)*2
+
+Formulas can have groups of parentheses.
+
+=(10+5)+(2*4)+(4/2)
+
+Note: Cells can be used as values in the formulas inside parentheses, like =(A1+A2)*B5. We have used manual entries in our examples to keep things simple.
+
+Let's have a look at some real examples in Excel.
+
+Without Parentheses
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/49e222a3-5e94-403f-96dd-2bef4e70d377)
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/dea21605-dc0a-4e19-b2ab-873ebb202460)
+
+The result is 17, the calculation is 2+15. It uses 15 because 3*5=15.
+
+With One Parentheses
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/f3b9c94d-a84c-4d91-bc8c-8995f632b18b)
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/deb5a38a-7e51-46cb-9d59-cac2fb3c6408)
+
+The result is 25, the calculation is 5*5. It uses 5 because it has calculated numbers inside the parentheses (2+3)=5 first.
+
+With Many Parentheses
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/13b67078-b603-4cde-83f6-ce99f6d121f6)
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/f8e5191c-3023-495d-805e-16243b713121)
+
+The result is 17, the calculation is 5+8+4. The numbers inside the parentheses are calculated first.
+
+Nesting Parentheses
+When using more advanced formulas you may need to nest parentheses. You can look at this like an onion, which has many layers. Excel will calculate the numbers inside the parentheses first, layer by layer, starting with the inner layer.
+
+Example no nesting
+
+`=2*2+3*4+5*5*2`
+
+It calculates the values flat as you would do with a calculator.
+
+Example nesting
+
+`=((2*2)+(3*4)+(5*5))*2`
+
+Let's break it down and explain.
+
+Nesting creates layers like an onion. You can have many layers. This example uses two, the inner and outer layers.
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Lua-Program/assets/150399374/cd1e9e26-15e5-43e7-8c8d-984ee2255f95)
+
+It starts with calculating the numbers in the inner layer:
+
+`=((2*2)+(3*4)+(5*5))*2`
+`=((4)+(12)+25))*2 `Calculates the inner layer
+`=(41)*2 `Calculates the outer layer
+`82`
+Chapter Summary
+Parentheses can be used to change the order of an operation. The numbers inside the parentheses gets calculated first. A formula can have sets of parentheses. More advanced formulas can use nesting to create layers of operations, like an onion. It calculates the inner layer first, then the next, and so on.
+
+# Excel Functions
+
+Functions
+Excel has many premade formulas, called functions.
+
+Functions are typed by = and the functions name.
+
+For example =SUM
+
+Once you have typed the function name you need to apply it to a range.
+
+For example =SUM(A1:A5)
+
+The range is always inside of parentheses.
+
+<html>
+<body>
+<!--StartFragment--><div class="w3-responsive" style="box-sizing: inherit; display: block; overflow-x: auto; color: rgb(0, 0, 0); font-family: Verdana, sans-serif; font-size: 15px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; margin-top: -16px;">
+Function | Description
+-- | --
+=AND | Returns TRUE or FALSE based on two or more conditions
+=AVERAGE | Calculates the average (arithmetic mean)
+=AVERAGEIF | Calculates the average of a range based on a TRUE or FALSE condition
+=AVERAGEIFS | Calculates the average of a range based on one or more TRUE/FALSE conditions
+=CONCAT | Links together the content of multiple cells
+=COUNT | Counts cells with numbers in a range
+=COUNTA | Counts all cells in a range that has values, both numbers and letters
+=COUNTBLANK | Counts blank cells in a range
+=COUNTIF | Counts cells as specified
+=COUNTIFS | Counts cells in a range based on one or more TRUE or FALSE condition
+=IF | Returns values based on a TRUE or FALSE condition
+=IFS | Returns values based on one or more TRUE or FALSE conditions
+=LEFT | Returns values from the left side of a cell
+=LOWER | Reformats content to lowercase
+=MAX | Returns the highest value in a range
+=MEDIAN | Returns the middle value in the data
+=MIN | Returns the lowest value in a range
+=MODE | Finds the number seen most times. The function always returns a single number
+=NPV | The NPV function is used to calculate the Net Present Value (NPV)
+=OR | Returns TRUE or FALSE based on two or more conditions
+=RAND | Generates a random number
+=RIGHT | Returns values from the right side of a cell
+=STDEV.P | Calculates the Standard Deviation (Std) for the entire population
+=STDEV.S | Calculates the Standard Deviation (Std) for a sample
+=SUM | Adds together numbers in a range
+=SUMIF | Calculates the sum of values in a range based on a TRUE or FALSE condition
+=SUMIFS | Calculates the sum of a range based on one or more TRUE or FALSE condition
+=TRIM | Removes irregular spacing, leaving one space between each value
+=VLOOKUP | Allows vertical searches for values in a table
+=XOR | Returns TRUE or FALSE based on two or more conditions
+
+</div><br class="Apple-interchange-newline"><!--EndFragment-->
+</body>
+</html>
+
+
+Function	Description
+[=AND](https://www.w3schools.com/excel/excel_and.php)	Returns TRUE or FALSE based on two or more conditions
+[=AVERAGE](https://www.w3schools.com/excel/excel_average.php)	Calculates the average (arithmetic mean)
+[=AVERAGEIF](https://www.w3schools.com/excel/excel_averageif.php)	Calculates the average of a range based on a TRUE or FALSE condition
+[=AVERAGEIFS](https://www.w3schools.com/excel/excel_averageifs.php)	Calculates the average of a range based on one or more TRUE/FALSE conditions
+[=CONCAT](https://www.w3schools.com/excel/excel_concat.php)	Links together the content of multiple cells
+[=COUNT](https://www.w3schools.com/excel/excel_count.php)	Counts cells with numbers in a range
+[=COUNTA](https://www.w3schools.com/excel/excel_counta.php)	Counts all cells in a range that has values, both numbers and letters
+[=COUNTBLANK](https://www.w3schools.com/excel/excel_countblank.php)	Counts blank cells in a range
+[=COUNTIF](https://www.w3schools.com/excel/excel_countif.php)	Counts cells as specified
+[=COUNTIFS](https://www.w3schools.com/excel/excel_countifs.php)	Counts cells in a range based on one or more TRUE or FALSE condition
+[=IF](https://www.w3schools.com/excel/excel_if.php)	Returns values based on a TRUE or FALSE condition
+[=IFS](https://www.w3schools.com/excel/excel_ifs.php)	Returns values based on one or more TRUE or FALSE conditions
+[=LEFT](https://www.w3schools.com/excel/excel_left.php)	Returns values from the left side of a cell
+[=LOWER](https://www.w3schools.com/excel/excel_lower.php)	Reformats content to lowercase
+[=MAX](https://www.w3schools.com/excel/excel_max.php)	Returns the highest value in a range
+[=MEDIAN](https://www.w3schools.com/excel/excel_median.php)	Returns the middle value in the data
+[=MIN](https://www.w3schools.com/excel/excel_min.php)	Returns the lowest value in a range
+[=MODE](https://www.w3schools.com/excel/excel_mode.php)	Finds the number seen most times. The function always returns a single number
+[=NPV](https://www.w3schools.com/excel/excel_npv.php)	The NPV function is used to calculate the Net Present Value (NPV)
+[=OR](https://www.w3schools.com/excel/excel_or.php)	Returns TRUE or FALSE based on two or more conditions
+[=RAND](https://www.w3schools.com/excel/excel_rand.php)	Generates a random number
+[=RIGHT](https://www.w3schools.com/excel/excel_right.php)	Returns values from the right side of a cell
+[=STDEV.P](https://www.w3schools.com/excel/excel_stdevp.php)	Calculates the Standard Deviation (Std) for the entire population
+[=STDEV.S](https://www.w3schools.com/excel/excel_stdevs.php)	Calculates the Standard Deviation (Std) for a sample
+[=SUM](https://www.w3schools.com/excel/excel_sum.php)	Adds together numbers in a range
+[=SUMIF](https://www.w3schools.com/excel/excel_sumif.php)	Calculates the sum of values in a range based on a TRUE or FALSE condition
+[=SUMIFS](https://www.w3schools.com/excel/excel_sumifs.php)	Calculates the sum of a range based on one or more TRUE or FALSE condition
+[=TRIM](https://www.w3schools.com/excel/excel_trim.php)	Removes irregular spacing, leaving one space between each value
+[=VLOOKUP](https://www.w3schools.com/excel/excel_vlookup.php)	Allows vertical searches for values in a table
+[=XOR](https://www.w3schools.com/excel/excel_xor.php)	Returns TRUE or FALSE based on two or more conditions
+
+here is a link to the W3school lessons: 
+[W3school exel](https://www.w3schools.com/excel/excel_formatting.php)
