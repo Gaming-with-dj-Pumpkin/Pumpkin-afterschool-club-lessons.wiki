@@ -928,3 +928,617 @@ Result:
 
 
 
+# Go Data Types
+
+Go Data Types
+
+Data type is an important concept in programming. Data type specifies the size and type of variable values.
+
+Go is statically typed, meaning that once a variable type is defined, it can only store data of that type.
+
+Go has three basic data types:
+
+* bool: represents a boolean value and is either true or false
+* Numeric: represents integer types, floating point values, and complex types
+* string: represents a string value
+
+Example
+
+This example shows some of the different data types in Go:
+
+package main
+import ("fmt")
+
+func main() {
+  var a bool = true     // Boolean
+  var b int = 5         // Integer
+  var c float32 = 3.14  // Floating point number
+  var d string = "Hi!"  // String
+
+  fmt.Println("Boolean: ", a)
+  fmt.Println("Integer: ", b)
+  fmt.Println("Float:   ", c)
+  fmt.Println("String:  ", d)
+}
+
+# Go Boolean Data Type
+
+### Boolean Data Type
+
+A boolean data type is declared with the bool keyword and can only take the values true or false.
+
+The default value of a boolean data type is false.
+
+Example
+
+This example shows some different ways to declare Boolean variables:
+
+package main
+import ("fmt")
+
+func main() {
+  var b1 bool = true // typed declaration with initial value
+  var b2 = true // untyped declaration with initial value
+  var b3 bool // typed declaration without initial value
+  b4 := true // untyped declaration with initial value
+
+  fmt.Println(b1) // Returns true
+  fmt.Println(b2) // Returns true
+  fmt.Println(b3) // Returns false
+  fmt.Println(b4) // Returns true
+}
+Note: Boolean values are mostly used for conditional testing which you will learn more about in the [Go Conditions](https://www.w3schools.com/go/go_conditions.php) chapter.
+
+# Go Integer Data Types
+
+Go Integer Data Types
+Integer data types are used to store a whole number without decimals, like 35, -50, or 1345000.
+
+The integer data type has two categories:
+
+* Signed integers - can store both positive and negative values
+* Unsigned integers - can only store non-negative values
+
+Tip: The default type for integer is int. If you do not specify a type, the type will be int.
+
+Signed Integers
+Signed integers, declared with one of the int keywords, can store both positive and negative values:
+
+Example
+
+package main
+import ("fmt")
+
+func main() {
+  var x int = 500
+  var y int = -4500
+  fmt.Printf("Type: %T, value: %v", x, x)
+  fmt.Printf("Type: %T, value: %v", y, y)
+}
+
+Go has five keywords/types of signed integers:
+
+<html>
+<body>
+<!--StartFragment-->
+Type | Size | Range
+-- | -- | --
+int | Depends on platform:32 bits in 32 bit systems and64 bit in 64 bit systems | -2147483648 to 2147483647 in 32 bit systems and-9223372036854775808 to 9223372036854775807 in 64 bit systems
+int8 | 8 bits/1 byte | -128 to 127
+int16 | 16 bits/2 byte | -32768 to 32767
+int32 | 32 bits/4 byte | -2147483648 to 2147483647
+int64 | 64 bits/8 byte | -9223372036854775808 to 9223372036854775807
+
+<!--EndFragment-->
+</body>
+</html>
+
+### Unsigned Integers
+
+Unsigned integers, declared with one of the uint keywords, can only store non-negative values:
+
+Example
+
+package main
+import ("fmt")
+
+func main() {
+  var x uint = 500
+  var y uint = 4500
+  fmt.Printf("Type: %T, value: %v", x, x)
+  fmt.Printf("Type: %T, value: %v", y, y)
+}
+
+Go has five keywords/types of unsigned integers:
+
+<html>
+<body>
+<!--StartFragment-->
+Type | Size | Range
+-- | -- | --
+uint | Depends on platform:32 bits in 32 bit systems and64 bit in 64 bit systems | 0 to 4294967295 in 32 bit systems and0 to 18446744073709551615 in 64 bit systems
+uint8 | 8 bits/1 byte | 0 to 255
+uint16 | 16 bits/2 byte | 0 to 65535
+uint32 | 32 bits/4 byte | 0 to 4294967295
+uint64 | 64 bits/8 byte | 0 to 18446744073709551615
+
+<!--EndFragment-->
+</body>
+</html>
+
+
+
+### Which Integer Type to Use?
+
+The type of integer to choose, depends on the value the variable has to store.
+
+Example
+
+This example will result in an error because 1000 is out of range for int8 (which is from -128 to 127):
+
+package main
+import ("fmt")
+
+func main() {
+  var x int8 = 1000
+  fmt.Printf("Type: %T, value: %v", x, x)
+}
+Result:
+
+`./prog.go:5:7: constant 1000 overflows int8`
+
+
+# Go Float Data Types
+
+Go Float Data Types
+The float data types are used to store positive and negative numbers with a decimal point, like 35.3, -2.34, or 3597.34987.
+
+The float data type has two keywords:
+
+<html>
+<body>
+<!--StartFragment-->
+Type | Size | Range
+-- | -- | --
+float32 | 32 bits | -3.4e+38 to 3.4e+38.
+float64 | 64 bits | -1.7e+308 to +1.7e+308.
+
+<!--EndFragment-->
+</body>
+</html>
+
+Tip: The default type for float is float64. If you do not specify a type, the type will be float64.
+
+The float32 Keyword
+
+Example
+
+This example shows how to declare some variables of type float32:
+
+package main
+import ("fmt")
+
+func main() {
+  var x float32 = 123.78
+  var y float32 = 3.4e+38
+  fmt.Printf("Type: %T, value: %v\n", x, x)
+  fmt.Printf("Type: %T, value: %v", y, y)
+}
+
+### The float64 Keyword
+The float64 data type can store a larger set of numbers than float32.
+
+Example
+
+This example shows how to declare a variable of type float64:
+
+package main
+import ("fmt")
+
+func main() {
+  var x float64 = 1.7e+308
+  fmt.Printf("Type: %T, value: %v", x, x)
+}
+
+Which Float Type to Use?
+The type of float to choose, depends on the value the variable has to store.
+
+Example
+
+This example will result in an error because 3.4e+39 is out of range for float32:
+
+package main
+import ("fmt")
+
+func main() {
+  var x float32= 3.4e+39
+  fmt.Println(x)
+}
+Result:
+
+`./prog.go:5:7: constant 3.4e+39 overflows float32`
+
+# Go String Data Type
+
+String Data Type
+
+The string data type is used to store a sequence of characters (text). String values must be surrounded by double quotes:
+
+Example
+package main
+import ("fmt")
+
+func main() {
+  var txt1 string = "Hello!"
+  var txt2 string
+  txt3 := "World 1"
+
+  fmt.Printf("Type: %T, value: %v\n", txt1, txt1)
+  fmt.Printf("Type: %T, value: %v\n", txt2, txt2)
+  fmt.Printf("Type: %T, value: %v\n", txt3, txt3)
+}
+
+
+Result:
+
+`Type: string, value: Hello!`
+`Type: string, value:`
+`Type: string, value: World 1`
+
+# Go Arrays
+
+Go Arrays
+Arrays are used to store multiple values of the same type in a single variable, instead of declaring separate variables for each value.
+
+Declare an Array
+In Go, there are two ways to declare an array:
+
+1. With the var keyword:
+
+Syntax
+
+var array_name = [length]datatype{values} // here length is defined
+
+or
+
+var array_name = [...]datatype{values} // here length is inferred
+
+2. With the := sign:
+
+Syntax
+
+array_name := [length]datatype{values} // here length is defined
+
+or
+
+array_name := [...]datatype{values} // here length is inferred
+
+
+Note: The length specifies the number of elements to store in the array. In Go, arrays have a fixed length. The length of the array is either defined by a number or is inferred (means that the compiler decides the length of the array, based on the number of values).
+
+### Array Examples
+
+Example
+
+This example declares two arrays (arr1 and arr2) with defined lengths:
+
+package main
+import ("fmt")
+
+func main() {
+  var arr1 = [3]int{1,2,3}
+  arr2 := [5]int{4,5,6,7,8}
+
+  fmt.Println(arr1)
+  fmt.Println(arr2)
+}
+
+Result:
+
+`[1 2 3]`
+`[4 5 6 7 8]`
+
+Example
+
+This example declares two arrays (arr1 and arr2) with inferred lengths:
+
+package main
+import ("fmt")
+
+func main() {
+  var arr1 = [...]int{1,2,3}
+  arr2 := [...]int{4,5,6,7,8}
+
+  fmt.Println(arr1)
+  fmt.Println(arr2)
+}
+Result:
+
+`[1 2 3]`
+`[4 5 6 7 8]`
+
+Example
+
+This example declares an array of strings:
+
+package main
+import ("fmt")
+
+func main() {
+  var cars = [4]string{"Volvo", "BMW", "Ford", "Mazda"}
+  fmt.Print(cars)
+}
+Result:
+
+`[Volvo BMW Ford Mazda]`
+
+### Access Elements of an Array
+
+You can access a specific array element by referring to the index number.
+
+In Go, array indexes start at 0. That means that [0] is the first element, [1] is the second element, etc.
+
+Example
+
+This example shows how to access the first and third elements in the prices array:
+
+package main
+import ("fmt")
+
+func main() {
+  prices := [3]int{10,20,30}
+
+  fmt.Println(prices[0])
+  fmt.Println(prices[2])
+}
+Result:
+
+`10`
+`30`
+
+### Change Elements of an Array
+
+You can also change the value of a specific array element by referring to the index number.
+
+Example
+
+This example shows how to change the value of the third element in the prices array: 
+
+package main
+import ("fmt")
+
+func main() {
+  prices := [3]int{10,20,30}
+
+  prices[2] = 50
+  fmt.Println(prices)
+}
+Result:
+
+`[10 20 50]`
+
+
+### Array Initialization
+
+If an array or one of its elements has not been initialized in the code, it is assigned the default value of its type.
+
+Tip: The default value for int is 0, and the default value for string is "".
+
+Example
+
+package main
+import ("fmt")
+
+func main() {
+  arr1 := [5]int{} //not initialized
+  arr2 := [5]int{1,2} //partially initialized
+  arr3 := [5]int{1,2,3,4,5} //fully initialized
+
+  fmt.Println(arr1)
+  fmt.Println(arr2)
+  fmt.Println(arr3)
+}
+Result:
+
+`[0 0 0 0 0]`
+`[1 2 0 0 0]`
+`[1 2 3 4 5]`
+
+### Initialize Only Specific Elements
+
+It is possible to initialize only specific elements in an array.
+
+Example
+
+This example initializes only the second and third elements of the array: 
+
+package main
+import ("fmt")
+
+func main() {
+  arr1 := [5]int{1:10,2:40}
+
+  fmt.Println(arr1)
+}
+Result:
+
+`[0 10 40 0 0]`
+
+Example Explained
+
+ The array above has 5 elements.
+
+* 1:10 means: assign 10 to array index 1 (second element).
+* 2:40 means: assign 40 to array index 2 (third element).
+
+### Find the Length of an Array
+
+The len() function is used to find the length of an array:
+
+Example
+
+package main
+import ("fmt")
+
+func main() {
+  arr1 := [4]string{"Volvo", "BMW", "Ford", "Mazda"}
+  arr2 := [...]int{1,2,3,4,5,6}
+
+  fmt.Println(len(arr1))
+  fmt.Println(len(arr2))
+}
+Result:
+
+`4`
+`6`
+
+
+
+
+# Go Slices
+
+Go Slices
+Slices are similar to arrays, but are more powerful and flexible.
+
+Like arrays, slices are also used to store multiple values of the same type in a single variable.
+
+However, unlike arrays, the length of a slice can grow and shrink as you see fit.
+
+In Go, there are several ways to create a slice:
+
+* Using the []datatype{values} format
+* Create a slice from an array
+* Using the make() function
+
+
+Create a Slice With []datatype{values}
+Syntax
+
+`slice_name := []datatype{values}`
+
+A common way of declaring a slice is like this:
+
+`myslice := []int{}`
+
+The code above declares an empty slice of 0 length and 0 capacity.
+
+To initialize the slice during declaration, use this:
+
+`myslice := []int{1,2,3}`
+
+The code above declares a slice of integers of length 3 and also the capacity of 3.
+
+In Go, there are two functions that can be used to return the length and capacity of a slice:
+
+* len() function - returns the length of the slice (the number of elements in the slice)
+* cap() function - returns the capacity of the slice (the number of elements the slice can grow or shrink to)
+
+Example
+This example shows how to create slices using the []datatype{values} format:
+
+package main
+import ("fmt")
+
+func main() {
+  myslice1 := []int{}
+  fmt.Println(len(myslice1))
+  fmt.Println(cap(myslice1))
+  fmt.Println(myslice1)
+
+  myslice2 := []string{"Go", "Slices", "Are", "Powerful"}
+  fmt.Println(len(myslice2))
+  fmt.Println(cap(myslice2))
+  fmt.Println(myslice2)
+}
+
+Result:
+
+`0`
+`0`
+`[]`
+`4`
+`4`
+`[Go Slices Are Powerful]`
+
+In the example above, we see that in the first slice (myslice1), the actual elements are not specified, so both the length and capacity of the slice will be zero. In the second slice (myslice2), the elements are specified, and both length and capacity is equal to the number of actual elements specified.
+
+### Create a Slice From an Array
+
+You can create a slice by slicing an array:
+
+
+Syntax
+`var myarray = [length]datatype{values} // An array`
+`myslice := myarray[start:end] // A slice made from the array`
+
+
+
+Example
+This example shows how to create a slice from an array:
+
+package main
+import ("fmt")
+
+func main() {
+  arr1 := [6]int{10, 11, 12, 13, 14,15}
+  myslice := arr1[2:4]
+
+  fmt.Printf("myslice = %v\n", myslice)
+  fmt.Printf("length = %d\n", len(myslice))
+  fmt.Printf("capacity = %d\n", cap(myslice))
+}
+
+
+Result:
+
+`myslice = [12 13]`
+`length = 2`
+`capacity = 4`
+
+
+In the example above myslice is a slice with length 2. It is made from arr1 which is an array with length 6.
+
+The slice starts from the second element of the array which has value 12. The slice can grow to the end of the array. This means that the capacity of the slice is 4.
+
+If myslice started from element 0, the slice capacity would be 6.
+
+
+
+### Create a Slice With The make() Function
+
+The make() function can also be used to create a slice.
+
+Syntax
+
+`slice_name := make([]type, length, capacity)`
+
+Note: If the capacity parameter is not defined, it will be equal to length.
+
+Example
+This example shows how to create slices using the make() function:
+
+package main
+import ("fmt")
+
+func main() {
+  myslice1 := make([]int, 5, 10)
+  fmt.Printf("myslice1 = %v\n", myslice1)
+  fmt.Printf("length = %d\n", len(myslice1))
+  fmt.Printf("capacity = %d\n", cap(myslice1))
+
+  // with omitted capacity
+  myslice2 := make([]int, 5)
+  fmt.Printf("myslice2 = %v\n", myslice2)
+  fmt.Printf("length = %d\n", len(myslice2))
+  fmt.Printf("capacity = %d\n", cap(myslice2))
+}
+
+Result:
+
+`myslice1 = [0 0 0 0 0]`
+`length = 5`
+`capacity = 10`
+`myslice2 = [0 0 0 0 0]`
+`length = 5`
+`capacity = 5`
+
