@@ -1853,3 +1853,87 @@ Operator | Example | Same As | Try it
 </html>
 
 
+# Go Comparison Operators
+
+### Comparison Operators
+
+Comparison operators are used to compare two values.
+
+Note: The return value of a comparison is either true (1) or false (0).
+
+In the following example, we use the greater than operator (>) to find out if 5 is greater than 3:
+
+Example
+
+package main
+import ("fmt")
+
+func main() {
+  var x = 5
+  var y = 3
+  fmt.Println(x>y) // returns 1 (true) because 5 is greater than 3
+}
+
+A list of all comparison operators:
+
+<html>
+<body>
+<!--StartFragment-->
+Operator | Name | Example | Try it
+-- | -- | -- | --
+== | Equal to | x == y | Try it »
+!= | Not equal | x != y | Try it »
+> | Greater than | x > y | Try it »
+< | Less than | x < y | Try it »
+>= | Greater than or equal to | x >= y | Try it »
+<= | Less than or equal to | x <= y
+
+<!--EndFragment-->
+</body>
+</html>
+
+
+You will learn more about comparison operators and how to use them in the [Go Conditions](https://www.w3schools.com/go/go_conditions.php) chapter.
+
+# Go Logical Operators
+
+### Logical Operators
+
+Logical operators are used to determine the logic between variables or values:
+
+<html>
+<body>
+<!--StartFragment-->
+Operator | Name | Description | Example | Try it
+-- | -- | -- | -- | --
+&& | Logical and | Returns true if both statements are true | x < 5 &&  x < 10 | Try it »
+\|\| | Logical or | Returns true if one of the statements is true | x < 5 \|\| x < 4 | Try it »
+! | Logical not | Reverse the result, returns false if the result is true | !(x < 5 && x < 10)
+
+<!--EndFragment-->
+</body>
+</html>
+
+# Go Bitwise Operators
+
+### Bitwise Operators
+
+Bitwise operators are used on (binary) numbers:
+
+<html>
+<body>
+<!--StartFragment-->
+Operator | Name | Description | Example | Try it
+-- | -- | -- | -- | --
+& | AND | Sets each bit to 1 if both bits are 1 | x & y | Try it »
+\| | OR | Sets each bit to 1 if one of two bits is 1 | x \| y | Try it »
+^ | XOR | Sets each bit to 1 if only one of two bits is 1 | x ^ b | Try it »
+<< | Zero fill left shift | Shift left by pushing zeros in from the right | x << 2 | Try it »
+>> | Signed right shift | Shift right by pushing copies of the leftmost bit in from the left, and let the rightmost bits fall off | x >> 2
+
+<!--EndFragment-->
+</body>
+</html>
+
+# Go Conditions
+
