@@ -1937,3 +1937,912 @@ Operator | Name | Description | Example | Try it
 
 # Go Conditions
 
+Go Conditions
+A condition can be either true or false.
+
+Go supports the usual [comparison operators](https://www.w3schools.com/go/go_comparison_operators.php) from mathematics:
+
+Less than `<`
+Less than or equal `<=`
+Greater than `>`
+Greater than or equal `>=`
+Equal to `==`
+Not equal to `!=`
+Additionally, Go supports the usual [logical operators](https://www.w3schools.com/go/go_logical_operators.php):
+
+Logical AND `&&`
+Logical OR `||`
+Logical NOT `!`
+You can use these operators or their combinations to create conditions for different decisions.
+
+<html>
+<body>
+<!--StartFragment-->
+Example | Try it
+-- | --
+x > y | Try it »
+x != y | Try it »
+(x > y) && (y > z) | Try it »
+(x == y) \|\| z
+
+<!--EndFragment-->
+</body>
+</html>
+
+
+Go has the following conditional statements:
+
+* Use if to specify a block of code to be executed, if a specified condition is true
+* Use else to specify a block of code to be executed, if the same condition is false
+* Use else if to specify a new condition to test, if the first condition is false
+* Use switch to specify many alternative blocks of code to be executed
+
+# Go if statement
+
+# The if Statement
+
+
+Use the if statement to specify a block of Go code to be executed if a condition is true.
+
+Syntax
+
+if condition {
+  // code to be executed if condition is true
+}
+
+Note that `if` is in lowercase letters. Uppercase letters (If or IF) will generate an error.
+
+In the example below, we test two values to find out if 20 is greater than 18. If the condition is true, print some text:
+
+Example
+
+package main
+import ("fmt")
+
+func main() {
+  if 20 > 18 {
+    fmt.Println("20 is greater than 18")
+  }
+}
+
+
+
+
+We can also test variables:
+
+Example
+
+package main
+import ("fmt")
+
+func main() {
+  x:= 20
+  y:= 18
+  if x > y {
+    fmt.Println("x is greater than y")
+  }
+}
+
+
+Example explained
+
+In the example above we use two variables, x and y, to test whether x is greater than y (using the > operator). As x is 20, and y is 18, and we know that 20 is greater than 18, we print to the screen that "x is greater than y".
+
+
+# Go if else Statement
+
+### The else Statement
+
+
+Use the else statement to specify a block of code to be executed if the condition is false.
+
+Syntax
+
+`if condition {`
+  `// code to be executed if condition is true`
+`} else {`
+  `// code to be executed if condition is false`
+`}`
+
+
+### Using The if else Statement
+
+Example
+
+In this example, time (20) is greater than 18, so the if condition is false. Because of this, we move on to the else condition and print to the screen "Good evening". If the time was less than 18, the program would print "Good day":
+
+package main
+import ("fmt")
+
+func main() {
+  time := 20
+  if (time < 18) {
+    fmt.Println("Good day.")
+  } else {
+    fmt.Println("Good evening.")
+
+
+
+
+Example
+
+In this example, the temperature is 14 so the condition for if is false so the code line inside the else statement is executed:
+
+package main
+import ("fmt")
+
+func main() {
+  temperature := 14
+  if (temperature > 15) {
+    fmt.Println("It is warm out there")
+  } else {
+    fmt.Println("It is cold out there")
+  }
+}
+
+  }
+}
+
+
+
+The brackets in the `else `statement should be like `} else {`:
+
+Example
+
+
+Having the else brackets in a different line will raise an error:
+
+package main
+import ("fmt")
+
+func main() {
+  temperature := 14
+  if (temperature > 15) {
+    fmt.Println("It is warm out there.")
+  } // this raises an error
+  else {
+    fmt.Println("It is cold out there.")
+  }
+}
+
+
+
+Result:
+
+`./prog.go:9:3: syntax error: unexpected else, expecting }`
+
+
+
+# Go else if Statement
+
+### The else if Statement
+
+Use the else if statement to specify a new condition if the first condition is false.
+
+Syntax
+`if condition1 {`
+   `// code to be executed if condition1 is true`
+`} else if condition2 {`
+   `// code to be executed if condition1 is false and condition2 is true`
+`} else {`
+   `// code to be executed if condition1 and condition2 are both false`
+
+
+
+
+### Using The else if Statement
+
+
+Example
+
+
+This example shows how to use an else if statement.
+
+
+
+package main
+import ("fmt")
+
+func main() {
+  time := 22
+  if time < 10 {
+    fmt.Println("Good morning.")
+  } else if time < 20 {
+    fmt.Println("Good day.")
+  } else {
+    fmt.Println("Good evening.")
+  }
+}
+
+
+Result:
+
+`Good evening.`
+
+
+
+Example explained
+
+
+In the example above, time (22) is greater than 10, so the first condition is false. The next condition, in the else if statement, is also false, so we move on to else condition since condition1 and condition2 are both false - and print to the screen "Good evening".
+
+However, if the time was 14, our program would print "Good day."
+
+
+
+Example
+Another example for the use of else if.
+
+package main
+import ("fmt")
+
+func main() {
+  a := 14
+  b := 14
+  if a < b {
+    fmt.Println("a is less than b.")
+  } else if a > b {
+    fmt.Println("a is more than b.")
+  } else {
+    fmt.Println("a and b are equal.")
+  }
+}
+
+
+Result:
+
+`a and b are equal.`
+
+
+
+Example
+
+Note: If condition1 and condition2 are BOTH true, only the code for condition1 are executed:
+
+package main
+import ("fmt")
+
+func main() {
+  x := 30
+  if x >= 10 {
+    fmt.Println("x is larger than or equal to 10.")
+  } else if x > 20 {
+    fmt.Println("x is larger than 20.")
+  } else {
+    fmt.Println("x is less than 10.")
+  }
+}
+
+Result:
+
+`x is larger than or equal to 10.`
+
+
+# Go Nested if Statement
+
+The Nested if Statement
+
+
+You can have `if` statements inside `if` statements, this is called a nested if.
+
+
+
+Syntax
+
+
+`if condition1 {`
+   `// code to be executed if condition1 is true`
+  `if condition2 {`
+     `// code to be executed if both condition1 and condition2 are true`
+  `}`
+`}`
+
+
+
+
+Example
+
+
+This example shows how to use nested if statements:
+
+package main
+import ("fmt")
+
+func main() {
+  num := 20
+  if num >= 10 {
+    fmt.Println("Num is more than 10.")
+    if num > 15 {
+      fmt.Println("Num is also more than 15.")
+     }
+  } else {
+    fmt.Println("Num is less than 10.")
+  }
+}
+
+
+Result:
+
+`Num is more than 10.`
+`Num is also more than 15.`
+
+
+# Go switch Statement
+
+
+
+The switch Statement
+
+Use the `switch `statement to select one of many code blocks to be executed.
+
+The `switch` statement in Go is similar to the ones in C, C++, Java, JavaScript, and PHP. The difference is that it only runs the matched case so it does not need a `break `statement.
+
+
+# Single-Case switch Syntax
+
+Syntax
+`switch expression {`
+`case x:`
+   `// code block`
+`case y:`
+   `// code block`
+`case z:`
+`...`
+`default:`
+   `// code block`
+`}`
+
+This is how it works:
+
+* The expression is evaluated once
+* The value of the switch expression is compared with the values of each case
+* If there is a match, the associated block of code is executed
+* The default keyword is optional. It specifies some code to run if there is no case match
+
+### Single-Case switch Example
+
+
+The example below uses a weekday number to calculate the weekday name:
+
+
+
+
+Example
+
+
+package main
+import ("fmt")
+
+func main() {
+  day := 4
+
+  switch day {
+  case 1:
+    fmt.Println("Monday")
+  case 2:
+    fmt.Println("Tuesday")
+  case 3:
+    fmt.Println("Wednesday")
+  case 4:
+    fmt.Println("Thursday")
+  case 5:
+    fmt.Println("Friday")
+  case 6:
+    fmt.Println("Saturday")
+  case 7:
+    fmt.Println("Sunday")
+  }
+}
+
+
+
+Result:
+
+`Thursday`
+
+
+## The default Keyword
+
+The default keyword specifies some code to run if there is no case match:
+
+Example
+
+
+package main
+import ("fmt")
+
+func main() {
+  day := 8
+
+  switch day {
+  case 1:
+    fmt.Println("Monday")
+  case 2:
+    fmt.Println("Tuesday")
+  case 3:
+    fmt.Println("Wednesday")
+  case 4:
+    fmt.Println("Thursday")
+  case 5:
+    fmt.Println("Friday")
+  case 6:
+    fmt.Println("Saturday")
+  case 7:
+    fmt.Println("Sunday")
+  default:
+    fmt.Println("Not a weekday")
+  }
+}
+
+Result:
+
+`Not a weekday`
+
+
+All the `case` values should have the same type as the `switch `expression. Otherwise, the compiler will raise an error:
+
+Example
+
+
+package main
+import ("fmt")
+
+func main() {
+  a := 3
+
+  switch a {
+  case 1:
+    fmt.Println("a is one")
+  case "b":
+    fmt.Println("a is b")
+  }
+}
+
+
+Result:
+
+`./prog.go:11:2: cannot use "b" (type untyped string) as type int`
+
+
+
+# Go Multi-case switch Statement
+
+
+
+## The Multi-case switch Statement
+
+It is possible to have multiple values for each case in the switch statement:
+
+
+
+Syntax
+
+
+`switch expression {`
+`case x,y:`
+   `// code block if expression is evaluated to x or y`
+`case v,w:`
+   `// code block if expression is evaluated to v or w`
+`case z:`
+`...`
+`default:`
+   `// code block if expression is not found in any cases`
+`}`
+
+
+### Multi-case switch Example
+
+The example below uses the weekday number to return different text:
+
+Example
+
+package main
+import ("fmt")
+
+func main() {
+   day := 5
+
+   switch day {
+   case 1,3,5:
+    fmt.Println("Odd weekday")
+   case 2,4:
+     fmt.Println("Even weekday")
+   case 6,7:
+    fmt.Println("Weekend")
+  default:
+    fmt.Println("Invalid day of day number")
+  }
+}
+
+Result:
+
+`Odd weekday`
+
+
+# Go For Loops
+
+The `for` loop loops through a block of code a specified number of times.
+
+The `for` loop is the only loop available in Go.
+
+### Go for Loop
+
+Loops are handy if you want to run the same code over and over again, each time with a different value.
+
+Each execution of a loop is called an iteration.
+
+The `for` loop can take up to three statements:
+
+
+Syntax
+`for statement1; statement2; statement3 {`
+   `// code to be executed for each iteration`
+`}`
+
+
+statement1 Initializes the loop counter value.
+
+statement2 Evaluated for each loop iteration. If it evaluates to TRUE, the loop continues. If it evaluates to FALSE, the loop ends.
+
+statement3 Increases the loop counter value.
+
+Note: These statements don't need to be present as loops arguments. However, they need to be present in the code in some form.
+
+
+
+### for Loop Examples
+
+
+Example 1
+
+This example will print the numbers from 0 to 4:  
+
+package main
+import ("fmt")
+
+func main() {
+  for i:=0; i < 5; i++ {
+    fmt.Println(i)
+  }
+}
+Result:
+
+`0`
+`1`
+`2`
+`3`
+`4`
+
+
+
+
+Example 1 explained
+
+* i:=0; - Initialize the loop counter (i), and set the start value to 0
+* i < 5; - Continue the loop as long as i is less than 5
+* i++ - Increase the loop counter value by 1 for each iteration
+
+
+Example 2
+
+This example counts to 100 by tens: 
+
+package main
+import ("fmt")
+
+func main() {
+  for i:=0; i <= 100; i+=10 {
+    fmt.Println(i)
+  }
+}
+Result:
+
+`0`
+`10`
+`20`
+`30`
+`40`
+`50`
+`60`
+`70`
+`80`
+`90`
+`100`
+
+
+Example 2 explained
+
+* i:=0; - Initialize the loop counter (i), and set the start value to 0
+* i <= 100; - Continue the loop as long as i is less than or equal to 100
+* i+=10 - Increase the loop counter value by 10 for each iteration
+
+## The continue Statement
+
+The continue statement is used to skip one or more iterations in the loop. It then continues with the next iteration in the loop.
+
+Example
+
+This example skips the value of 3:
+
+package main
+import ("fmt")
+
+func main() {
+  for i:=0; i < 5; i++ {
+    if i == 3 {
+      continue
+    }
+   fmt.Println(i)
+  }
+}
+Result:
+
+`0`
+`1`
+`2`
+`4`
+
+
+
+The break Statement
+The break statement is used to break/terminate the loop execution.
+
+Example
+
+This example breaks out of the loop when i is equal to 3:
+
+package main
+import ("fmt")
+
+func main() {
+  for i:=0; i < 5; i++ {
+    if i == 3 {
+      break
+    }
+   fmt.Println(i)
+  }
+}
+
+Result:
+
+`0`
+`1`
+`2`
+
+
+Note: continue and break are usually used with conditions.
+
+## Nested Loops
+
+It is possible to place a loop inside another loop.
+
+Here, the "inner loop" will be executed one time for each iteration of the "outer loop":
+
+
+
+Example
+
+package main
+import ("fmt")
+
+func main() {
+  adj := [2]string{"big", "tasty"}
+  fruits := [3]string{"apple", "orange", "banana"}
+  for i:=0; i < len(adj); i++ {
+    for j:=0; j < len(fruits); j++ {
+      fmt.Println(adj[i],fruits[j])
+    }
+  }
+}
+
+Result:
+
+`big apple`
+`big orange`
+`big banana`
+`tasty apple`
+`tasty orange`
+`tasty banana`
+
+
+
+## The Range Keyword
+
+The `range` keyword is used to more easily iterate over an array, slice or map. It returns both the index and the value.
+
+The `range` keyword is used like this:
+
+Syntax
+`for index, value := array|slice|map {`
+   `// code to be executed for each iteration`
+`}`
+
+
+Example
+
+This example uses range to iterate over an array and print both the indexes and the values at each (idx stores the index, val stores the value):
+
+package main
+import ("fmt")
+
+func main() {
+  fruits := [3]string{"apple", "orange", "banana"}
+  for idx, val := range fruits {
+     fmt.Printf("%v\t%v\n", idx, val)
+  }
+}
+
+Result:
+
+`0      apple`
+`1      orange`
+`2      banana`
+
+
+Tip: To only show the value or the index, you can omit the other output using an underscore `(_)`.
+
+Example
+
+Here, we want to omit the indexes (idx stores the index, val stores the value):
+
+package main
+import ("fmt")
+
+func main() {
+  fruits := [3]string{"apple", "orange", "banana"}
+  for _, val := range fruits {
+     fmt.Printf("%v\n", val)
+  }
+}
+
+
+Result:
+
+`apple`
+`orange`
+`banana`
+
+
+Example
+
+Here, we want to omit the values (idx stores the index, val stores the value):
+
+package main
+import ("fmt")
+
+func main() {
+  fruits := [3]string{"apple", "orange", "banana"}
+
+  for idx, _ := range fruits {
+     fmt.Printf("%v\n", idx)
+  }
+}
+Result:
+
+`0`
+`1`
+`2`
+
+# Go Functions
+
+A function is a block of statements that can be used repeatedly in a program.
+
+A function will not execute automatically when a page loads.
+
+A function will be executed by a call to the function.
+
+### Create a Function
+
+To create (often referred to as declare) a function, do the following:
+
+* Use the `func` keyword.
+* Specify a name for the function, followed by parentheses ().
+* Finally, add code that defines what the function should do, inside curly braces {}.
+
+Syntax
+
+`func FunctionName() {`
+  `// code to be executed`
+`}`
+
+
+
+### Call a Function
+
+Functions are not executed immediately. They are "saved for later use", and will be executed when they are called.
+
+In the example below, we create a function named "myMessage()". The opening curly brace ( { ) indicates the beginning of the function code, and the closing curly brace ( } ) indicates the end of the function. The function outputs "I just got executed!". To call the function, just write its name followed by two parentheses ():
+
+Example
+
+package main
+import ("fmt")
+
+func myMessage() {
+  fmt.Println("I just got executed!")
+}
+
+func main() {
+  myMessage() // call the function
+}
+
+Result:
+
+`I just got executed!`
+
+A function can be called multiple times.
+
+Example
+
+package main
+import ("fmt")
+
+func myMessage() {
+  fmt.Println("I just got executed!")
+}
+
+func main() {
+  myMessage()
+  myMessage()
+  myMessage()
+}
+
+Result:
+
+`I just got executed!`
+`I just got executed!`
+`I just got executed!`
+
+### Naming Rules for Go Functions
+
+* A function name must start with a letter
+* A function name can only contain alpha-numeric characters and underscores (A-z, 0-9, and _ )
+* Function names are case-sensitive
+* A function name cannot contain spaces
+* If the function name consists of multiple words, techniques introduced for [multi-word variable naming](https://www.w3schools.com/go/go_multi_variable_declaration.php) can be used
+* Tip: Give the function a name that reflects what the function does!
+
+#  Go Function Parameters and Arguments
+
+### Parameters and Arguments
+
+Information can be passed to functions as a parameter. Parameters act as variables inside the function.
+
+Parameters and their types are specified after the function name, inside the parentheses. You can add as many parameters as you want, just separate them with a comma:
+
+Syntax
+
+`func FunctionName(param1 type, param2 type, param3 type) {`
+  `// code to be executed`
+`}`
+
+
+### Function With Parameter Example
+
+The following example has a function with one parameter (fname) of type string. When the familyName() function is called, we also pass along a name (e.g. Liam), and the name is used inside the function, which outputs several different first names, but an equal last name:
+
+Example
+
+package main
+import ("fmt")
+
+func familyName(fname string) {
+  fmt.Println("Hello", fname, "Refsnes")
+}
+
+func main() {
+  familyName("Liam")
+  familyName("Jenny")
+  familyName("Anja")
+}
+
+Result:
+
+`Hello Liam Refsnes`
+`Hello Jenny Refsnes`
+`Hello Anja Refsnes`
+
+
+Note: When a parameter is passed to the function, it is called an argument. So, from the example above: fname is a parameter, while Liam, Jenny and Anja are arguments.
+
+
