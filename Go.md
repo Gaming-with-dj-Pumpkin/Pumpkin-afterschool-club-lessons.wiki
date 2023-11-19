@@ -2846,3 +2846,815 @@ Result:
 Note: When a parameter is passed to the function, it is called an argument. So, from the example above: fname is a parameter, while Liam, Jenny and Anja are arguments.
 
 
+Multiple Parameters
+Inside the function, you can add as many parameters as you want:
+
+Example
+
+
+package main
+import ("fmt")
+
+func familyName(fname string, age int) {
+  fmt.Println("Hello", age, "year old", fname, "Refsnes")
+}
+
+func main() {
+  familyName("Liam", 3)
+  familyName("Jenny", 14)
+  familyName("Anja", 30)
+}
+
+
+Result:
+
+`Hello 3 year old Liam Refsnes`
+`Hello 14 year old Jenny Refsnes`
+`Hello 30 year old Anja Refsnes`
+
+
+Note: When you are working with multiple parameters, the function call must have the same number of arguments as there are parameters, and the arguments must be passed in the same order.
+
+
+
+# Go Function Returns
+
+Return Values
+If you want the function to return a value, you need to define the data type of the return value (such as int, string, etc), and also use the return keyword inside the function:
+
+Syntax
+
+`func FunctionName(param1 type, param2 type) type {`
+  `// code to be executed`
+  `return output`
+`}`
+
+
+Function Return Example
+
+Example
+
+Here, myFunction() receives two integers (x and y) and returns their addition (x + y) as integer (int):
+
+package main
+import ("fmt")
+
+func myFunction(x int, y int) int {
+  return x + y
+}
+
+func main() {
+  fmt.Println(myFunction(1, 2))
+}
+Result:
+
+`3`
+
+
+### Named Return Values
+
+In Go, you can name the return values of a function.
+
+Example
+
+Here, we name the return value as result (of type int), and return the value with a naked return (means that we use the return statement without specifying the variable name):
+
+package main
+import ("fmt")
+
+func myFunction(x int, y int) (result int) {
+  result = x + y
+  return
+}
+
+func main() {
+  fmt.Println(myFunction(1, 2))
+}
+Result:
+
+`3`
+
+
+The example above can also be written like this. Here, the return statement specifies the variable name:
+
+Example
+
+package main
+import ("fmt")
+
+func myFunction(x int, y int) (result int) {
+  result = x + y
+  return result
+}
+
+func main() {
+  fmt.Println(myFunction(1, 2))
+}
+
+
+
+### Store the Return Value in a Variable
+
+
+You can also store the return value in a variable, like this:
+
+
+
+Example
+Here, we store the return value in a variable called total:
+
+package main
+import ("fmt")
+
+func myFunction(x int, y int) (result int) {
+  result = x + y
+  return
+}
+
+func main() {
+  total := myFunction(1, 2)
+  fmt.Println(total)
+}
+
+
+### Multiple Return Values
+
+
+Go functions can also return multiple values.
+
+Example
+
+Here, myFunction() returns one integer (result) and one string (txt1):
+
+package main
+import ("fmt")
+
+func myFunction(x int, y string) (result int, txt1 string) {
+  result = x + x
+  txt1 = y + " World!"
+  return
+}
+
+func main() {
+  fmt.Println(myFunction(5, "Hello"))
+}
+
+Result:
+
+`10 Hello World!`
+
+
+Example
+
+Here, we store the two return values into two variables (a and b):
+
+package main
+import ("fmt")
+
+func myFunction(x int, y string) (result int, txt1 string) {
+  result = x + x
+  txt1 = y + " World!"
+  return
+}
+
+func main() {
+  a, b := myFunction(5, "Hello")
+  fmt.Println(a, b)
+}
+Result:
+
+`10 Hello World!`
+
+
+If we (for some reason) do not want to use some of the returned values, we can add an underscore (_), to omit this value.
+
+Example
+
+Here, we want to omit the first returned value (result - which is stored in variable a):
+
+package main
+import ("fmt")
+
+func myFunction(x int, y string) (result int, txt1 string) {
+  result = x + x
+  txt1 = y + " World!"
+  return
+}
+
+func main() {
+   _, b := myFunction(5, "Hello")
+  fmt.Println(b)
+}
+Result:
+
+`Hello World!`
+
+
+Example
+Here, we want to omit the second returned value (txt1 - which is stored in variable b):
+
+package main
+import ("fmt")
+
+func myFunction(x int, y string) (result int, txt1 string) {
+  result = x + x
+  txt1 = y + " World!"
+  return
+}
+
+func main() {
+   a, _ := myFunction(5, "Hello")
+  fmt.Println(a)
+}
+Result:
+
+`10`
+
+
+# Go Recursion Function
+
+### Recursion Functions
+
+Go accepts recursion functions. A function is recursive if it calls itself and reaches a stop condition.
+
+In the following example, testcount() is a function that calls itself. We use the x variable as the data, which increments with 1 (x + 1) every time we recurse. The recursion ends when the x variable equals to 11 (x == 11). 
+
+Example
+
+package main
+import ("fmt")
+
+func testcount(x int) int {
+  if x == 11 {
+    return 0
+  }
+  fmt.Println(x)
+  return testcount(x + 1)
+}
+
+func main(){
+  testcount(1)
+}
+Result:
+
+`1`
+`2`
+`3`
+`4`
+`5`
+`6`
+`7`
+`8`
+`9`
+`10`
+
+
+Recursion is a common mathematical and programming concept. This has the benefit of meaning that you can loop through data to reach a result.
+
+The developer should be careful with recursion functions as it can be quite easy to slip into writing a function which never terminates, or one that uses excess amounts of memory or processor power. However, when written correctly recursion can be a very efficient and mathematically-elegant approach to programming.
+
+In the following example, factorial_recursion() is a function that calls itself. We use the x variable as the data, which decrements (-1) every time we recurse. The recursion ends when the condition is not greater than 0 (i.e. when it is 0).
+
+Example
+
+package main
+import ("fmt")
+
+func factorial_recursion(x float64) (y float64) {
+  if x > 0 {
+     y = x * factorial_recursion(x-1)
+  } else {
+     y = 1
+  }
+  return
+}
+
+func main() {
+  fmt.Println(factorial_recursion(4))
+}
+Result:
+
+`24`
+
+To a new developer it can take some time to work out how exactly this works, best way to find out is by testing and modifying it.
+
+
+# Go Struct
+
+### Go Structures
+
+A struct (short for structure) is used to create a collection of members of different data types, into a single variable.
+
+While arrays are used to store multiple values of the same data type into a single variable, structs are used to store multiple values of different data types into a single variable.
+
+A struct can be useful for grouping data together to create records.
+
+# Declare a Struct
+
+To declare a structure in Go, use the type and struct keywords:
+
+Syntax
+
+`type struct_name struct {`
+  `member1 datatype;`
+  `member2 datatype;`
+  `member3 datatype;`
+  `...`
+`}`
+
+Example
+
+Here we declare a struct type Person with the following members: name, age, job and salary:
+
+type Person struct {
+  name string
+  age int
+  job string
+  salary int
+}
+
+Tip: Notice that the struct members above have different data types. name and job is of type string, while age and salary is of type int.
+
+### Access Struct Members
+
+
+To access any member of a structure, use the dot operator (.) between the structure variable name and the structure member:
+
+Example
+
+package main
+import ("fmt")
+
+type Person struct {
+  name string
+  age int
+  job string
+  salary int
+}
+
+func main() {
+  var pers1 Person
+var pers2 Person
+
+  // Pers1 specification
+  pers1.name = "Hege"
+  pers1.age = 45
+  pers1.job = "Teacher"
+  pers1.salary = 6000
+
+  // Pers2 specification
+  pers2.name = "Cecilie"
+  pers2.age = 24
+  pers2.job = "Marketing"
+  pers2.salary = 4500
+
+  // Access and print Pers1 info
+  fmt.Println("Name: ", pers1.name)
+  fmt.Println("Age: ", pers1.age)
+  fmt.Println("Job: ", pers1.job)
+  fmt.Println("Salary: ", pers1.salary)
+
+  // Access and print Pers2 info
+  fmt.Println("Name: ", pers2.name)
+  fmt.Println("Age: ", pers2.age)
+  fmt.Println("Job: ", pers2.job)
+  fmt.Println("Salary: ", pers2.salary)
+}
+
+Result:
+
+`Name: Hege`
+`Age: 45`
+`Job: Teacher`
+`Salary: 6000`
+`Name: Cecilie`
+`Age: 24`
+`Job: Marketing`
+`Salary: 4500`
+
+
+### Pass Struct as Function Arguments
+
+You can also pass a structure as a function argument, like this:
+
+Example
+
+package main
+import ("fmt")
+
+type Person struct {
+  name string
+  age int
+  job string
+  salary int
+}
+
+func main() {
+  var pers1 Person
+  var pers2 Person
+
+  // Pers1 specification
+  pers1.name = "Hege"
+  pers1.age = 45
+  pers1.job = "Teacher"
+  pers1.salary = 6000
+
+  // Pers2 specification
+  pers2.name = "Cecilie"
+  pers2.age = 24
+  pers2.job = "Marketing"
+  pers2.salary = 4500
+
+  // Print Pers1 info by calling a function
+  printPerson(pers1)
+
+  // Print Pers2 info by calling a function
+  printPerson(pers2)
+}
+
+func printPerson(pers Person) {
+  fmt.Println("Name: ", pers.name)
+  fmt.Println("Age: ", pers.age)
+  fmt.Println("Job: ", pers.job)
+  fmt.Println("Salary: ", pers.salary)
+}
+
+Result:
+
+`Name: Hege`
+`Age: 45`
+`Job: Teacher`
+`Salary: 6000`
+`Name: Cecilie`
+`Age: 24`
+`Job: Marketing`
+`Salary: 4500`
+
+
+# Go Maps
+
+Go Maps
+
+* Maps are used to store data values in key:value pairs.
+
+* Each element in a map is a key:value pair.
+
+* A map is an unordered and changeable collection that does not allow duplicates.
+
+* The length of a map is the number of its elements. You can find it using the **len()** function.
+
+* The default value of a map is nil.
+
+* Maps hold references to an underlying hash table.
+
+* Go has multiple ways for creating maps.
+
+Create Maps Using **var** and **:=**
+
+
+Syntax
+
+`var a = map[KeyType]ValueType{key1:value1, key2:value2,...}`
+`b := map[KeyType]ValueType{key1:value1, key2:value2,...}`
+
+Example
+
+This example shows how to create maps in Go. Notice the order in the code and in the output
+
+package main
+import ("fmt")
+
+func main() {
+  var a = map[string]string{"brand": "Ford", "model": "Mustang", "year": "1964"}
+  b := map[string]int{"Oslo": 1, "Bergen": 2, "Trondheim": 3, "Stavanger": 4}
+
+  fmt.Printf("a\t%v\n", a)
+  fmt.Printf("b\t%v\n", b)
+}
+
+Result:
+
+`a   map[brand:Ford model:Mustang year:1964]`
+`b   map[Bergen:2 Oslo:1 Stavanger:4 Trondheim:3]`
+
+
+Note: The order of the map elements defined in the code is different from the way that they are stored. The data are stored in a way to have efficient data retrieval from the map.
+
+# Create Maps Using **make()**Function:
+
+Syntax
+
+`var a = make(map[KeyType]ValueType)`
+`b := make(map[KeyType]ValueType)`
+
+Example
+
+This example shows how to create maps in Go using the make()function.
+
+package main
+import ("fmt")
+
+func main() {
+  var a = make(map[string]string) // The map is empty now
+  a["brand"] = "Ford"
+  a["model"] = "Mustang"
+  a["year"] = "1964"
+                                 // a is no longer empty
+  b := make(map[string]int)
+  b["Oslo"] = 1
+  b["Bergen"] = 2
+  b["Trondheim"] = 3
+  b["Stavanger"] = 4
+
+  fmt.Printf("a\t%v\n", a)
+  fmt.Printf("b\t%v\n", b)
+}
+
+Result:
+
+`a   map[brand:Ford model:Mustang year:1964]`
+`b   map[Bergen:2 Oslo:1 Stavanger:4 Trondheim:3]`
+
+
+### Create an Empty Map
+
+There are two ways to create an empty map. One is by using the `**make()**`function and the other is by using the following syntax.
+
+Syntax
+
+`var a map[KeyType]ValueType`
+
+Note: The make()function is the right way to create an empty map. If you make an empty map in a different way and write to it, it will causes a runtime panic.
+
+Example
+
+This example shows the difference between declaring an empty map using with the make()function and without it.
+
+package main
+import ("fmt")
+
+func main() {
+  var a = make(map[string]string)
+  var b map[string]string
+
+  fmt.Println(a == nil)
+  fmt.Println(b == nil)
+}
+
+Result:
+
+`false`
+`true`
+
+
+### Allowed Key Types
+
+The map key can be of any data type for which the equality operator (==) is defined. These include:
+
+* Booleans
+* Numbers
+* Strings
+* Arrays
+* Pointers
+* Structs
+* Interfaces (as long as the dynamic type supports equality)
+
+Invalid key types are:
+
+
+* Slices
+* Maps
+* Functions
+
+These types are invalid because the equality operator (==) is not defined for them.
+
+### Allowed Value Types
+
+The map values can be any type.
+
+### Access Map Elements
+
+You can access map elements by:
+
+Syntax
+
+`value = map_name[key]`
+
+Example
+
+package main
+import ("fmt")
+
+func main() {
+  var a = make(map[string]string)
+  a["brand"] = "Ford"
+  a["model"] = "Mustang"
+  a["year"] = "1964"
+
+  fmt.Printf(a["brand"])
+}
+Result:
+
+`Ford`
+
+
+### Update and Add Map Elements
+
+Updating or adding an elements are done by:
+
+Syntax
+
+`map_name[key] = value`
+
+Example
+
+This example shows how to update and add elements to a map.
+
+package main
+import ("fmt")
+
+func main() {
+  var a = make(map[string]string)
+  a["brand"] = "Ford"
+  a["model"] = "Mustang"
+  a["year"] = "1964"
+
+  fmt.Println(a)
+
+  a["year"] = "1970" // Updating an element
+  a["color"] = "red" // Adding an element
+
+  fmt.Println(a)
+}
+
+Result:
+
+`map[brand:Ford model:Mustang year:1964]`
+`map[brand:Ford color:red model:Mustang year:1970]`
+
+
+Remove Element from Map
+Removing elements is done using the delete() function.
+
+Syntax
+
+`delete(map_name, key)`
+
+Example
+
+package main
+import ("fmt")
+
+func main() {
+  var a = make(map[string]string)
+  a["brand"] = "Ford"
+  a["model"] = "Mustang"
+  a["year"] = "1964"
+
+  fmt.Println(a)
+
+  delete(a,"year")
+
+  fmt.Println(a)
+}
+
+Result:
+
+map[brand:Ford model:Mustang year:1964]
+map[brand:Ford model:Mustang]
+
+### Check For Specific Elements in a Map
+
+You can check if a certain key exists in a map using:
+
+Syntax
+
+`val, ok :=map_name[key]`
+
+If you only want to check the existence of a certain key, you can use the blank identifier (_) in place of val.
+
+Example
+
+package main
+import ("fmt")
+
+func main() {
+  var a = map[string]string{"brand": "Ford", "model": "Mustang", "year": "1964", "day":""}
+
+  val1, ok1 := a["brand"] // Checking for existing key and its value
+  val2, ok2 := a["color"] // Checking for non-existing key and its value
+  val3, ok3 := a["day"]   // Checking for existing key and its value
+  _, ok4 := a["model"]    // Only checking for existing key and not its value
+
+  fmt.Println(val1, ok1)
+  fmt.Println(val2, ok2)
+  fmt.Println(val3, ok3)
+  fmt.Println(ok4)
+}
+
+Result:
+
+`Ford true`
+ `false`
+ `true`
+`true`
+
+
+Example Explained
+In this example, we checked for existence of different keys in the map.
+
+The key "color" does not exist in the map. So the value is an empty string ('').
+
+The ok2 variable is used to find out if the key exist or not. Because we would have got the same value if the value of the "color" key was empty. This is the case for val3.
+
+### Maps Are References
+
+Maps are references to hash tables.
+
+If two map variables refer to the same hash table, changing the content of one variable affect the content of the other.
+
+Example
+
+package main
+import ("fmt")
+
+func main() {
+  var a = map[string]string{"brand": "Ford", "model": "Mustang", "year": "1964"}
+  b := a
+
+  fmt.Println(a)
+  fmt.Println(b)
+
+  b["year"] = "1970"
+  fmt.Println("After change to b:")
+
+  fmt.Println(a)
+  fmt.Println(b)
+}
+
+Result:
+
+`map[brand:Ford model:Mustang year:1964]`
+`map[brand:Ford model:Mustang year:1964]`
+`After change to b:`
+`map[brand:Ford model:Mustang year:1970]`
+`map[brand:Ford model:Mustang year:1970]`
+
+### Iterate Over Maps
+
+You can use range to iterate over maps.
+
+Example
+
+This example shows how to iterate over the elements in a map. Note the order of the elements in the output.
+
+package main
+import ("fmt")
+
+func main() {
+  a := map[string]int{"one": 1, "two": 2, "three": 3, "four": 4}
+
+  for k, v := range a {
+    fmt.Printf("%v : %v, ", k, v)
+  }
+}
+
+Result:
+
+`two : 2, three : 3, four : 4, one : 1,`
+
+### Iterate Over Maps in a Specific Order
+
+Maps are unordered data structures. If you need to iterate over a map in a specific order, you must have a separate data structure that specifies that order.
+
+Example
+
+package main
+import ("fmt")
+
+func main() {
+  a := map[string]int{"one": 1, "two": 2, "three": 3, "four": 4}
+
+  var b []string             // defining the order
+  b = append(b, "one", "two", "three", "four")
+
+  for k, v := range a {        // loop with no order
+    fmt.Printf("%v : %v, ", k, v)
+  }
+
+  fmt.Println()
+
+  for _, element := range b {  // loop with the defined order
+    fmt.Printf("%v : %v, ", element, a[element])
+  }
+}
+
+Result:
+
+`two : 2, three : 3, four : 4, one : 1,`
+`one : 1, two : 2, three : 3, four : 4,`
+
+
+
+
+that all it for this lessons
