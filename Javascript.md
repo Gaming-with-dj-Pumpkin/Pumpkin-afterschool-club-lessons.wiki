@@ -1,0 +1,1733 @@
+JavaScript is the world's most popular programming language.
+
+JavaScript is the programming language of the Web.
+
+JavaScript is easy to learn.
+
+This tutorial will teach you JavaScript from basic to advanced.
+
+### Examples in Each Chapter
+
+With our "Try it Yourself" editor, you can edit the source code and view the result.
+
+Example
+
+My First JavaScript
+Click me to display Date and Time
+
+Use the Menu
+We recommend reading this tutorial, in the sequence listed in the menu.
+
+If you have a large screen, the menu will always be present on the left.
+
+If you have a small screen, open the menu by clicking the top menu sign ☰.
+
+Learn by Examples
+
+Examples are better than 1000 words. Examples are often easier to understand than text explanations.
+
+This tutorial supplements all explanations with clarifying "Try it Yourself" examples.
+
+If you try all the examples, you will learn a lot about JavaScript, in a very short time!
+
+Why Study JavaScript?
+JavaScript is one of the 3 languages all web developers must learn:
+
+   1. [HTML](https://www.w3schools.com/html/default.asp) to define the content of web pages
+
+   2. [CSS](https://www.w3schools.com/css/default.asp) to specify the layout of web pages
+
+   3. JavaScript to program the behavior of web pages
+
+This tutorial covers every version of JavaScript:
+
+* The Original JavaScript ES1 ES2 ES3 (1997-1999)
+* The First Main Revision ES5 (2009)
+* The Second Revision ES6 (2015)
+* All Yearly Additions (2016, 2017, 2018, 2019, 2020)
+
+Learning Speed
+
+In this tutorial, the learning speed is your choice.
+
+Everything is up to you.
+
+If you are struggling, take a break, or re-read the material.
+
+Always make sure you understand all the "Try-it-Yourself" examples.
+
+The only way to become a clever programmer is to: Practice. Practice. Practice. Code. Code. Code !
+
+# JavaScript Introduction
+
+## JavaScript Can Change HTML Content
+
+One of many JavaScript HTML methods is getElementById().
+
+The example below "finds" an HTML element (with id="demo"), and changes the element content (innerHTML) to "Hello JavaScript":
+
+Example
+
+document.getElementById("demo").innerHTML = "Hello JavaScript";
+JavaScript accepts both double and single quotes:
+
+Example
+
+document.getElementById('demo').innerHTML = 'Hello JavaScript';
+
+### JavaScript Can Change HTML Attribute Values
+
+In this example JavaScript changes the value of the src (source) attribute of an <img> tag:
+
+the Light Bulb
+
+Turn on the light ![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/082ab25e-58a3-427f-b552-e01346ceea2d)
+ Turn off the light
+
+### JavaScript Can Change HTML Styles (CSS)
+
+Changing the style of an HTML element, is a variant of changing an HTML attribute:
+
+Example
+document.getElementById("demo").style.fontSize = "35px";
+
+
+### JavaScript Can Hide HTML Elements
+
+Hiding HTML elements can be done by changing the display style:
+
+Example
+
+document.getElementById("demo").style.display = "none";
+
+### JavaScript Can Show HTML Elements
+
+Showing hidden HTML elements can also be done by changing the display style:
+
+Example
+
+document.getElementById("demo").style.display = "block";
+
+
+Did You Know?
+
+JavaScript and [Java](https://www.w3schools.com/java/default.asp) are completely different languages, both in concept and design.
+
+JavaScript was invented by Brendan Eich in 1995, and became an ECMA standard in 1997.
+
+ECMA-262 is the official name of the standard. ECMAScript is the official name of the language.
+
+## JavaScript Where To
+
+### The <script> Tag
+
+In HTML, JavaScript code is inserted between <script> and </script> tags.
+
+Example
+
+<script>
+document.getElementById("demo").innerHTML = "My First JavaScript";
+</script>
+
+
+Old JavaScript examples may use a type attribute: <script type="text/javascript">.
+The type attribute is not required. JavaScript is the default scripting language in HTML.
+
+### JavaScript Functions and Events
+
+A JavaScript function is a block of JavaScript code, that can be executed when "called" for.
+
+For example, a function can be called when an event occurs, like when the user clicks a button.
+
+You will learn much more about functions and events in later chapters.
+
+### JavaScript in <head> or <body>
+
+You can place any number of scripts in an HTML document.
+
+Scripts can be placed in the <body>, or in the <head> section of an HTML page, or in both.
+
+### JavaScript in <head>
+
+In this example, a JavaScript function is placed in the <head> section of an HTML page.
+
+The function is invoked (called) when a button is clicked:
+
+Example
+
+_**`<!DOCTYPE html>`**_
+_**`<html>`**_
+_**`<head>`**_
+_**`<script>`**_
+_**`function myFunction() {`**_
+  _**`document.getElementById("demo").innerHTML = "Paragraph changed.";`**_
+_**`}`**_
+_**`</script>`**_
+_**`</head>`**_
+_**`<body>`**_
+_**`<h2>Demo JavaScript in Head</h2>`**_
+
+_**`<p id="demo">A Paragraph</p>`**_
+_**`<button type="button" onclick="myFunction()">Try it</button>`**_
+
+_**`</body>`**_
+_**`</html>`**_
+
+
+JavaScript in <body>
+In this example, a JavaScript function is placed in the <body> section of an HTML page.
+
+The function is invoked (called) when a button is clicked:
+
+Example
+
+`<!DOCTYPE html>`
+`<html>`
+`<body>`
+
+`<h2>Demo JavaScript in Body</h2>`
+
+`<p id="demo">A Paragraph</p>`
+
+`<button type="button" onclick="myFunction()">Try it</button>`
+
+`<script>`
+`function myFunction() {`
+  `document.getElementById("demo").innerHTML = "Paragraph changed.";`
+`}`
+`</script>`
+
+`</body>`
+`</html>`
+
+
+
+
+
+Placing scripts at the bottom of the <body> element improves the display speed, because script interpretation slows down the display.
+
+### External JavaScript
+
+Scripts can also be placed in external files:
+
+External file: myScript.js
+function myFunction() {
+  document.getElementById("demo").innerHTML = "Paragraph changed.";
+}
+External scripts are practical when the same code is used in many different web pages.
+
+JavaScript files have the file extension .js.
+
+To use an external script, put the name of the script file in the src (source) attribute of a <script> tag:
+
+Example
+
+<script src="myScript.js"></script>
+You can place an external script reference in <head> or <body> as you like.
+
+The script will behave as if it was located exactly where the <script> tag is located.
+
+External scripts cannot contain <script> tags.
+
+
+### External JavaScript Advantages
+
+Placing scripts in external files has some advantages:
+
+It separates HTML and code
+It makes HTML and JavaScript easier to read and maintain
+Cached JavaScript files can speed up page loads
+To add several script files to one page  - use several script tags:
+
+Example
+
+<script src="myScript1.js"></script>
+<script src="myScript2.js"></script>
+
+External References
+An external script can be referenced in 3 different ways:
+
+* With a full URL (a full web address)
+* With a file path (like /js/)
+* Without any path
+
+This example uses a full URL to link to myScript.js:
+
+Example
+
+`<script src="https://www.w3schools.com/js/myScript.js"></script>`
+
+
+This example uses a file path to link to myScript.js:
+
+Example
+
+<script src="/js/myScript.js"></script>
+
+This example uses no path to link to myScript.js:
+
+Example
+
+<script src="myScript.js"></script>
+
+You can read more about file paths in the chapter [HTML File Paths](https://www.w3schools.com/html/html_filepaths.asp).
+
+# JavaScript Output
+
+### JavaScript Display Possibilities
+
+JavaScript can "display" data in different ways:
+
+* Writing into an HTML element, using innerHTML.
+* Writing into the HTML output using document.write().
+* Writing into an alert box, using window.alert().
+* Writing into the browser console, using console.log().
+
+
+# Using innerHTML
+
+To access an HTML element, JavaScript can use the document.getElementById(id) method.
+
+The id attribute defines the HTML element. The innerHTML property defines the HTML content:
+
+
+Example
+
+`<!DOCTYPE html>`
+`<html>`
+`<body>`
+
+`<h1>My First Web Page</h1>`
+`<p>My First Paragraph</p>`
+
+`<p id="demo"></p>`
+
+`<script>`
+`document.getElementById("demo").innerHTML = 5 + 6;`
+`</script>`
+
+`</body>`
+`</html>`
+
+
+Changing the innerHTML property of an HTML element is a common way to display data in HTML.
+
+Using document.write()
+
+For testing purposes, it is convenient to use document.write():
+
+Example
+
+`<!DOCTYPE html>`
+`<html>`
+`<body>`
+
+`<h1>My First Web Page</h1>`
+`<p>My first paragraph.</p>`
+
+`<script>`
+`document.write(5 + 6);`
+`</script>`
+
+`</body>`
+`</html>`
+
+Using document.write() after an HTML document is loaded, will delete all existing HTML:
+
+Example
+
+`<!DOCTYPE html>`
+`<html>`
+`<body>`
+
+`<h1>My First Web Page</h1>`
+`<p>My first paragraph.</p>`
+
+`<button type="button" onclick="document.write(5 + 6)">Try it</button>`
+
+`</body>`
+`</html>`
+
+The document.write() method should only be used for testing.
+
+Using window.alert()
+You can use an alert box to display data:
+
+Example
+
+`<!DOCTYPE html>`
+`<html>`
+`<body>`
+
+`<h1>My First Web Page</h1>`
+`<p>My first paragraph.</p>`
+
+`<script>`
+`window.alert(5 + 6);`
+`</script>`
+
+`</body>`
+`</html>`
+
+
+You can skip the window keyword.
+
+In JavaScript, the window object is the global scope object. This means that variables, properties, and methods by default belong to the window object. This also means that specifying the window keyword is optional
+
+Example
+
+`<!DOCTYPE html>`
+`<html>`
+`<body>`
+
+`<h1>My First Web Page</h1>`
+`<p>My first paragraph.</p>`
+
+`<script>`
+`alert(5 + 6);`
+`</script>`
+
+`</body>`
+`</html>`
+
+
+# Using console.log()
+
+For debugging purposes, you can call the console.log() method in the browser to display data.
+
+You will learn more about debugging in a later chapter.
+
+Example
+
+`<!DOCTYPE html>`
+`<html>`
+`<body>`
+
+`<script>`
+`console.log(5 + 6);`
+`</script>`
+
+`</body>`
+`</html>`
+
+# JavaScript Print
+
+JavaScript does not have any print object or print methods.
+
+You cannot access output devices from JavaScript.
+
+The only exception is that you can call the `window.print()` method in the browser to print the content of the current window.
+
+Example
+
+`<!DOCTYPE html>`
+`<html>`
+`<body>`
+
+`<button onclick="window.print()">Print this page</button>`
+
+`</body>`
+`</html>`
+
+### JavaScript Statements
+
+Example
+
+let x, y, z;    // Statement 1
+x = 5;          // Statement 2
+y = 6;          // Statement 3
+z = x + y;      // Statement 4
+
+## JavaScript Programs
+
+
+* A computer program is a list of "instructions" to be "executed" by a computer.
+
+* In a programming language, these programming instructions are called statements.
+
+* A JavaScript program is a list of programming statements.
+
+In HTML, JavaScript programs are executed by the web browser.
+
+# JavaScript Statements
+
+JavaScript statements are composed of:
+
+Values, Operators, Expressions, Keywords, and Comments.
+
+This statement tells the browser to write "Hello Dolly." inside an HTML element with id="demo":
+
+Example
+
+document.getElementById("demo").innerHTML = "Hello Dolly.";
+
+Most JavaScript programs contain many JavaScript statements.
+
+The statements are executed, one by one, in the same order as they are written.
+
+# Semicolons ;
+Semicolons separate JavaScript statements.
+
+Add a semicolon at the end of each executable statement:
+
+Examples
+
+let a, b, c;  // Declare 3 variables
+a = 5;        // Assign the value 5 to a
+b = 6;        // Assign the value 6 to b
+c = a + b;    // Assign the sum of a and b to c
+
+When separated by semicolons, multiple statements on one line are allowed:
+
+a = 5; b = 6; c = a + b;
+
+
+On the web, you might see examples without semicolons.
+Ending statements with semicolon is not required, but highly recommended.
+
+### JavaScript White Space
+
+JavaScript ignores multiple spaces. You can add white space to your script to make it more readable.
+
+The following lines are equivalent:
+
+let person = "Hege";
+let person="Hege";
+
+A good practice is to put spaces around operators ( = + - * / ):
+
+let x = y + z;
+
+### JavaScript Line Length and Line Breaks
+
+For best readability, programmers often like to avoid code lines longer than 80 characters.
+
+If a JavaScript statement does not fit on one line, the best place to break it is after an operator:
+
+Example
+
+document.getElementById("demo").innerHTML =
+"Hello Dolly!";
+
+## JavaScript Code Blocks
+
+JavaScript statements can be grouped together in code blocks, inside curly brackets {...}.
+
+The purpose of code blocks is to define statements to be executed together.
+
+One place you will find statements grouped together in blocks, is in JavaScript functions:
+
+
+
+Example
+
+function myFunction() {
+  document.getElementById("demo1").innerHTML = "Hello Dolly!";
+  document.getElementById("demo2").innerHTML = "How are you?";
+}
+
+In this tutorial we use 2 spaces of indentation for code blocks.
+You will learn more about functions later in this tutorial.
+
+# JavaScript Keywords
+
+JavaScript statements often start with a keyword to identify the JavaScript action to be performed.
+
+Our [Reserved Words Reference](https://www.w3schools.com/js/js_reserved.asp) lists all JavaScript keywords.
+
+Here is a list of some of the keywords you will learn about in this tutorial:
+
+
+<html>
+<body>
+<!--StartFragment-->
+Keyword | Description
+-- | --
+var | Declares a variable
+let | Declares a block variable
+const | Declares a block constant
+if | Marks a block of statements to be executed on a condition
+switch | Marks a block of statements to be executed in different cases
+for | Marks a block of statements to be executed in a loop
+function | Declares a function
+return | Exits a function
+try | Implements error handling to a block of statements
+
+<!--EndFragment-->
+</body>
+</html>
+
+JavaScript keywords are reserved words. Reserved words cannot be used as names for variables.
+
+# JavaScript Syntax
+
+JavaScript syntax is the set of rules, how JavaScript programs are constructed:
+
+// How to create variables:
+var x;
+let y;
+
+// How to use variables:
+x = 5;
+y = 6;
+let z = x + y;
+
+## JavaScript Values
+
+The JavaScript syntax defines two types of values:
+
+Fixed values
+Variable values
+Fixed values are called Literals.
+
+Variable values are called Variables.
+
+JavaScript Literals
+The two most important syntax rules for fixed values are:
+
+1. Numbers are written with or without decimals:
+
+`10.50`
+
+`1001`
+
+2 **Strings** are text, written within double or single quotes:
+
+`"John Doe"`
+
+`'John Doe'`
+
+# JavaScript Variables
+
+In a programming language, variables are used to store data values.
+
+JavaScript uses the keywords var, let and const to declare variables.
+
+An equal sign is used to assign values to variables.
+
+In this example, x is defined as a variable. Then, x is assigned (given) the value 6:
+
+let x;
+x = 6;
+
+
+### JavaScript Operators
+
+JavaScript uses arithmetic operators `( + - * / )` to compute values:
+
+`(5 + 6) * 10`
+
+
+
+JavaScript uses an assignment operator ( `=` ) to assign values to variables:
+
+`let x, y;`
+`x = 5;`
+`y = 6;`
+
+### JavaScript Expressions
+
+An expression is a combination of values, variables, and operators, which computes to a value.
+
+The computation is called an evaluation.
+
+For example, 5 * 10 evaluates to 50:
+
+`5 * 10`
+
+Expressions can also contain variable values:
+
+x * 10
+
+The values can be of various types, such as numbers and strings.
+
+For example, "John" + " " + "Doe", evaluates to "John Doe":
+
+"John" + " " + "Doe"
+
+### JavaScript Keywords
+
+JavaScript keywords are used to identify actions to be performed.
+
+The let keyword tells the browser to create variables:
+
+let x, y;
+x = 5 + 6;
+y = x * 10;
+
+The var keyword also tells the browser to create variables:
+
+var x, y;
+x = 5 + 6;
+y = x * 10;
+
+
+In these examples, using var or let will produce the same result.
+
+You will learn more about var and let later in this tutorial.
+
+## JavaScript Comments
+
+Not all JavaScript statements are "executed".
+
+Code after double slashes // or between /* and */ is treated as a comment.
+
+Comments are ignored, and will not be executed:
+
+let x = 5;   // I will be executed
+
+// x = 6;   I will NOT be executed
+
+You will learn more about comments in a later chapter.
+
+JavaScript Identifiers / Names
+Identifiers are JavaScript names.
+
+Identifiers are used to name variables and keywords, and functions.
+
+The rules for legal names are the same in most programming languages.
+
+A JavaScript name must begin with:
+
+A letter (A-Z or a-z)
+A dollar sign ($)
+Or an underscore (_)
+Subsequent characters may be letters, digits, underscores, or dollar signs.
+
+## Note
+Numbers are not allowed as the first character in names.
+
+This way JavaScript can easily distinguish identifiers from numbers.
+
+## JavaScript is Case Sensitive
+
+All JavaScript identifiers are case sensitive. 
+
+The variables lastName and lastname, are two different variables:
+
+`let lastname, lastName;`
+`lastName = "Doe";`
+`lastname = "Peterson";`
+
+JavaScript does not interpret LET or Let as the keyword let.
+
+## JavaScript and Camel Case
+
+Historically, programmers have used different ways of joining multiple words into one variable name:
+
+**Hyphens:**
+
+first-name, last-name, master-card, inter-city.
+
+Hyphens are not allowed in JavaScript. They are reserved for subtractions.
+
+**Underscore:**
+
+first_name, last_name, master_card, inter_city.
+
+Upper Camel Case (Pascal Case):
+
+FirstName, LastName, MasterCard, InterCity.
+
+**Lower Camel Case:**
+
+JavaScript programmers tend to use camel case that starts with a lowercase letter:
+
+firstName, lastName, masterCard, interCity.
+
+### JavaScript Character Set
+
+JavaScript uses the Unicode character set.
+
+Unicode covers (almost) all the characters, punctuations, and symbols in the world.
+
+For a closer look, please study our [Complete Unicode Reference](https://www.w3schools.com/charsets/ref_html_utf8.asp).
+
+# JavaScript Comments
+
+JavaScript comments can be used to explain JavaScript code, and to make it more readable.
+
+JavaScript comments can also be used to prevent execution, when testing alternative code.
+
+## Single Line Comments
+
+Single line comments start with `//`
+
+Any text between `//` and the end of the line will be ignored by JavaScript (will not be executed).
+
+This example uses a single-line comment before each code line:
+
+Example
+
+// Change heading:
+document.getElementById("myH").innerHTML = "My First Page";
+
+// Change paragraph:
+document.getElementById("myP").innerHTML = "My first paragraph.";
+
+
+This example uses a single line comment at the end of each line to explain the code:
+
+Example
+
+
+let x = 5;      // Declare x, give it the value of 5
+let y = x + 2;  // Declare y, give it the value of x + 2
+
+
+
+## Multi-line Comments
+
+Multi-line comments start with `/* `and end with `*/`.
+
+Any text between `/*` and `*/` will be ignored by JavaScript.
+
+This example uses a multi-line comment (a comment block) to explain the code:
+
+Example
+
+/*
+The code below will change
+the heading with id = "myH"
+and the paragraph with id = "myP"
+in my web page:
+*/
+document.getElementById("myH").innerHTML = "My First Page";
+document.getElementById("myP").innerHTML = "My first paragraph.";
+
+
+It is most common to use single line comments.
+Block comments are often used for formal documentation.
+
+### Using Comments to Prevent Execution
+
+Using comments to prevent execution of code is suitable for code testing.
+
+Adding // in front of a code line changes the code lines from an executable line to a comment.
+
+This example uses // to prevent execution of one of the code lines:
+
+Example
+
+//document.getElementById("myH").innerHTML = "My First Page";
+document.getElementById("myP").innerHTML = "My first paragraph.";
+
+This example uses a comment block to prevent execution of multiple lines:
+
+Example
+
+/*
+document.getElementById("myH").innerHTML = "My First Page";
+document.getElementById("myP").innerHTML = "My first paragraph.";
+*/
+
+
+# JavaScript Variables
+
+Variables are Containers for Storing Data
+JavaScript Variables can be declared in 4 ways:
+
+* Automatically
+* Using var
+* Using let
+* Using const
+
+In this first example, x, y, and z are undeclared variables.
+
+They are automatically declared when first used:
+
+Example
+
+x = 5;
+y = 6;
+z = x + y;
+
+Note
+
+It is considered good programming practice to always declare variables before use.
+
+From the examples you can guess:
+
+* x stores the value 5
+* y stores the value 6
+* z stores the value 11
+
+Example using var
+
+var x = 5;
+var y = 6;
+var z = x + y;
+
+Note
+
+The var keyword was used in all JavaScript code from 1995 to 2015.
+
+The let and const keywords were added to JavaScript in 2015.
+
+The var keyword should only be used in code written for older browsers.
+
+Example using let
+
+let x = 5;
+let y = 6;
+let z = x + y;
+
+Example using const
+
+const x = 5;
+const y = 6;
+const z = x + y;
+
+Mixed Example
+
+const price1 = 5;
+const price2 = 6;
+let total = price1 + price2;
+
+The two variables price1 and price2 are declared with the const keyword.
+
+These are constant values and cannot be changed.
+
+The variable total is declared with the let keyword.
+
+The value total can be changed.
+
+
+When to Use var, let, or const?
+
+1. Always declare variables
+
+2. Always use const if the value should not be changed
+
+3. Always use const if the type should not be changed (Arrays and Objects)
+
+4. Only use let if you can't use const
+
+5. Only use var if you MUST support old browsers.
+
+
+
+
+### Just Like Algebra
+
+Just like in algebra, variables hold values:
+
+let x = 5;
+let y = 6;
+Just like in algebra, variables are used in expressions:
+
+let z = x + y;
+From the example above, you can guess that the total is calculated to be 11.
+
+## Note
+
+Variables are containers for storing values
+
+### JavaScript Identifiers
+
+All JavaScript variables must be identified with unique names.
+
+These unique names are called identifiers.
+
+Identifiers can be short names (like x and y) or more descriptive names (age, sum, totalVolume).
+
+The general rules for constructing names for variables (unique identifiers) are:
+
+* Names can contain letters, digits, underscores, and dollar signs.
+* Names must begin with a letter.
+* Names can also begin with $ and _ (but we will not use it in this tutorial).
+* Names are case sensitive (y and Y are different variables).
+* Reserved words (like JavaScript keywords) cannot be used as names.
+
+## Note
+
+JavaScript identifiers are case-sensitive.
+
+### The Assignment Operator
+
+In JavaScript, the equal sign (=) is an "assignment" operator, not an "equal to" operator.
+
+This is different from algebra. The following does not make sense in algebra:
+
+`x = x + 5`
+
+In JavaScript, however, it makes perfect sense: it assigns the value of x + 5 to x.
+
+(It calculates the value of x + 5 and puts the result into x. The value of x is incremented by 5.)
+
+## Note
+
+The "equal to" operator is written like == in JavaScript.
+
+### JavaScript Data Types
+
+JavaScript variables can hold numbers like 100 and text values like "John Doe".
+
+In programming, text values are called text strings.
+
+JavaScript can handle many types of data, but for now, just think of numbers and strings.
+
+Strings are written inside double or single quotes. Numbers are written without quotes.
+
+If you put a number in quotes, it will be treated as a text string.
+
+Example
+
+const pi = 3.14;
+let person = "John Doe";
+let answer = 'Yes I am!';
+
+### Declaring a JavaScript Variable
+
+Creating a variable in JavaScript is called "declaring" a variable.
+
+You declare a JavaScript variable with the var or the let keyword:
+
+`var carName;`
+
+or:
+
+`let carName;`
+After the declaration, the variable has no value (technically it is undefined).
+
+To assign a value to the variable, use the equal sign:
+
+`carName = "Volvo";`
+
+You can also assign a value to the variable when you declare it:
+
+`let carName = "Volvo";`
+
+In the example below, we create a variable called carName and assign the value "Volvo" to it.
+
+Then we "output" the value inside an HTML paragraph with id="demo":
+
+Example
+
+<p id="demo"></p>
+
+<script>
+let carName = "Volvo";
+document.getElementById("demo").innerHTML = carName;
+</script>
+
+Note
+It's a good programming practice to declare all variables at the beginning of a script.
+
+# One Statement, Many Variables
+
+You can declare many variables in one statement.
+
+Start the statement with let and separate the variables by comma:
+
+Example
+
+`let person = "John Doe", carName = "Volvo", price = 200;`
+
+A declaration can span multiple lines:
+
+Example
+
+`let person = "John Doe",`
+`carName = "Volvo",`
+`price = 200;`
+
+### Value = undefined
+
+In computer programs, variables are often declared without a value. The value can be something that has to be calculated, or something that will be provided later, like user input.
+
+A variable declared without a value will have the value undefined.
+
+The variable carName will have the value undefined after the execution of this statement:
+
+Example
+
+`let carName;`
+
+### Re-Declaring JavaScript Variables
+
+If you re-declare a JavaScript variable declared with var, it will not lose its value.
+
+The variable carName will still have the value "Volvo" after the execution of these statements:
+
+Example
+
+`var carName = "Volvo";`
+`var carName;`
+
+
+**Note**
+
+You cannot re-declare a variable declared with let or const.
+
+This will not work:
+
+`let carName = "Volvo";`
+`let carName;`
+
+### JavaScript Arithmetic
+
+As with algebra, you can do arithmetic with JavaScript variables, using operators like `=` and `+`:
+
+Example
+
+`let x = 5 + 2 + 3;`
+
+You can also add strings, but strings will be concatenated:
+
+Example
+
+`let x = "John" + " " + "Doe";`
+
+
+Also try this:
+
+Example
+
+`let x = "5" + 2 + 3;`
+
+
+**Note**
+
+If you put a number in quotes, the rest of the numbers will be treated as strings, and concatenated.
+
+Now try this:
+
+Example
+
+let x = 2 + 3 + "5";
+
+### JavaScript Dollar Sign $
+
+Since JavaScript treats a dollar sign as a letter, identifiers containing $ are valid variable names:
+
+Example
+
+`let $ = "Hello World";`
+`let $$$ = 2;`
+`let $myMoney = 5;`
+
+
+Using the dollar sign is not very common in JavaScript, but professional programmers often use it as an alias for the main function in a JavaScript library.
+
+In the JavaScript library jQuery, for instance, the main function $ is used to select HTML elements. In jQuery $("p"); means "select all p elements".
+
+### JavaScript Underscore (_)
+
+Since JavaScript treats underscore as a letter, identifiers containing _ are valid variable names:
+
+Example
+
+`let _lastName = "Johnson";`
+`let _x = 2;`
+`let _100 = 5;`
+
+
+Using the underscore is not very common in JavaScript, but a convention among professional programmers is to use it as an alias for "private (hidden)" variables.
+
+# JavaScript Let
+
+The let keyword was introduced in [ES6 (2015)](https://www.w3schools.com/js/js_es6.asp)
+
+Variables defined with let cannot be **Redeclared**
+
+Variables defined with let must be **Declared before use**
+
+Variables defined with let have **Block Scope**
+
+### Cannot be Redeclared
+
+Variables defined with let can not be redeclared.
+
+You can not accidentally redeclare a variable declared with let.
+
+With let you can not do this:
+
+let x = "John Doe";
+
+let x = 0;
+
+With var you can:
+
+var x = "John Doe";
+
+var x = 0;
+
+## Block Scope
+
+Before ES6 (2015), JavaScript had Global Scope and Function Scope.
+
+ES6 introduced two important new JavaScript keywords: let and const.
+
+These two keywords provide Block Scope in JavaScript.
+
+Variables declared inside a { } block cannot be accessed from outside the block:
+
+Example
+
+{
+  let x = 2;
+}
+// x can NOT be used here
+
+Variables declared with the var keyword can NOT have block scope.
+
+Variables declared inside a { } block can be accessed from outside the block.
+
+Example
+
+{
+  var x = 2;
+}
+// x CAN be used here
+
+
+### Redeclaring Variables
+
+Redeclaring a variable using the var keyword can impose problems.
+
+Redeclaring a variable inside a block will also redeclare the variable outside the block:
+
+Example
+
+var x = 10;
+// Here x is 10
+
+{
+var x = 2;
+// Here x is 2
+}
+
+// Here x is 2
+
+Redeclaring a variable using the let keyword can solve this problem.
+
+Redeclaring a variable inside a block will not redeclare the variable outside the block:
+
+Example
+
+let x = 10;
+// Here x is 10
+
+{
+let x = 2;
+// Here x is 2
+}
+
+// Here x is 10
+
+## Difference Between var, let and const
+
+<html>
+<body>
+<!--StartFragment-->
+
+
+  | Scope | Redeclare | Reassign | Hoisted | Binds this
+var | No | Yes | Yes | Yes | Yes
+let | Yes | No | Yes | No | No
+const | Yes | No | No | No | No
+
+<!--EndFragment-->
+</body>
+</html>
+
+What is Good?
+let and const have block scope.
+
+let and const can not be redeclared.
+
+let and const must be declared before use.
+
+let and const does not bind to this.
+
+let and const are not hoisted.
+
+### What is Not Good?
+
+var does not have to be declared.
+
+var is hoisted.
+
+var binds to this.
+
+### Browser Support
+
+The let and const keywords are not supported in Internet Explorer 11 or earlier.
+
+The following table defines the first browser versions with full support:
+
+<html>
+<body>
+<!--StartFragment--><div class="w3-responsive" style="box-sizing: inherit; display: block; overflow-x: auto; color: rgb(0, 0, 0); font-family: Verdana, sans-serif; font-size: 15px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">
+  |   |   |  
+-- | -- | -- | --
+Chrome 49 | Edge 12 | Firefox 36 | Safari 11 | Opera 36
+Mar, 2016 | Jul, 2015 | Jan, 2015 | Sep, 2017 | Mar, 2016
+
+</div><br class="Apple-interchange-newline"><!--EndFragment-->
+</body>
+</html>
+
+### Redeclaring
+
+Redeclaring a JavaScript variable with var is allowed anywhere in a program:
+
+Example
+var x = 2;
+// Now x is 2
+
+var x = 3;
+// Now x is 3
+With let, redeclaring a variable in the same block is NOT allowed:
+
+Example
+
+var x = 2;   // Allowed
+let x = 3;   // Not allowed
+
+{
+let x = 2;   // Allowed
+let x = 3;   // Not allowed
+}
+
+{
+let x = 2;   // Allowed
+var x = 3;   // Not allowed
+}
+Redeclaring a variable with let, in another block, IS allowed:
+
+Example
+
+let x = 2;   // Allowed
+
+{
+let x = 3;   // Allowed
+}
+
+{
+let x = 4;    // Allowed
+}
+
+
+### Let Hoisting
+
+Variables defined with var are hoisted to the top and can be initialized at any time.
+
+Meaning: You can use the variable before it is declared:
+
+Example
+
+This is OK:
+
+`carName = "Volvo";`
+`var carName;`
+
+If you want to learn more about hoisting, study the chapter [JavaScript Hoisting](https://www.w3schools.com/js/js_hoisting.asp).
+
+Variables defined with let are also hoisted to the top of the block, but not initialized.
+
+Meaning: Using a let variable before it is declared will result in a ReferenceError:
+
+Example
+
+`carName = "Saab";
+`let carName = "Volvo";`
+
+# JavaScript Const
+
+The const keyword was introduced in [ES6 (2015)](https://www.w3schools.com/js/js_es6.asp)
+
+Variables defined with const cannot be **Redeclared**
+
+Variables defined with const cannot be **Reassigned**
+
+Variables defined with const have **Block Scope**
+
+## Cannot be Reassigned
+
+A const variable cannot be reassigned:
+
+
+Example
+
+`const PI = 3.141592653589793;`
+`PI = 3.14;      // This will give an error`
+`PI = PI + 10;   // This will also give an error`
+
+## Must be Assigned
+
+JavaScript const variables must be assigned a value when they are declared:
+
+Correct
+
+const PI = 3.14159265359;
+
+
+Incorrect
+
+const PI;
+PI = 3.14159265359;
+
+### When to use JavaScript const?
+
+Always declare a variable with const when you know that the value should not be changed.
+
+Use const when you declare:
+
+* A new Array
+* A new Object
+* A new Function
+* A new RegExp
+
+### Constant Objects and Arrays
+
+The keyword const is a little misleading.
+
+It does not define a constant value. It defines a constant reference to a value.
+
+Because of this you can NOT:
+
+* Reassign a constant value
+* Reassign a constant array
+* Reassign a constant object
+But you CAN:
+
+* Change the elements of constant array
+* Change the properties of constant object
+
+### Constant Arrays
+
+You can change the elements of a constant array:
+
+Example
+
+// You can create a constant array:
+const cars = ["Saab", "Volvo", "BMW"];
+
+// You can change an element:
+cars[0] = "Toyota";
+
+// You can add an element:
+cars.push("Audi");
+
+
+But you can NOT reassign the array:
+
+Example
+
+`const cars = ["Saab", "Volvo", "BMW"];`
+
+`cars = ["Toyota", "Volvo", "Audi"];    // ERROR`
+
+### Constant Objects
+
+You can change the properties of a constant object:
+
+Example
+
+// You can create a const object:
+const car = {type:"Fiat", model:"500", color:"white"};
+
+// You can change a property:
+car.color = "red";
+
+// You can add a property:
+car.owner = "Johnson";
+
+
+But you can NOT reassign the object:
+
+Example
+
+const car = {type:"Fiat", model:"500", color:"white"};
+
+car = {type:"Volvo", model:"EX60", color:"red"};    // ERROR
+
+
+oops I did the same twice
+
+
+here is the fix version sorry about the misunderstanding 
+
+# JavaScript Operators
+
+The Addition Operator **+** adds numbers:
+
+The Assignment Operator **=** assigns a value to a variable.
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/7d47a20e-9090-4c10-8396-0f7bcd82f5c6)
+
+### JavaScript Assignment
+
+The Assignment Operator (=) assigns a value to a variable:
+
+Assignment Examples
+
+let x = 10;
+
+
+// Assign the value 5 to x
+let x = 5;
+// Assign the value 2 to y
+let y = 2;
+// Assign the value x + y to z:
+let z = x + y;
+
+
+# JavaScript Addition
+
+The Addition Operator `(+)` adds numbers:
+
+Adding
+
+let x = 5;
+let y = 2;
+let z = x + y;
+
+### JavaScript Multiplication
+
+The Multiplication Operator `(*)` multiplies numbers:
+
+Multiplying
+
+let x = 5;
+let y = 2;
+let z = x * y;
+
+### Types of JavaScript Operators
+
+There are different types of JavaScript operators:
+
+* Arithmetic Operators
+* Assignment Operators
+* Comparison Operators
+* String Operators
+* Logical Operators
+* Bitwise Operators
+* Ternary Operators
+* Type Operators
+
+### JavaScript Arithmetic Operators
+
+Arithmetic Operators are used to perform arithmetic on numbers:
+
+Arithmetic Operators Example
+
+let a = 3;
+let x = (100 + 50) * a;
+
+
+<html>
+<body>
+<!--StartFragment-->
+Operator | Description
+-- | --
++ | Addition
+- | Subtraction
+* | Multiplication
+** | Exponentiation (ES2016)
+/ | Division
+% | Modulus (Division Remainder)
+++ | Increment
+-- | Decrement
+
+<!--EndFragment-->
+</body>
+</html>Operator	Description
++	Addition
+-	Subtraction
+*	Multiplication
+**	Exponentiation ([ES2016](https://www.w3schools.com/js/js_2016.asp))
+/	Division
+%	Modulus (Division Remainder)
+++	Increment
+--	Decrement
+
+
+Note
+Arithmetic operators are fully described in the [JS Arithmetic](https://www.w3schools.com/js/js_arithmetic.asp) chapter.
+
+
+### JavaScript Assignment Operators
+
+Assignment operators assign values to JavaScript variables.
+
+The Addition Assignment Operator `(+=)` adds a value to a variable.
+
+Assignment
+
+let x = 10;
+x += 5;
+
+
+<html>
+<body>
+<!--StartFragment-->
+Operator | Example | Same As
+-- | -- | --
+= | x = y | x = y
++= | x += y | x = x + y
+-= | x -= y | x = x - y
+*= | x *= y | x = x * y
+/= | x /= y | x = x / y
+%= | x %= y | x = x % y
+**= | x **= y | x = x ** y
+
+<!--EndFragment-->
+</body>
+</html>
+
+Note
+Assignment operators are fully described in the [JS Assignment](https://www.w3schools.com/js/js_assignment.asp) chapter.
+
+### JavaScript Comparison Operators
+
+
+<html>
+<body>
+<!--StartFragment-->
+Operator | Description
+-- | --
+== | equal to
+=== | equal value and equal type
+!= | not equal
+!== | not equal value or not equal type
+> | greater than
+< | less than
+>= | greater than or equal to
+<= | less than or equal to
+? | ternary operator
+
+<!--EndFragment-->
+</body>
+</html>
+
+Note
+Comparison operators are fully described in the [JS Comparisons](https://www.w3schools.com/js/js_comparisons.asp) chapter.
+
+### JavaScript String Comparison
+
+All the comparison operators above can also be used on strings:
+
+Example
+
+let text1 = "A";
+let text2 = "B";
+let result = text1 < text2;
+
+Note that strings are compared alphabetically:
+
+Example
+
+let text1 = "20";
+let text2 = "5";
+let result = text1 < text2;
+
+
+### JavaScript String Addition
+The + can also be used to add (concatenate) strings:
+
+Example
+
+let text1 = "John";
+let text2 = "Doe";
+let text3 = text1 + " " + text2;
+
+The += assignment operator can also be used to add (concatenate) strings:
+
+Example
+
+let text1 = "What a very ";
+text1 += "nice day";
+The result of text1 will be:
+
+What a very nice day
+
+Note
+When used on strings, the + operator is called the concatenation operator.
+
+### Adding Strings and Numbers
+
+Adding two numbers, will return the sum, but adding a number and a string will return a string:
+
+Example
+let x = 5 + 5;
+let y = "5" + 5;
+let z = "Hello" + 5;
+
+The result of x, y, and z will be:
+
+`10`
+`55`
+`Hello5`
+
+
+Note
+If you add a number and a string, the result will be a string!
+
+
+### JavaScript Logical Operators
+
+<html>
+<body>
+<!--StartFragment-->
+Operator | Description
+-- | --
+&& | logical and
+\|\| | logical or
+! | logical not
+
+<!--EndFragment-->
+</body>
+</html>
+
+Note
+Logical operators are fully described in the [JS Comparisons](https://www.w3schools.com/js/js_comparisons.asp) chapter.
+
+### JavaScript Type Operators
+
+<html>
+<body>
+<!--StartFragment-->
+Operator | Description
+-- | --
+typeof | Returns the type of a variable
+instanceof | Returns true if an object is an instance of an object type
+
+<!--EndFragment-->
+</body>
+</html>
+
+Note
+Type operators are fully described in the [JS Type Conversion](https://www.w3schools.com/js/js_type_conversion.asp) chapter.
+
+### JavaScript Bitwise Operators
+
+Bit operators work on 32 bits numbers.
+
+Any numeric operand in the operation is converted into a 32 bit number. The result is converted back to a JavaScript number.
+
+<html>
+<body>
+<!--StartFragment-->
+Operator | Description | Example | Same as | Result | Decimal
+-- | -- | -- | -- | -- | --
+& | AND | 5 & 1 | 0101 & 0001 | 0001 | 1
+\| | OR | 5 \| 1 | 0101 \| 0001 | 0101 | 5
+~ | NOT | ~ 5 | ~0101 | 1010 | 10
+^ | XOR | 5 ^ 1 | 0101 ^ 0001 | 0100 | 4
+<< | left shift | 5 << 1 | 0101 << 1 | 1010 | 10
+>> | right shift | 5 >> 1 | 0101 >> 1 | 0010 | 2
+>>> | unsigned right shift | 5 >>> 1 | 0101 >>> 1 | 0010 | 2
+
+<!--EndFragment-->
+</body>
+</html>
+
+The examples above uses 4 bits unsigned examples. But JavaScript uses 32-bit signed numbers.
+Because of this, in JavaScript, ~ 5 will not return 10. It will return -6.
+~00000000000000000000000000000101 will return 11111111111111111111111111111010
+
+Bitwise operators are fully described in the [JS Bitwise](https://www.w3schools.com/js/js_bitwise.asp) chapter.
+
