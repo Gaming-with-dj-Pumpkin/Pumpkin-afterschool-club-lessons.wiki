@@ -1731,3 +1731,648 @@ Because of this, in JavaScript, ~ 5 will not return 10. It will return -6.
 
 Bitwise operators are fully described in the [JS Bitwise](https://www.w3schools.com/js/js_bitwise.asp) chapter.
 
+# JavaScript Arithmetic
+
+### JavaScript Arithmetic Operators
+
+Arithmetic operators perform arithmetic on numbers (literals or variables).
+
+<html>
+<body>
+<!--StartFragment-->
+Operator | Description
+-- | --
++ | Addition
+- | Subtraction
+* | Multiplication
+** | Exponentiation (ES2016)
+/ | Division
+% | Modulus (Remainder)
+++ | Increment
+-- | Decrement
+
+<!--EndFragment-->
+</body>
+</html>Operator	Description
++	Addition
+-	Subtraction
+*	Multiplication
+**	Exponentiation ([ES2016](https://www.w3schools.com/js/js_2016.asp))
+/	Division
+%	Modulus (Remainder)
+++	Increment
+--	Decrement
+
+### Arithmetic Operations
+
+A typical arithmetic operation operates on two numbers.
+
+The two numbers can be literals:
+
+Example
+
+`let x = 100 + 50;`
+
+
+or variables:
+
+Example
+
+`let x = a + b;`
+
+or expressions:
+
+Example
+
+`let x = (100 + 50) * a;`
+
+
+## Operators and Operands
+
+The numbers (in an arithmetic operation) are called operands.
+
+The operation (to be performed between the two operands) is defined by an operator.
+
+<html>
+<body>
+<!--StartFragment-->
+Operand | Operator | Operand
+-- | -- | --
+100 | + | 50
+
+<!--EndFragment-->
+</body>
+</html>
+
+### Adding
+
+The addition operator (+) adds numbers:
+
+Example
+
+`let x = 5;`
+`let y = 2;`
+`let z = x + y;`
+
+
+### Subtracting
+
+The subtraction operator (-) subtracts numbers.
+
+Example
+
+let x = 5;
+let y = 2;
+let z = x - y;
+
+### Multiplying
+
+The multiplication operator (*) multiplies numbers.
+
+Example
+let x = 5;
+let y = 2;
+let z = x * y;
+
+### Dividing
+
+The division operator (/) divides numbers.
+
+
+Example
+
+let x = 5;
+let y = 2;
+let z = x / y;
+
+
+### Remainder
+
+The modulus operator (%) returns the division remainder.
+
+Example
+
+let x = 5;
+let y = 2;
+let z = x % y;
+
+In arithmetic, the division of two integers produces a quotient and a remainder.
+
+In mathematics, the result of a modulo operation is the remainder of an arithmetic division.
+
+## Incrementing
+
+The increment operator (++) increments numbers.
+
+Example
+let x = 5;
+x++;
+let z = x;
+
+### Decrementing
+
+The decrement operator (--) decrements numbers.
+
+Example
+let x = 5;
+x--;
+let z = x;
+
+
+### Exponentiation
+
+The exponentiation operator (**) raises the first operand to the power of the second operand.
+
+Example
+let x = 5;
+let z = x ** 2;
+x ** y produces the same result as Math.pow(x,y):
+
+Example
+
+let x = 5;
+let z = Math.pow(x,2);
+
+### Operator Precedence
+
+Operator precedence describes the order in which operations are performed in an arithmetic expression.
+
+Example
+
+let x = 100 + 50 * 3;
+
+Is the result of example above the same as 150 * 3, or is it the same as 100 + 150?
+
+Is the addition or the multiplication done first?
+
+As in traditional school mathematics, the multiplication is done first.
+
+Multiplication (*) and division (/) have higher precedence than addition (+) and subtraction (-).
+
+And (as in school mathematics) the precedence can be changed by using parentheses.
+
+When using parentheses, the operations inside the parentheses are computed first:
+
+Example
+let x = (100 + 50) * 3;
+
+
+When many operations have the same precedence (like addition and subtraction or multiplication and division), they are computed from left to right:
+
+Examples
+
+let x = 100 + 50 - 3;
+let x = 100 / 50 * 3;
+
+Note
+
+For a full list of operator precedence values go to:
+
+[JavaScript Operator Precedence Values](https://www.w3schools.com/js/js_precedence.asp).
+
+# JavaScript Assignment
+
+## JavaScript Assignment Operators
+
+Assignment operators assign values to JavaScript variables.
+
+
+<html>
+<body>
+<!--StartFragment-->
+Operator | Example | Same As
+-- | -- | --
+= | x = y | x = y
++= | x += y | x = x + y
+-= | x -= y | x = x - y
+*= | x *= y | x = x * y
+/= | x /= y | x = x / y
+%= | x %= y | x = x % y
+**= | x **= y | x = x ** y
+
+<!--EndFragment-->
+</body>
+</html>
+
+## Shift Assignment Operators
+
+<html>
+<body>
+<!--StartFragment-->
+Operator | Example | Same As
+-- | -- | --
+<<= | x <<= y | x = x << y
+>>= | x >>= y | x = x >> y
+>>>= | x >>>= y | x = x >>> y
+
+<!--EndFragment-->
+</body>
+</html>
+
+# Bitwise Assignment Operators
+
+<html>
+<body>
+<!--StartFragment-->
+Operator | Example | Same As
+-- | -- | --
+&= | x &= y | x = x & y
+^= | x ^= y | x = x ^ y
+\|= | x \|= y | x = x \| y
+
+<!--EndFragment-->
+</body>
+</html>
+
+## Logical Assignment Operators
+
+<html>
+<body>
+<!--StartFragment-->
+Operator | Example | Same As
+-- | -- | --
+&&= | x &&= y | x = x && (x = y)
+\|\|= | x \|\|= y | x = x \|\| (x = y)
+??= | x ??= y | x = x ?? (x = y)
+
+<!--EndFragment-->
+</body>
+</html>
+
+Note
+
+The Logical assignment operators are [ES2020](https://www.w3schools.com/js/js_2020.asp).
+
+### The = Operator
+
+The Simple Assignment Operator assigns a value to a variable.
+
+Simple Assignment Examples
+
+let x = 10;
+
+let x = 10 + y;
+
+## The += Operator
+
+The Addition Assignment Operator adds a value to a variable.
+
+Addition Assignment Examples
+
+let x = 10;
+x += 5;
+
+let text = "Hello"; text += " World";
+
+### The -= Operator
+
+The Subtraction Assignment Operator subtracts a value from a variable.
+
+Subtraction Assignment Example
+
+let x = 10;
+x -= 5;
+
+## The *= Operator
+
+The Multiplication Assignment Operator multiplies a variable.
+
+Multiplication Assignment Example
+
+let x = 10;
+x *= 5;
+
+## The **= Operator
+
+The Exponentiation Assignment Operator raises a variable to the power of the operand.
+
+Exponentiation Assignment Example
+
+let x = 10;
+x **= 5;
+
+## The /= Operator
+
+The Division Assignment Operator divides a variable.
+
+Division Assignment Example
+
+let x = 10;
+x /= 5;
+
+### The %= Operator
+
+The Remainder Assignment Operator assigns a remainder to a variable.
+
+Remainder Assignment Example
+
+let x = 10;
+x %= 5;
+
+## The <<= Operator
+
+The Left Shift Assignment Operator left shifts a variable.
+
+Left Shift Assignment Example
+
+let x = -100;
+x <<= 5;
+
+## The >>= Operator
+
+The Right Shift Assignment Operator right shifts a variable (signed).
+
+Right Shift Assignment Example
+
+let x = -100;
+x >>= 5;
+
+### The >>>= Operator
+
+The Unsigned Right Shift Assignment Operator right shifts a variable (unsigned).
+
+Unsigned Right Shift Assignment Example
+
+let x = -100;
+x >>>= 5;
+
+### The &= Operator
+
+The Bitwise AND Assignment Operator does a bitwise AND operation on two operands and assigns the result to the the variable.
+
+Bitwise AND Assignment Example
+
+let x = 10;
+x &= 5;
+
+ ### the |= Operator
+
+The Bitwise OR Assignment Operator does a bitwise OR operation on two operands and assigns the result to the variable.
+
+Bitwise OR Assignment Example
+
+let x = 10;
+x |= 5;
+
+### The ^= Operator
+
+The Bitwise XOR Assignment Operator does a bitwise XOR operation on two operands and assigns the result to the variable.
+
+Bitwise XOR Assignment Example
+
+let x = 10;
+x ^= 5;
+
+### The &&= Operator
+
+The Logical AND assignment operator is used between two values.
+
+If the first value is true, the second value is assigned.
+
+Logical AND Assignment Example
+
+let x = 10;
+x &&= 5;
+
+
+The &&= operator is an [ES2020 feature](https://www.w3schools.com/js/js_2020.asp).
+
+### The ||= Operator
+
+The Logical OR assignment operator is used between two values.
+
+If the first value is false, the second value is assigned.
+
+Logical OR Assignment Example
+
+let x = 10;
+x ||= 5;
+
+The ||= operator is an [ES2020 feature](https://www.w3schools.com/js/js_2020.asp).
+
+### The ??= Operator
+
+The Nullish coalescing assignment operator is used between two values.
+
+If the first value is undefined or null, the second value is assigned.
+
+Nullish Coalescing Assignment Example
+
+let x;
+x ??= 5;
+
+The ??= operator is an [ES2020 feature](https://www.w3schools.com/js/js_2020.asp).
+
+# JavaScript Data Types
+
+JavaScript has 8 Datatypes
+
+1. String
+2. Number
+3. Bigint
+4. Boolean
+5. Undefined
+6. Null
+7. Symbol
+8. Object
+
+# The Object Datatype
+
+The object data type can contain:
+
+1. An object
+2. An array
+3. A date
+
+Examples
+
+// Numbers:
+let length = 16;
+let weight = 7.5;
+
+// Strings:
+let color = "Yellow";
+let lastName = "Johnson";
+
+// Booleans
+let x = true;
+let y = false;
+
+// Object:
+const person = {firstName:"John", lastName:"Doe"};
+
+// Array object:
+const cars = ["Saab", "Volvo", "BMW"];
+
+// Date object:
+const date = new Date("2022-03-25");
+
+Note
+
+A JavaScript variable can hold any type of data.
+
+### The Concept of Data Types
+
+In programming, data types is an important concept.
+
+To be able to operate on variables, it is important to know something about the type.
+
+Without data types, a computer cannot safely solve this:
+
+let x = 16 + "Volvo";
+
+Does it make any sense to add "Volvo" to sixteen? Will it produce an error or will it produce a result?
+
+JavaScript will treat the example above as:
+
+let x = "16" + "Volvo";
+
+Note
+When adding a number and a string, JavaScript will treat the number as a string.
+
+Example
+
+let x = 16 + "Volvo";
+
+Example
+
+let x = "Volvo" + 16;
+
+JavaScript evaluates expressions from left to right. Different sequences can produce different results:
+
+JavaScript:
+
+let x = 16 + 4 + "Volvo";
+
+Result:
+
+`20Volvo`
+
+JavaScript:
+
+let x = "Volvo" + 16 + 4;
+
+Result:
+
+`Volvo164`
+
+In the first example, JavaScript treats 16 and 4 as numbers, until it reaches "Volvo".
+
+In the second example, since the first operand is a string, all operands are treated as strings.
+
+
+## JavaScript Types are Dynamic
+
+JavaScript has dynamic types. This means that the same variable can be used to hold different data types:
+
+Example
+
+let x;       // Now x is undefined
+x = 5;       // Now x is a Number
+x = "John";  // Now x is a String
+
+## JavaScript Strings
+
+A string (or a text string) is a series of characters like "John Doe".
+
+Strings are written with quotes. You can use single or double quotes:
+
+Example
+
+// Using double quotes:
+let carName1 = "Volvo XC60";
+
+// Using single quotes:
+let carName2 = 'Volvo XC60';
+You can use quotes inside a string, as long as they don't match the quotes surrounding the string:
+
+Example
+
+// Single quote inside double quotes:
+let answer1 = "It's alright";
+
+// Single quotes inside double quotes:
+let answer2 = "He is called 'Johnny'";
+
+// Double quotes inside single quotes:
+let answer3 = 'He is called "Johnny"';
+
+You will learn more about [strings](https://www.w3schools.com/js/js_strings.asp) later in this tutorial.
+
+### JavaScript Numbers
+
+All JavaScript numbers are stored as decimal numbers (floating point).
+
+Numbers can be written with, or without decimals:
+
+Example
+
+// With decimals:
+let x1 = 34.00;
+
+// Without decimals:
+let x2 = 34;
+
+### Exponential Notation
+
+Extra large or extra small numbers can be written with scientific (exponential) notation:
+
+Example
+
+let y = 123e5;    // 12300000
+let z = 123e-5;   // 0.00123
+
+**Note**
+
+* Most programming languages have many number types:
+
+* Whole numbers (integers):
+* byte (8-bit), short (16-bit), int (32-bit), long (64-bit)
+
+* Real numbers (floating-point):
+* float (32-bit), double (64-bit).
+
+* Javascript numbers are always one type:
+* double (64-bit floating point).
+
+* You will learn more about [numbers](https://www.w3schools.com/js/js_numbers.asp) later in this tutorial.
+
+### JavaScript BigInt
+
+All JavaScript numbers are stored in a a 64-bit floating-point format.
+
+JavaScript BigInt is a new datatype ([ES2020](https://www.w3schools.com/js/js_2020.asp)) that can be used to store integer values that are too big to be represented by a normal JavaScript Number.
+
+Example
+
+let x = BigInt("123456789012345678901234567890");
+
+
+You will learn more about [BigInt](https://www.w3schools.com/js/js_bigint.asp) later in this tutorial.
+
+### JavaScript Booleans
+
+Booleans can only have two values: true or false.
+
+Example
+
+let x = 5;
+let y = 5;
+let z = 6;
+(x == y)       // Returns true
+(x == z)       // Returns false
+
+Booleans are often used in conditional testing.
+
+You will learn more about [booleans](https://www.w3schools.com/js/js_booleans.asp) later in this tutorial.
+
+### JavaScript Arrays
+
+JavaScript arrays are written with square brackets.
+
+Array items are separated by commas.
+
+The following code declares (creates) an array called cars, containing three items (car names):
+
+Example
+const cars = ["Saab", "Volvo", "BMW"];
