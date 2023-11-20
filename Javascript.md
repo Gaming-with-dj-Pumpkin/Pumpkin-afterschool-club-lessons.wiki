@@ -2435,3 +2435,301 @@ An empty string has both a legal value and a type.
 Example
 
 let car = "";    // The value is "", the typeof is "string"
+
+
+# JavaScript Functions
+
+A JavaScript function is a block of code designed to perform a particular task.
+
+A JavaScript function is executed when "something" invokes it (calls it).
+
+
+Example
+
+// Function to compute the product of p1 and p2
+function myFunction(p1, p2) {
+  return p1 * p2;
+}
+
+JavaScript Function Syntax
+A JavaScript function is defined with the function keyword, followed by a name, followed by parentheses ().
+
+Function names can contain letters, digits, underscores, and dollar signs (same rules as variables).
+
+The parentheses may include parameter names separated by commas:
+(_**parameter1, parameter2**_, ...)
+
+The code to be executed, by the function, is placed inside curly brackets: {}
+
+function name(parameter1, parameter2, parameter3) {
+  // code to be executed
+}
+
+Function parameters are listed inside the parentheses () in the function definition.
+
+Function arguments are the values received by the function when it is invoked.
+
+Inside the function, the arguments (the parameters) behave as local variables.
+
+## Function Invocation
+
+The code inside the function will execute when "something" invokes (calls) the function:
+
+* When an event occurs (when a user clicks a button)
+* When it is invoked (called) from JavaScript code
+* Automatically (self invoked)
+
+You will learn a lot more about function invocation later in this tutorial.
+
+## Function Return
+
+When JavaScript reaches a return statement, the function will stop executing.
+
+If the function was invoked from a statement, JavaScript will "return" to execute the code after the invoking statement.
+
+Functions often compute a return value. The return value is "returned" back to the "caller":
+
+Example
+
+Calculate the product of two numbers, and return the result:
+
+// Function is called, the return value will end up in x
+let x = myFunction(4, 3);
+
+function myFunction(a, b) {
+// Function returns the product of a and b
+  return a * b;
+}
+
+## Why Functions?
+
+With functions you can reuse code
+
+You can write code that can be used many times.
+
+You can use the same code with different arguments, to produce different results.
+
+## The () Operator
+
+The () operator invokes (calls) the function:
+
+Example
+
+Convert Fahrenheit to Celsius:
+
+function toCelsius(fahrenheit) {
+  return (5/9) * (fahrenheit-32);
+}
+
+let value = toCelsius(77);
+
+Accessing a function with incorrect parameters can return an incorrect answer:
+
+Example
+
+function toCelsius(fahrenheit) {
+  return (5/9) * (fahrenheit-32);
+}
+
+let value = toCelsius();
+Accessing a function without () returns the function and not the function result:
+
+Example
+
+function toCelsius(fahrenheit) {
+  return (5/9) * (fahrenheit-32);
+}
+
+let value = toCelsius;
+
+Note
+
+As you see from the examples above, toCelsius refers to the function object, and toCelsius() refers to the function result.
+
+## Functions Used as Variable Values
+
+Functions can be used the same way as you use variables, in all types of formulas, assignments, and calculations.
+
+Example
+
+Instead of using a variable to store the return value of a function:
+
+let x = toCelsius(77);
+let text = "The temperature is " + x + " Celsius";
+
+You can use the function directly, as a variable value:
+
+let text = "The temperature is " + toCelsius(77) + " Celsius";
+
+You will learn a lot more about functions later in this tutorial.
+
+## Local Variables
+
+Variables declared within a JavaScript function, become LOCAL to the function.
+
+Local variables can only be accessed from within the function.
+
+Example
+
+// code here can NOT use carName
+
+function myFunction() {
+  let carName = "Volvo";
+  // code here CAN use carName
+}
+
+// code here can NOT use carName
+Since local variables are only recognized inside their functions, variables with the same name can be used in different functions.
+
+Local variables are created when a function starts, and deleted when the function is completed.
+
+# JavaScript Objects
+
+Real Life Objects, Properties, and Methods
+In real life, a car is an object.
+
+A car has properties like weight and color, and methods like start and stop:
+
+<html>
+<body>
+<!--StartFragment-->
+Properties | Methods
+-- | --
+  | car.name = Fiatcar.model = 500car.weight = 850kgcar.color = white | car.start()car.drive()car.brake()car.stop()
+
+<!--EndFragment-->
+</body>
+</html>
+
+All cars have the same properties, but the property values differ from car to car.
+
+All cars have the same methods, but the methods are performed at different times.
+
+## JavaScript Objects
+
+You have already learned that JavaScript variables are containers for data values.
+
+This code assigns a simple value (Fiat) to a variable named car:
+
+`let car = "Fiat";`
+
+
+Objects are variables too. But objects can contain many values.
+
+This code assigns many values (Fiat, 500, white) to a variable named car:
+
+`const car = {type:"Fiat", model:"500", color:"white"};`
+
+The values are written as name:value pairs (name and value separated by a colon).
+
+It is a common practice to declare objects with the const keyword.
+
+Learn more about using const with objects in the chapter: [JS Const](https://www.w3schools.com/js/js_const.asp).
+
+## Object Definition
+
+You define (and create) a JavaScript object with an object literal:
+
+Example
+
+const person = {firstName:"John", lastName:"Doe", age:50, eyeColor:"blue"};
+
+Spaces and line breaks are not important. An object definition can span multiple lines:
+
+Example
+
+const person = {
+  firstName: "John",
+  lastName: "Doe",
+  age: 50,
+  eyeColor: "blue"
+};
+
+
+## Object Properties
+
+The name:values pairs in JavaScript objects are called properties:
+
+<html>
+<body>
+<!--StartFragment-->
+Property | Property Value
+-- | --
+firstName | John
+lastName | Doe
+age | 50
+eyeColor | blue
+
+<br class="Apple-interchange-newline"><!--EndFragment-->
+</body>
+</html>
+
+## Accessing Object Properties
+
+You can access object properties in two ways:
+
+objectName.propertyName
+or
+
+objectName["propertyName"]
+
+**Example1**
+
+person.lastName;
+
+**Example2**
+
+person["lastName"];
+
+JavaScript objects are containers for named values called properties.
+
+## Object Methods
+
+Objects can also have methods.
+
+Methods are actions that can be performed on objects.
+
+Methods are stored in properties as function definitions.
+
+<html>
+<body>
+<!--StartFragment-->
+Property | Property Value
+-- | --
+firstName | John
+lastName | Doe
+age | 50
+eyeColor | blue
+fullName | function() {return this.firstName + " " + this.lastName;}
+
+<!--EndFragment-->
+</body>
+</html>
+
+A method is a function stored as a property.
+
+Example
+
+const person = {
+  firstName: "John",
+  lastName : "Doe",
+  id       : 5566,
+  fullName : function() {
+    return this.firstName + " " + this.lastName;
+  }
+};
+
+In the example above, this refers to the person object.
+
+I.E. this.firstName means the firstName property of this.
+
+I.E. this.firstName means the firstName property of person.
+
+## What is this?
+
+In JavaScript, the this keyword refers to an object.
+
+Which object depends on how this is being invoked (used or called).
+
+The this keyword refers to different objects depending on how it is used:
+
