@@ -2733,3 +2733,342 @@ Which object depends on how this is being invoked (used or called).
 
 The this keyword refers to different objects depending on how it is used:
 
+<html>
+<body>
+<!--StartFragment-->
+In an object method, this refers to the object.
+--
+Alone, this refers to the global object.
+In a function, this refers to the global object.
+In a function, in strict mode, this is undefined.
+In an event, this refers to the element that received the event.
+Methods like call(), apply(), and bind() can refer this to any object.
+
+<!--EndFragment-->
+</body>
+</html>
+
+Note
+this is not a variable. It is a keyword. You cannot change the value of this.
+
+See Also:
+ 
+[The JavaScript this Tutorial](https://www.w3schools.com/js/js_this.asp)
+
+## The **this** Keyword
+
+In a function definition, this refers to the "owner" of the function.
+
+In the example above, this is the person object that "owns" the fullName function.
+
+In other words, this.firstName means the firstName property of this object.
+
+Learn more about this in [The JavaScript this Tutorial](https://www.w3schools.com/js/js_this.asp).
+
+## Accessing Object Methods
+
+You access an object method with the following syntax:
+
+`objectName.methodName()`
+
+
+Example
+
+name = person.fullName();
+
+If you access a method without the () parentheses, it will return the function definition:
+
+Example
+
+name = person.fullName;
+
+## Do Not Declare Strings, Numbers, and Booleans as Objects!
+
+When a JavaScript variable is declared with the keyword "`new`", the variable is created as an object:
+
+x = new String();        // Declares x as a String object
+y = new Number();        // Declares y as a Number object
+z = new Boolean();       // Declares z as a Boolean object
+
+Avoid `String`, `Number`, and `Boolean` objects. They complicate your code and slow down execution speed.
+
+You will learn more about objects later in this tutorial.
+
+# JavaScript Events
+
+HTML events are "things" that happen to HTML elements.
+
+When JavaScript is used in HTML pages, JavaScript can "react" on these events.
+
+## HTML Events
+
+An HTML event can be something the browser does, or something a user does.
+
+Here are some examples of HTML events:
+
+* An HTML web page has finished loading
+* An HTML input field was changed
+* An HTML button was clicked
+
+Often, when events happen, you may want to do something.
+
+JavaScript lets you execute code when events are detected.
+
+HTML allows event handler attributes, with JavaScript code, to be added to HTML elements.
+
+With single quotes:
+
+`<element event='some JavaScript'>`
+
+With double quotes:
+
+`<element event="some JavaScript">`
+
+In the following example, an onclick attribute (with code), is added to a <button> element:
+
+Example
+
+`<button onclick="document.getElementById('demo').innerHTML = Date()">The time is?</button>`
+
+In the example above, the JavaScript code changes the content of the element with id="demo".
+
+In the next example, the code changes the content of its own element (using `this.innerHTML`):
+
+Example
+
+`<button onclick="this.innerHTML = Date()">The time is?</button>`
+
+JavaScript code is often several lines long. It is more common to see event attributes calling functions:
+
+Example
+
+`<button onclick="displayDate()">The time is?</button>`
+
+## Common HTML Events
+
+Here is a list of some common HTML events:
+
+<html>
+<body>
+<!--StartFragment-->
+Event | Description
+-- | --
+onchange | An HTML element has been changed
+onclick | The user clicks an HTML element
+onmouseover | The user moves the mouse over an HTML element
+onmouseout | The user moves the mouse away from an HTML element
+onkeydown | The user pushes a keyboard key
+onload | The browser has finished loading the page
+
+<!--EndFragment-->
+</body>
+</html>
+
+The list is much longer: [W3Schools JavaScript Reference HTML DOM Events](https://www.w3schools.com/jsref/dom_obj_event.asp).
+
+## JavaScript Event Handlers
+
+Event handlers can be used to handle and verify user input, user actions, and browser actions:
+
+* Things that should be done every time a page loads
+* Things that should be done when the page is closed
+* Action that should be performed when a user clicks a button
+* Content that should be verified when a user inputs data
+* And more ...
+
+Many different methods can be used to let JavaScript work with events:
+
+* HTML event attributes can execute JavaScript code directly
+* HTML event attributes can call JavaScript functions
+* You can assign your own event handler functions to HTML elements
+* You can prevent events from being sent or being handled
+* And more ...
+
+You will learn a lot more about events and event handlers in the HTML DOM chapters.
+
+# JavaScript Strings
+
+JavaScript strings are for storing and manipulating text.
+
+A JavaScript string is zero or more characters written inside quotes.
+
+Example
+
+let text = "John Doe";
+You can use single or double quotes:
+
+Example
+
+let carName1 = "Volvo XC60";  // Double quotes
+let carName2 = 'Volvo XC60';  // Single quotes
+You can use quotes inside a string, as long as they don't match the quotes surrounding the string:
+
+Example
+
+let answer1 = "It's alright";
+let answer2 = "He is called 'Johnny'";
+let answer3 = 'He is called "Johnny"';
+
+
+## String Length
+
+To find the length of a string, use the built-in `length `property:
+
+Example
+
+let text = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+let length = text.length;
+
+
+## Escape Character
+
+Because strings must be written within quotes, JavaScript will misunderstand this string:
+
+let text = "We are the so-called "Vikings" from the north.";
+The string will be chopped to "We are the so-called ".
+
+The solution to avoid this problem, is to use the backslash escape character.
+
+The backslash `(\)` escape character turns special characters into string characters:
+
+<html>
+<body>
+<!--StartFragment-->
+Code | Result | Description
+-- | -- | --
+\' | ' | Single quote
+\" | " | Double quote
+\\ | \ | Backslash
+
+<!--EndFragment-->
+</body>
+</html>
+
+The sequence \"  inserts a double quote in a string:
+
+Example
+
+let text = "We are the so-called \"Vikings\" from the north.";
+
+The sequence \'  inserts a single quote in a string:
+
+Example
+
+let text= 'It\'s alright.';
+
+The sequence \\  inserts a backslash in a string:
+
+Example
+
+let text = "The character \\ is called backslash.";
+
+Six other escape sequences are valid in JavaScript:
+
+<html>
+<body>
+<!--StartFragment-->
+Code | Result
+-- | --
+\b | Backspace
+\f | Form Feed
+\n | New Line
+\r | Carriage Return
+\t | Horizontal Tabulator
+\v | Vertical Tabulator
+
+<!--EndFragment-->
+</body>
+</html>
+
+The 6 escape characters above were originally designed to control typewriters, teletypes, and fax machines. They do not make any sense in HTML.
+
+## Breaking Long Code Lines
+
+For best readability, programmers often like to avoid code lines longer than 80 characters.
+
+If a JavaScript statement does not fit on one line, the best place to break it is after an operator:
+
+Example
+
+`document.getElementById("demo").innerHTML =`
+`"Hello Dolly!";`
+
+You can also break up a code line within a text string with a single backslash:
+
+Example
+
+`document.getElementById("demo").innerHTML = "Hello \`
+`Dolly!";`
+
+The \ method is not the preferred method. It might not have universal support.
+Some browsers do not allow spaces behind the \ character.
+
+A safer way to break up a string, is to use string addition:
+
+Example
+
+`document.getElementById("demo").innerHTML = "Hello " +`
+`"Dolly!";`
+
+You cannot break up a code line with a backslash:
+
+Example
+
+`document.getElementById("demo").innerHTML = \`
+`"Hello Dolly!";`
+
+## JavaScript Strings as Objects
+
+Normally, JavaScript strings are primitive values, created from literals:
+
+let x = "John";
+
+But strings can also be defined as objects with the keyword new:
+
+let y = new String("John");
+
+Example
+
+let x = "John";
+let y = new String("John");
+
+Do not create Strings objects.
+
+The new keyword complicates the code and slows down execution speed.
+
+String objects can produce unexpected results:
+
+When using the == operator, x and y are equal:
+
+let x = "John";
+let y = new String("John");
+
+When using the === operator, x and y are not equal:
+
+let x = "John";
+let y = new String("John");
+
+Note the difference between (x==y) and (x===y).
+
+(x == y) true or false?
+
+let x = new String("John");
+let y = new String("John");
+
+(x === y) true or false?
+
+let x = new String("John");
+let y = new String("John");
+
+Comparing two JavaScript objects always returns false.
+
+## Complete String Reference
+
+For a complete String reference, go to our:
+
+[Complete JavaScript String Reference](https://www.w3schools.com/jsref/jsref_obj_string.asp).
+
+The reference contains descriptions and examples of all string properties and methods.
+
+# JavaScript String Methods
+
