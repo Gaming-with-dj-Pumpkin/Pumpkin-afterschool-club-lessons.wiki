@@ -3040,3 +3040,3258 @@ We can use setmetatable to set or change the metatable of any table:
 
 Any table can be the metatable of any other table; a group of related tables may share a common metatable (which describes their common behavior); a table can be its own metatable (so that it describes its own individual behavior). Any configuration is valid.
 
+## 13.1 – Arithmetic Metamethods
+
+In this section, we will introduce a simple example to explain how to use metatables. Suppose we are using tables to represent sets, with functions to compute the union of two sets, intersection, and the like. As we did with lists, we store these functions inside a table and we define a constructor to create new sets:
+
+    Set = {}
+    
+    function Set.new (t)
+      local set = {}
+      for _, l in ipairs(t) do set[l] = true end
+      return set
+    end
+    
+    function Set.union (a,b)
+      local res = Set.new{}
+      for k in pairs(a) do res[k] = true end
+      for k in pairs(b) do res[k] = true end
+      return res
+    end
+    
+    function Set.intersection (a,b)
+      local res = Set.new{}
+
+      for k in pairs(a) do
+        res[k] = b[k]
+      end
+      return res
+    end
+
+To help checking our examples, we also define a function to print sets:
+
+    function Set.tostring (set)
+      local s = "{"
+      local sep = ""
+      for e in pairs(set) do
+        s = s .. sep .. e
+        sep = ", "
+      end
+      return s .. "}"
+    end
+    
+    function Set.print (s)
+      print(Set.tostring(s))
+    end
+
+Now, we want to make the addition operator (`+´) compute the union of two sets. For that, we will arrange that all tables representing sets share a metatable and this metatable will define how they react to the addition operator. Our first step is to create a regular table that we will use as the metatable for sets. To avoid polluting our namespace, we will store it in the Set table:
+
+    Set.mt = {}    -- metatable for sets
+
+The next step is to modify the Set.new function, which creates sets. The new version has only one extra line, which sets mt as the metatable for the tables that it creates:
+
+    function Set.new (t)   -- 2nd version
+      local set = {}
+      setmetatable(set, Set.mt)
+      for _, l in ipairs(t) do set[l] = true end
+      return set
+    end
+
+After that, every set we create with Set.new will have that same table as its metatable:
+
+    s1 = Set.new{10, 20, 30, 50}
+    s2 = Set.new{30, 1}
+    print(getmetatable(s1))          --> table: 00672B60
+    print(getmetatable(s2))          --> table: 00672B60
+
+Finally, we add to the metatable the so-called metamethod, a field __add that describes how to perform the union:
+
+    Set.mt.__add = Set.union
+
+Whenever Lua tries to add two sets, it will call this function, with the two operands as arguments.
+With the metamethod in place, we can use the addition operator to do set unions:
+
+    s3 = s1 + s2
+    Set.print(s3)  --> {1, 10, 20, 30, 50}
+
+Similarly, we may use the multiplication operator to perform set intersection:
+    Set.mt.__mul = Set.intersection
+    
+    Set.print((s1 + s2)*s1)     --> {10, 20, 30, 50}
+
+For each arithmetic operator there is a corresponding field name in a metatable. Besides __add and __mul, there are __sub (for subtraction), __div (for division), __unm (for negation), and __pow (for exponentiation). We may define also the field __concat, to define a behavior for the concatenation operator.
+
+When we add two sets, there is no question about what metatable to use. However, we may write an expression that mixes two values with different metatables, for instance like this:
+
+    s = Set.new{1,2,3}
+    s = s + 8
+
+To choose a metamethod, Lua does the following: (1) If the first value has a metatable with an __add field, Lua uses this value as the metamethod, independently of the second value; (2) otherwise, if the second value has a metatable with an __add field, Lua uses this value as the metamethod; (3) otherwise, Lua raises an error. Therefore, the last example will call Set.union, as will the expressions 10 + s and "hy" + s.
+Lua does not care about those mixed types, but our implementation does. If we run the s = s + 8 example, the error we get will be inside Set.union:
+
+    bad argument #1 to `pairs' (table expected, got number)
+If we want more lucid error messages, we must check the type of the operands explicitly before attempting to perform the operation:
+    function Set.union (a,b)
+      if getmetatable(a) ~= Set.mt or
+         getmetatable(b) ~= Set.mt then
+        error("attempt to `add' a set with a non-set value", 2)
+      end
+      ...  -- same as before
+
+## 13.2 – Relational Metamethods
+
+Metatables also allow us to give meaning to the relational operators, through the metamethods __eq (equality), __lt (less than), and __le (less or equal). There are no separate metamethods for the other three relational operators, as Lua translates a ~= b to not (a == b), a > b to b < a, and a >= b to b <= a.
+
+(Big parentheses: Until Lua 4.0, all order operators were translated to a single one, by translating a <= b to not (b < a). However, this translation is incorrect when we have a partial order, that is, when not all elements in our type are properly ordered. For instance, floating-point numbers are not totally ordered in most machines, because of the value Not a Number (NaN). According to the IEEE 754 standard, currently adopted by virtually every hardware, NaN represents undefined values, such as the result of 0/0. The standard specifies that any comparison that involves NaN should result in false. That means that NaN <= x is always false, but x < NaN is also false. That implies that the translation from a <= b to not (b < a) is not valid in this case.)
+
+In our example with sets, we have a similar problem. An obvious (and useful) meaning for <= in sets is set containment: a <= b means that a is a subset of b. With that meaning, again it is possible that both a <= b and b < a are false; therefore, we need separate implementations for __le (less or equal) and __lt (less than):
+
+    Set.mt.__le = function (a,b)    -- set containment
+      for k in pairs(a) do
+        if not b[k] then return false end
+      end
+      return true
+    end
+    
+    Set.mt.__lt = function (a,b)
+      return a <= b and not (b <= a)
+    end
+
+Finally, we can define set equality through set containment:
+
+    Set.mt.__eq = function (a,b)
+      return a <= b and b <= a
+    end
+
+After those definitions, we are now ready to compare sets:
+
+    s1 = Set.new{2, 4}
+    s2 = Set.new{4, 10, 2}
+    print(s1 <= s2)       --> true
+    print(s1 < s2)        --> true
+    print(s1 >= s1)       --> true
+    print(s1 > s1)        --> false
+    print(s1 == s2 * s1)  --> true
+
+Unlike arithmetic metamethods, relational metamethods do not support mixed types. Their behavior for mixed types mimics the common behavior of these operators in Lua. If you try to compare a string with a number for order, Lua raises an error. Similarly, if you try to compare two objects with different metamethods for order, Lua raises an error.
+
+An equality comparison never raises an error, but if two objects have different metamethods, the equality operation results in false, without even calling any metamethod. Again, this behavior mimics the common behavior of Lua, which always classifies strings as different from numbers, regardless of their values. Lua calls the equality metamethod only when the two objects being compared share this metamethod.
+
+
+## 13.3 – Library-Defined Metamethods
+
+It is a common practice for some libraries to define their own fields in metatables. So far, all the metamethods we have seen are for the Lua core. It is the virtual machine that detects that the values involved in an operation have metatables and that these metatables define metamethods for that operation. However, because the metatable is a regular table, anyone can use it.
+
+The tostring function provides a typical example. As we saw earlier, tostring represents tables in a rather simple format:
+
+    print({})      --> table: 0x8062ac0
+
+(Note that print always calls tostring to format its output.) However, when formatting an object, tostring first checks whether the object has a metatable with a __tostring field. If this is the case, tostring calls the corresponding value (which must be a function) to do its job, passing the object as an argument. Whatever this metamethod returns is the result of tostring.
+In our example with sets, we have already defined a function to present a set as a string. So, we need only to set the __tostring field in the set metatable:
+
+    Set.mt.__tostring = Set.tostring
+
+After that, whenever we call print with a set as its argument, print calls tostring that calls Set.tostring:
+
+    s1 = Set.new{10, 4, 5}
+    print(s1)    --> {4, 5, 10}
+
+The setmetatable/getmetatable functions use a metafield also, in this case to protect metatables. Suppose you want to protect your sets, so that users can neither see nor change their metatables. If you set a __metatable field in the metatable, getmetatable will return the value of this field, whereas setmetatable will raise an error:
+
+    Set.mt.__metatable = "not your business"
+    
+    s1 = Set.new{}
+    print(getmetatable(s1))     --> not your business
+    setmetatable(s1, {})
+      stdin:1: cannot change protected metatable
+
+## 13.4 – Table-Access Metamethods
+
+The metamethods for arithmetic and relational operators all define behavior for otherwise erroneous situations. They do not change the normal behavior of the language. But Lua also offers a way to change the behavior of tables for two normal situations, the query and modification of absent fields in a table.
+
+### 13.4.1 – The __index Metamethod
+
+I said earlier that, when we access an absent field in a table, the result is nil. This is true, but it is not the whole truth. Actually, such access triggers the interpreter to look for an __index metamethod: If there is no such method, as usually happens, then the access results in nil; otherwise, the metamethod will provide the result.
+
+The archetypal example here is inheritance. Suppose we want to create several tables describing windows. Each table must describe several window parameters, such as position, size, color scheme, and the like. All these parameters have default values and so we want to build window objects giving only the non-default parameters. A first alternative is to provide a constructor that fills in the absent fields. A second alternative is to arrange for the new windows to inherit any absent field from a prototype window. First, we declare the prototype and a constructor function, which creates new windows sharing a metatable:
+
+    -- create a namespace
+    Window = {}
+    -- create the prototype with default values
+    Window.prototype = {x=0, y=0, width=100, height=100, }
+    -- create a metatable
+    Window.mt = {}
+    -- declare the constructor function
+    function Window.new (o)
+      setmetatable(o, Window.mt)
+      return o
+    end
+Now, we define the __index metamethod:
+    Window.mt.__index = function (table, key)
+      return Window.prototype[key]
+    end
+
+After that code, we create a new window and query it for an absent field:
+
+    w = Window.new{x=10, y=20}
+    print(w.width)    --> 100
+
+When Lua detects that w does not have the requested field, but has a metatable with an __index field, Lua calls this __index metamethod, with arguments w (the table) and "width" (the absent key). The metamethod then indexes the prototype with the given key and returns the result.
+The use of the __index metamethod for inheritance is so common that Lua provides a shortcut. Despite the name, the __index metamethod does not need to be a function: It can be a table, instead. When it is a function, Lua calls it with the table and the absent key as its arguments. When it is a table, Lua redoes the access in that table. Therefore, in our previous example, we could declare __index simply as
+
+    Window.mt.__index = Window.prototype
+
+Now, when Lua looks for the metatable's __index field, it finds the value of Window.prototype, which is a table. Consequently, Lua repeats the access in this table, that is, it executes the equivalent of
+
+    Window.prototype["width"]
+
+which gives the desired result.
+The use of a table as an __index metamethod provides a cheap and simple way of implementing single inheritance. A function, although more expensive, provides more flexibility: We can implement multiple inheritance, caching, and several other variations. We will discuss those forms of inheritance in [Chapter 16](https://www.lua.org/pil/16.html#ObjectSec).
+
+When we want to access a table without invoking its __index metamethod, we use the rawget function. The call rawget(t,i) does a raw access to table t. Doing a raw access will not speed up your code (the overhead of a function call kills any gain you could have), but sometimes you need it, as we will see later.
+
+### 13.4.2 – The __newindex Metamethod
+
+The __newindex metamethod does for table updates what __index does for table accesses. When you assign a value to an absent index in a table, the interpreter looks for a __newindex metamethod: If there is one, the interpreter calls it instead of making the assignment. Like __index, if the metamethod is a table, the interpreter does the assignment in that table, instead of in the original one. Moreover, there is a raw function that allows you to bypass the metamethod: The call rawset(t, k, v) sets the value v in key k of table t without invoking any metamethod.
+
+The combined use of __index and __newindex metamethods allows several powerful constructs in Lua, from read-only tables to tables with default values to inheritance for object-oriented programming. In the rest of this chapter we see some of these uses. Object-oriented programming has its own chapter.
+
+### 13.4.3 – Tables with Default Values
+
+The default value of any field in a regular table is nil. It is easy to change this default value with metatables:
+
+    function setDefault (t, d)
+      local mt = {__index = function () return d end}
+      setmetatable(t, mt)
+    end
+    
+    tab = {x=10, y=20}
+    print(tab.x, tab.z)     --> 10   nil
+    setDefault(tab, 0)
+    print(tab.x, tab.z)     --> 10   0
+
+Now, whenever we access an absent field in tab, its __index metamethod is called and returns zero, which is the value of d for that metamethod.
+The setDefault function creates a new metatable for each table that needs a default value. This may be expensive if we have many tables that need default values. However, the metatable has the default value d wired into itself, so the function cannot use a single metatable for all tables. To allow the use of a single metatable for tables with different default values, we can store the default value of each table in the table itself, using an exclusive field. If we are not worried about name clashes, we can use a key like "___" for our exclusive field:
+
+    local mt = {__index = function (t) return t.___ end}
+    function setDefault (t, d)
+      t.___ = d
+      setmetatable(t, mt)
+    end
+
+If we are worried about name clashes, it is easy to ensure the uniqueness of this special key. All we need is to create a new table and use it as the key:
+
+    local key = {}    -- unique key
+    local mt = {__index = function (t) return t[key] end}
+    function setDefault (t, d)
+      t[key] = d
+      setmetatable(t, mt)
+    end
+
+An alternative approach to associating each table with its default value is to use a separate table, where the indices are the tables and the values are their default values. However, for the correct implementation of this approach we need a special breed of table, called weak tables, and so we will not use it here; we will return to the subject in [Chapter 17](https://www.lua.org/pil/17.html#weaktables).
+
+Another alternative is to memoize metatables in order to reuse the same metatable for tables with the same default. However, that needs weak tables too, so that again we will have to wait until [Chapter 17](https://www.lua.org/pil/17.html#weaktables).
+
+### 13.4.4 – Tracking Table Accesses
+
+Both __index and __newindex are relevant only when the index does not exist in the table. The only way to catch all accesses to a table is to keep it empty. So, if we want to monitor all accesses to a table, we should create a proxy for the real table. This proxy is an empty table, with proper __index and __newindex metamethods, which track all accesses and redirect them to the original table. Suppose that t is the original table we want to track. We can write something like this:
+
+    t = {}   -- original table (created somewhere)
+    
+    -- keep a private access to original table
+    local _t = t
+    
+    -- create proxy
+    t = {}
+    
+    -- create metatable
+    local mt = {
+      __index = function (t,k)
+        print("*access to element " .. tostring(k))
+        return _t[k]   -- access the original table
+      end,
+    
+      __newindex = function (t,k,v)
+        print("*update of element " .. tostring(k) ..
+                             " to " .. tostring(v))
+        _t[k] = v   -- update original table
+      end
+    }
+    setmetatable(t, mt)
+
+This code tracks every access to t:
+
+    > t[2] = 'hello'
+    *update of element 2 to hello
+    > print(t[2])
+    *access to element 2
+    hello
+
+(Notice that, unfortunately, this scheme does not allow us to traverse tables. The pairs function will operate on the proxy, not on the original table.)
+If we want to monitor several tables, we do not need a different metatable for each one. Instead, we can somehow associate each proxy to its original table and share a common metatable for all proxies. A simple way to associate proxies to tables is to keep the original table in a proxy's field, as long as we can be sure that this field will not be used for other means. A simple way to ensure that is to create a private key that nobody else can access. Putting these ideas together results in the following code:
+
+    -- create private index
+    local index = {}
+    
+    -- create metatable
+    local mt = {
+      __index = function (t,k)
+        print("*access to element " .. tostring(k))
+        return t[index][k]   -- access the original table
+      end,
+    
+      __newindex = function (t,k,v)
+        print("*update of element " .. tostring(k) ..
+                             " to " .. tostring(v))
+        t[index][k] = v   -- update original table
+      end
+    }
+    
+    function track (t)
+      local proxy = {}
+      proxy[index] = t
+      setmetatable(proxy, mt)
+      return proxy
+    end
+
+Now, whenever we want to monitor a table t, all we have to do is t = track(t).
+
+### 13.4.5 – Read-Only Tables
+
+It is easy to adapt the concept of proxies to implement read-only tables. All we have to do is to raise an error whenever we track any attempt to update the table. For the __index metamethod, we can use a table---the original table itself---instead of a function, as we do not need to track queries; it is simpler and quite more efficient to redirect all queries to the original table. This use, however, demands a new metatable for each read-only proxy, with __index pointing to the original table:
+
+    function readOnly (t)
+      local proxy = {}
+      local mt = {       -- create metatable
+        __index = t,
+        __newindex = function (t,k,v)
+          error("attempt to update a read-only table", 2)
+        end
+      }
+      setmetatable(proxy, mt)
+      return proxy
+    end
+
+(Remember that the second argument to error, 2, directs the error message to where the update was attempted.) As an example of use, we can create a read-only table for weekdays:
+
+    days = readOnly{"Sunday", "Monday", "Tuesday", "Wednesday",
+             "Thursday", "Friday", "Saturday"}
+    
+    print(days[1])     --> Sunday
+    days[2] = "Noday"
+ stdin:1: attempt to update a read-only table
+
+# 14 – The Environment
+
+Lua keeps all its global variables in a regular table, called the environment. (To be more precise, Lua keeps its "global" variables in several environments, but we will ignore this multiplicity for a while.) One advantage of this structure is that it simplifies the internal implementation of Lua, because there is no need for a different data structure for global variables. The other (actually the main) advantage is that we can manipulate this table as any other table. To facilitate such manipulations, Lua stores the environment itself in a global variable _G. (Yes, _G._G is equal to _G.) For instance, the following code prints the names of all global variables defined in the current environment:
+
+    for n in pairs(_G) do print(n) end
+
+In this chapter, we will see several useful techniques to manipulate the environment.
+
+## 14.1 – Accessing Global Variables with Dynamic Names
+
+Usually, assignment is enough for getting and setting global variables. However, often we need some form of meta-programming, such as when we need to manipulate a global variable whose name is stored in another variable, or somehow computed at run time. To get the value of this variable, many programmers are tempted to write something like
+
+    loadstring("value = " .. varname)()
+or
+    value = loadstring("return " .. varname)()
+
+If varname is x, for instance, the concatenation will result in "return x" (or "value = x", with the first form), which when run achieves the desired result. However, such codes involve the creation and compilation of a new chunk and lots of extra work. You can accomplish the same effect with the following code, which is more than an order of magnitude more efficient than the previous one:
+
+    value = _G[varname]
+
+Because the environment is a regular table, you can simply index it with the desired key (the variable name).
+In a similar way, you can assign to a global variable whose name is computed dynamically, writing _G[varname] = value. Beware, however: Some programmers get a little excited with these functions and end up writing code like _G["a"] = _G["var1"], which is just a complicated way to write a = var1.
+
+
+A generalization of the previous problem is to allow fields in a dynamic name, such as "io.read" or "a.b.c.d". We solve this problem with a loop, which starts at _G and evolves field by field:
+
+    function getfield (f)
+      local v = _G    -- start with the table of globals
+      for w in string.gfind(f, "[%w_]+") do
+        v = v[w]
+      end
+      return v
+    end
+
+We rely on gfind, from the string library, to iterate over all words in f (where "word" is a sequence of one or more alphanumeric characters and underscores).
+The corresponding function to set fields is a little more complex. An assignment like
+
+    a.b.c.d.e = v
+is exactly equivalent to
+    local temp = a.b.c.d
+    temp.e = v
+
+That is, we must retrieve up to the last name; we must handle the last field separately. The new setfield function also creates intermediate tables in a path when they do not exist:
+
+    function setfield (f, v)
+      local t = _G    -- start with the table of globals
+      for w, d in string.gfind(f, "([%w_]+)(.?)") do
+        if d == "." then      -- not last field?
+          t[w] = t[w] or {}   -- create table if absent
+          t = t[w]            -- get the table
+        else                  -- last field
+          t[w] = v            -- do the assignment
+        end
+      end
+    end
+
+This new pattern captures the field name in variable w and an optional following dot in variable d. If a field name is not followed by a dot then it is the last name. (We will discuss pattern matching at great length in [Chapter 20](https://www.lua.org/pil/20.html#StringLib).)
+With the previous functions, the call
+
+    setfield("t.x.y", 10)
+creates a global table t, another table t.x, and assigns 10 to t.x.y:
+    print(t.x.y)     --> 10
+    print(getfield("t.x.y"))   --> 10
+
+## 14.2 – Declaring Global Variables
+
+Global variables in Lua do not need declarations. Although this is handy for small programs, in larger programs a simple typo can cause bugs that are difficult to find. However, we can change that behavior if we like. Because Lua keeps its global variables in a regular table, we can use metatables to change its behavior when accessing global variables.
+
+A first approach is as follows:
+
+    setmetatable(_G, {
+      __newindex = function (_, n)
+        error("attempt to write to undeclared variable "..n, 2)
+      end,
+      __index = function (_, n)
+        error("attempt to read undeclared variable "..n, 2)
+      end,
+    })
+
+After that code, any attempt to access a non-existent global variable will trigger an error:
+
+    > a = 1
+    stdin:1: attempt to write to undeclared variable a
+
+But how do we declare new variables? With rawset, which bypasses the metamethod:
+
+    function declare (name, initval)
+      rawset(_G, name, initval or false)
+    end
+
+The or with false ensures that the new global always gets a value different from nil. Notice that you should define this function before installing the access control, otherwise you get an error: After all, you are trying to create a new global, declare. With that function in place, you have complete control over your global variables:
+
+    > a = 1
+    stdin:1: attempt to write to undeclared variable a
+    > declare"a"
+    > a = 1  -- OK
+
+But now, to test whether a variable exists, we cannot simply compare it to nil; if it is nil, the access will throw an error. Instead, we use rawget, which avoids the metamethod:
+
+    if rawget(_G, var) == nil then
+      -- `var' is undeclared
+      ...
+    end
+
+It is not difficult to change that control to allow global variables with nil value. All we need is an auxiliary table that keeps the names of declared variables. Whenever a metamethod is called, it checks in that table whether the variable is undeclared or not. The code may be like this:
+
+    local declaredNames = {}
+    function declare (name, initval)
+      rawset(_G, name, initval)
+      declaredNames[name] = true
+    end
+    setmetatable(_G, {
+      __newindex = function (t, n, v)
+        if not declaredNames[n] then
+          error("attempt to write to undeclared var. "..n, 2)
+        else
+          rawset(t, n, v)   -- do the actual set
+        end
+      end,
+      __index = function (_, n)
+        if not declaredNames[n] then
+          error("attempt to read undeclared var. "..n, 2)
+        else
+          return nil
+        end
+      end,
+    })
+
+For both solutions, the overhead is negligible. With the first solution, the metamethods are never called during normal operation. In the second, they may be called, but only when the program accesses a variable holding a nil.
+
+## 14.3 – Non-Global Environments
+
+One of the problems with the environment is that it is global. Any modification you do on it affects all parts of your program. For instance, when you install a metatable to control global access, your whole program must follow the guidelines. If you want to use a library that uses global variables without declaring them, you are in bad luck.
+
+Lua 5.0 ameliorates this problem by allowing each function to have its own environment. That may sound strange at first; after all, the goal of a table of global variables is to be global. However, in [Section 15.4](https://www.lua.org/pil/15.4.html#package-env) we will see that this facility allows several interesting constructions, where global values are still available everywhere.
+
+You can change the environment of a function with the setfenv function (set function environment). It receives the function and the new environment. Instead of the function itself, you can also give a number, meaning the active function at that given stack level. Number 1 means the current function, number 2 means the function calling the current function (which is handy to write auxiliary functions that change the environment of their caller), and so on.
+
+A naive first attempt to use setfenv fails miserably. The code
+
+    a = 1   -- create a global variable
+    -- change current environment to a new empty table
+    setfenv(1, {})
+    print(a)
+
+results in
+
+    stdin:5: attempt to call global `print' (a nil value)
+
+(You must run that code in a single chunk. If you enter it line by line in interactive mode, each line is a different function and the call to setfenv only affects its own line.) Once you change your environment, all global accesses will use this new table. If it is empty, you lost all your global variables, even _G. So, you should first populate it with some useful values, such as the old environment:
+
+    a = 1   -- create a global variable
+    -- change current environment
+    setfenv(1, {_G = _G})
+    _G.print(a)      --> nil
+    _G.print(_G.a)   --> 1
+
+Now, when you access the "global" _G, its value is the old environment, wherein you will find the field print.
+You can populate your new environment using inheritance also:
+
+    a = 1
+    local newgt = {}        -- create new environment
+    setmetatable(newgt, {__index = _G})
+    setfenv(1, newgt)    -- set it
+    print(a)          --> 1
+
+In this code, the new environment inherits both print and a from the old one. Nevertheless, any assignment goes to the new table. There is no danger of changing a really global variable by mistake, although you still can change them through _G:
+
+    -- continuing previous code
+    a = 10
+    print(a)      --> 10
+    print(_G.a)   --> 1
+    _G.a = 20
+    print(_G.a)   --> 20
+
+When you create a new function, it inherits its environment from the function creating it. Therefore, if a chunk changes its own environment, all functions it defines afterward will share this same environment. This is a useful mechanism for creating namespaces, as we will see in the next chapter.
+
+# 15 – Packages
+
+Many languages provide mechanisms to organize their space of global names, such as modules in Modula, packages in Java and Perl, or namespaces in C++. Each of these mechanisms has different rules regarding the use of elements declared inside a package, visibility, and other details. Nevertheless, all of them provide a basic mechanism to avoid collision among names defined in different libraries. Each library creates its own namespace and names defined inside this namespace do not interfere with names in other namespaces.
+
+Lua does not provide any explicit mechanism for packages. However, we can implement them easily with the basic mechanisms that the language provides. The main idea is to represent each package by a table, as the basic libraries do.
+
+An obvious benefit of using tables to implement packages is that we can manipulate packages like any other table and use the whole power of Lua to create extra facilities. In most languages, packages are not first-class values (that is, they cannot be stored in variables, passed as arguments to functions, etc.), so these languages need special mechanisms for each extra trick you may do with a package.
+
+In Lua, although we always represent packages as tables, there are several different methods to write a package. In this chapter, we cover some of these methods.
+
+## 15.1 – The Basic Approach
+
+A simple way to define a package is to write the package name as a prefix for each object in the package. For instance, suppose we are writing a library to manipulate complex numbers. We represent each complex number as a table, with fields r (real part) and i (imaginary part). We declare all our new operations in another table, which acts as a new package:
+
+    complex = {}
+    
+    function complex.new (r, i) return {r=r, i=i} end
+    
+    -- defines a constant `i'
+    complex.i = complex.new(0, 1)
+    
+    function complex.add (c1, c2)
+      return complex.new(c1.r + c2.r, c1.i + c2.i)
+    end
+    
+    function complex.sub (c1, c2)
+      return complex.new(c1.r - c2.r, c1.i - c2.i)
+    end
+    
+    function complex.mul (c1, c2)
+      return complex.new(c1.r*c2.r - c1.i*c2.i,
+                         c1.r*c2.i + c1.i*c2.r)
+    end
+    
+    function complex.inv (c)
+      local n = c.r^2 + c.i^2
+      return complex.new(c.r/n, -c.i/n)
+    end
+    
+    return complex
+
+This library defines one single global name, complex. All other definitions go inside this table.
+With this definition, we can use any complex operation qualifying the operation name, like this:
+
+    c = complex.add(complex.i, complex.new(10, 20))
+
+This use of tables for packages does not provide exactly the same functionality as provided by real packages. First, we must explicitly put the package name in every function definition. Second, a function that calls another function inside the same package must qualify the name of the called function. We can ameliorate those problems using a fixed local name for the package (P, for instance), and then assigning this local to the final name of the package. Following this guideline, we would write our previous definition like this:
+
+    local P = {}
+    complex = P           -- package name
+    
+    P.i = {r=0, i=1}
+    function P.new (r, i) return {r=r, i=i} end
+    
+    function P.add (c1, c2)
+      return P.new(c1.r + c2.r, c1.i + c2.i)
+    end
+    
+       ...
+
+Whenever a function calls another function inside the same package (or whenever it calls itself recursively), it still needs to prefix the name. At least, the connection between the two functions does not depend on the package name anymore. Moreover, there is only one place in the whole package where we write the package name.
+Maybe you noticed that the last statement in the package was
+
+    return complex
+
+This return is not necessary, because the package is already assigned to a global variable (complex). Nevertheless, we consider a good practice that a package returns itself when it opens. The extra return costs nothing, and allows alternative ways to handle the package.
+
+
+## 15.2 – Privacy
+
+Sometimes, a package exports all its names; that is, any client of the package can use them. Usually, however, it is useful to have private names in a package, that is, names that only the package itself can use. A convenient way to do that in Lua is to define those private names as local variables. For instance, let us add to our example a private function that checks whether a value is a valid complex number. Our example now looks like this:
+
+    local P = {}
+    complex = P
+    
+    local function checkComplex (c)
+      if not ((type(c) == "table") and
+         tonumber(c.r) and tonumber(c.i)) then
+        error("bad complex number", 3)
+      end
+    end
+    
+    function P.add (c1, c2)
+      checkComplex(c1);
+      checkComplex(c2);
+      return P.new(c1.r + c2.r, c1.i + c2.i)
+    end
+    
+      ...
+    
+    return P
+
+What are the pros and cons of this approach? All names in a package live in a separate namespace. Each entity in a package is clearly marked as public or private. Moreover, we have real privacy: Private entities are inaccessible outside the package. A drawback of this approach is its verbosity when accessing other public entities inside the same package, as every access still needs the prefix P. A bigger problem is that we have to change the calls whenever we change the status of a function from private to public (or from public to private).
+
+There is an interesting solution to both problems at once. We can declare all functions in our package as local and later put them in the final table to be exported. Following this approach, our complex package would be like this:
+
+    local function checkComplex (c)
+      if not ((type(c) == "table")
+         and tonumber(c.r) and tonumber(c.i)) then
+        error("bad complex number", 3)
+      end
+    end
+    
+    local function new (r, i) return {r=r, i=i} end
+    
+    local function add (c1, c2)
+      checkComplex(c1);
+      checkComplex(c2);
+      return new(c1.r + c2.r, c1.i + c2.i)
+    end
+    
+      ...
+    
+    complex = {
+      new = new,
+      add = add,
+      sub = sub,
+      mul = mul,
+      div = div,
+    }
+
+Now we do not need to prefix any calls, so that calls to exported and private functions are equal. There is a simple list at the end of the package that defines explicitly which names to export. Most people find more natural to have this list at the beginning of the package, but we cannot put the list at the top, because we must define the local functions first.
+
+## 15.3 – Packages and Files
+
+Typically, when we write a package, we put all its code in a single file. Then, to open or import a package (that is, to make it available) we just execute that file. For instance, if we have a file complex.lua with the definition of our complex package, the command require "complex" will open the package. Remember that require avoids loading the same package multiple times.
+
+A recurring issue is the relationship between the file name and the package name. Of course, it is a good idea to relate them, because require works with files, not with packages. One solution is to name the file after the package, followed by some known extension. Lua does not fix any extension; it is up to your path to do that. For instance, if your path includes a component like "/usr/local/lualibs/?.lua", than the package complex may live in a complex.lua file.
+
+Some people prefer the reverse, to name the package after the file name, dynamically. That is, if you rename the file, the package is renamed, too. This solution gives you more flexibility. For instance, if you get two different packages with the same name, you do not have to change any of them, just rename one file. To implement this naming scheme in Lua, we use the _REQUIREDNAME variable. Remember that, when require loads a file, it defines that variable with the virtual file name. So, you can write something like the following in your package:
+
+    local P = {}   -- package
+    if _REQUIREDNAME == nil then
+      complex = P
+    else
+      _G[_REQUIREDNAME] = P
+    end
+
+The test allows us to use the package without require. If _REQUIREDNAME is not defined, we use a fixed name for the package (complex, in the example). Otherwise, the package registers itself with the virtual file name, whatever it is. If a user puts the library in file cpx.lua and runs require"cpx", the package loads itself in table cpx. If another user moves the library to file cpx_v1.lua and runs require"cpx_v1", the package loads itself in table cpx_v1.
+
+## 15.4 – Using the Global Table
+
+One drawback of all these methods to create packages is that they call for special attention from the programmer. It is all too easy to forget a local in a declaration, for instance. Metamethods in the table of global variables offer some interesting alternative techniques for creating packages. The common part in all these techniques is the use of an exclusive environment for the package. This is easily done: If we change the environment of the package's main chunk, all functions it creates will share this new environment.
+
+The simplest technique does little more than that. Once the package has an exclusive environment, not only all its functions share this table, but also all its global variables go to this table. Therefore, we can declare all public functions as global variables and they will go to a separate table automatically. All the package has to do is to register this table as the package name. The next code fragment illustrates this technique for the complex library:
+
+    local P = {}
+    complex = P
+    setfenv(1, P)
+Now, when we declare function add, it goes to complex.add:
+    function add (c1, c2)
+      return new(c1.r + c2.r, c1.i + c2.i)
+    end
+
+Moreover, we can call other functions from this package without any prefix. For instance, add gets new from its environment, that is, it gets 
+
+complex.new.
+
+This method offers a good support for packages, with little extra work on the programmer. It needs no prefixes at all. There is no difference between calling an exported and a private function. If the programmer forgets a local, she does not pollute the global namespace; instead, only a private function becomes public. Moreover, we can use it together with the techniques from the previous section for package names:
+
+    local P = {}   -- package
+    if _REQUIREDNAME == nil then
+      complex = P
+    else
+      _G[_REQUIREDNAME] = P
+    end
+    setfenv(1, P)
+
+What is missing, of course, is access to other packages. Once we make the empty table P our environment, we lose access to all previous global variables. There are several solutions to this, each with its pros and cons.
+
+The simplest solution is inheritance, as we saw earlier:
+
+    local P = {}   -- package
+    setmetatable(P, {__index = _G})
+    setfenv(1, P)
+
+(You must call setmetatable before calling setfenv; can you tell why?) With this construction, the package has direct access to any global identifier, but it pays a small overhead for each access. A funny consequence of this solution is that, conceptually, your package now contains all global variables. For instance, someone using your package may call the standard sine function writing complex.math.sin(x). (Perl's package system has this peculiarity, too.)
+Another quick method of accessing other packages is to declare a local that holds the old environment:
+
+    local P = {}
+    pack = P
+    local _G = _G
+    setfenv(1, P)
+
+Now you must prefix any access to external names with _G., but you get faster access, because there is no metamethod involved. Unlike inheritance, this method gives you write access to the old environment; whether this is good or bad is debatable, but sometimes you may need this flexibility.
+A more disciplined approach is to declare as locals only the functions you need, or at most the packages you need:
+
+    local P = {}
+    pack = P
+    
+    -- Import Section:
+    -- declare everything this package needs from outside
+    local sqrt = math.sqrt
+    local io = io
+    
+    -- no more external access after this point
+    setfenv(1, P)
+
+This technique demands more work, but it documents your package dependencies better. It also results in faster code than the previous schemes.
+
+## 15.5 – Other Facilities
+
+As I said earlier, the use of tables to implement packages allows us to use the whole power of Lua to manipulate them. There are unlimited possibilities. Here I will give only a few suggestions.
+
+We do not need to define all public items of a package together. For instance, we can add a new item to our complex package in a separate chunk:
+
+    function complex.div (c1, c2)
+      return complex.mul(c1, complex.inv(c2))
+    end
+
+(But notice that the private part is restricted to one file, which I think is a good thing.) Conversely, we can define more than one package in the same file. All we have to do is to enclose each one inside a do block, so that its local variables are restricted to that block.
+Outside the package, if we are going to use some operations often, we can give them local names:
+
+    local add, i = complex.add, complex.i
+    
+    c1 = add(complex.new(10, 20), i)
+
+Or else, if we do not want to write the package name over and over, we can give a shorter local name to the package itself:
+
+    local C = complex
+    c1 = C.add(C.new(10, 20), C.i)
+
+It is easy to write a function that unpacks a package, putting all its names into the global namespace:
+
+    function openpackage (ns)
+      for n,v in pairs(ns) do _G[n] = v end
+    end
+    
+    openpackage(complex)
+    c1 = mul(new(10, 20), i)
+
+If you are afraid of name clashes when opening a package, you can check the name before the assignment:
+
+    function openpackage (ns)
+      for n,v in pairs(ns) do
+        if _G[n] ~= nil then
+          error("name clash: " .. n .. " is already defined")
+        end
+        _G[n] = v
+      end
+    end
+
+Because packages themselves are tables, we can even nest packages; that is, we can create a package inside another one. However, this facility is seldom necessary.
+
+Another interesting facility is autoload, which only loads a function if the function is actually used by the program. When we load an autoload package, it creates an empty table to represent the package and sets the __index metamethod of the table to do the autoload. Then, when we call any function that is not yet loaded, the __index metamethod is invoked to load it. Subsequent calls find the function already loaded; therefore, they do not activate the metamethod.
+
+A simple way to implement autoload can be as follows. Each function is defined in an auxiliary file. (There can be more than one function in each file.) Each of these files defines its functions in a standard way, for instance like here:
+
+    function pack1.foo ()
+      ...
+    end
+    
+    function pack1.goo ()
+      ...
+    end
+
+However, the file does not create the package, because the package already exists when the function is loaded.
+In the main package we define an auxiliary table that describes where we can find each function:
+
+    local location = {
+      foo = "/usr/local/lua/lib/pack1_1.lua",
+      goo = "/usr/local/lua/lib/pack1_1.lua",
+      foo1 = "/usr/local/lua/lib/pack1_2.lua",
+      goo1 = "/usr/local/lua/lib/pack1_3.lua",
+    }
+
+Then we create the package and define its metamethod:
+
+    pack1 = {}
+    
+    setmetatable(pack1, {__index = function (t, funcname)
+      local file = location[funcname]
+      if not file then
+        error("package pack1 does not define " .. funcname)
+      end
+      assert(loadfile(file))()     -- load and run definition
+      return t[funcname]           -- return the function
+    end})
+    
+    return pack1
+
+After loading this package, the first time the program executes pack1.foo() it will invoke that __index metamethod, which is quite simple. It checks that the function has a corresponding file and loads that file. The only subtlety is that it must not only load the file, but also return the function as the result of the access.
+Because the entire system is written in Lua, it is easy to change its behavior. For instance, the functions may be defined in C, with the metamethod using loadlib to load them. Or we can set a metamethod in the global table to autoload entire packages. The possibilities are endless.
+
+# 16 – Object-Oriented Programming
+
+A table in Lua is an object in more than one sense. Like objects, tables have a state. Like objects, tables have an identity (a selfness) that is independent of their values; specifically, two objects (tables) with the same value are different objects, whereas an object can have different values at different times, but it is always the same object. Like objects, tables have a life cycle that is independent of who created them or where they were created.
+
+Objects have their own operations. Tables also can have operations:
+
+    Account = {balance = 0}
+    function Account.withdraw (v)
+      Account.balance = Account.balance - v
+    end
+
+This definition creates a new function and stores it in field withdraw of the Account object. Then, we can call it as
+
+    Account.withdraw(100.00)
+
+This kind of function is almost what we call a method. However, the use of the global name Account inside the function is a bad programming practice. First, this function will work only for this particular object. Second, even for this particular object the function will work only as long as the object is stored in that particular global variable; if we change the name of this object, withdraw does not work any more:
+
+    a = Account; Account = nil
+    a.withdraw(100.00)   -- ERROR!
+
+Such behavior violates the previous principle that objects have independent life cycles.
+A more flexible approach is to operate on the receiver of the operation. For that, we would have to define our method with an extra parameter, which tells the method on which object it has to operate. This parameter usually has the name self or this:
+
+    function Account.withdraw (self, v)
+      self.balance = self.balance - v
+    end
+
+Now, when we call the method we have to specify on which object it has to operate:
+
+    a1 = Account; Account = nil
+    ...
+    a1.withdraw(a1, 100.00)   -- OK
+
+With the use of a self parameter, we can use the same method for many objects:
+
+    a2 = {balance=0, withdraw = Account.withdraw}
+    ...
+    a2.withdraw(a2, 260.00)
+
+This use of a self parameter is a central point in any object-oriented language. Most OO languages have this mechanism partly hidden from the programmer, so that she does not have to declare this parameter (although she still can use the name self or this inside a method). Lua can also hide this parameter, using the colon operator. We can rewrite the previous method definition as
+
+    function Account:withdraw (v)
+      self.balance = self.balance - v
+    end
+and the method call as
+    a:withdraw(100.00)
+
+The effect of the colon is to add an extra hidden parameter in a method definition and to add an extra argument in a method call. The colon is only a syntactic facility, although a convenient one; there is nothing really new here. We can define a function with the dot syntax and call it with the colon syntax, or vice-versa, as long as we handle the extra parameter correctly:
+
+    Account = { balance=0,
+                withdraw = function (self, v)
+                             self.balance = self.balance - v
+                           end
+              }
+    
+    function Account:deposit (v)
+      self.balance = self.balance + v
+    end
+    
+    Account.deposit(Account, 200.00)
+    Account:withdraw(100.00)
+
+Now our objects have an identity, a state, and operations over this state. They still lack a class system, inheritance, and privacy. Let us tackle the first problem: How can we create several objects with similar behavior? Specifically, how can we create several accounts?
+
+## 16.1 – Classes
+
+A class works as a mold for the creation of objects. Several OO languages offer the concept of class. In such languages, each object is an instance of a specific class. Lua does not have the concept of class; each object defines its own behavior and has a shape of its own. Nevertheless, it is not difficult to emulate classes in Lua, following the lead from prototype-based languages, such as Self and NewtonScript. In those languages, objects have no classes. Instead, each object may have a prototype, which is a regular object where the first object looks up any operation that it does not know about. To represent a class in such languages, we simply create an object to be used exclusively as a prototype for other objects (its instances). Both classes and prototypes work as a place to put behavior to be shared by several objects.
+
+In Lua, it is trivial to implement prototypes, using the idea of inheritance that we saw in the previous chapter. More specifically, if we have two objects a and b, all we have to do to make b a prototype for a is
+
+    setmetatable(a, {__index = b})
+
+After that, a looks up in b for any operation that it does not have. To see b as the class of object a is not much more than a change in terminology.
+Let us go back to our example of a bank account. To create other accounts with behavior similar to Account, we arrange for these new objects to inherit their operations from Account, using the __index metamethod. Note a small optimization, that we do not need to create an extra table to be the metatable of the account objects; we can use the Account table itself for that purpose:
+
+    function Account:new (o)
+      o = o or {}   -- create object if user does not provide one
+      setmetatable(o, self)
+      self.__index = self
+      return o
+    end
+
+(When we call Account:new, self is equal to Account; so we could have used Account directly, instead of self. However, the use of self will fit nicely when we introduce class inheritance, in the next section.) After that code, what happens when we create a new account and call a method on it?
+    a = Account:new{balance = 0}
+    a:deposit(100.00)
+
+When we create this new account, a will have Account (the self in the call Account:new) as its metatable. Then, when we call a:deposit(100.00), we are actually calling a.deposit(a, 100.00) (the colon is only syntactic sugar). However, Lua cannot find a "deposit" entry in table a; so, it looks into the metatable's __index entry. The situation now is more or less like this:
+    getmetatable(a).__index.deposit(a, 100.00)
+The metatable of a is Account and Account.__index is also Account (because the new method did self.__index = self). Therefore, we can rewrite the previous expression as
+
+    Account.deposit(a, 100.00)
+
+That is, Lua calls the original deposit function, but passing a as the self parameter. So, the new account a inherited the deposit function from Account. By the same mechanism, it can inherit all fields from Account.
+The inheritance works not only for methods, but also for other fields that are absent in the new account. Therefore, a class provides not only methods, but also default values for its instance fields. Remember that, in our first definition of Account, we provided a field balance with value 0. So, if we create a new account without an initial balance, it will inherit this default value:
+
+    b = Account:new()
+    print(b.balance)    --> 0
+
+When we call the deposit method on b, it runs the equivalent of
+
+    b.balance = b.balance + v
+
+(because self is b). The expression b.balance evaluates to zero and an initial deposit is assigned to b.balance. The next time we ask for this value, the index metamethod is not invoked (because now b has its own balance field).
+
+## 16.2 – Inheritance
+
+Because classes are objects, they can get methods from other classes, too. That makes inheritance (in the usual object-oriented meaning) quite easy to implement in Lua.
+
+Let us assume we have a base class like Account:
+
+    Account = {balance = 0}
+    
+    function Account:new (o)
+      o = o or {}
+      setmetatable(o, self)
+      self.__index = self
+      return o
+    end
+    
+    function Account:deposit (v)
+      self.balance = self.balance + v
+    end
+    
+    function Account:withdraw (v)
+      if v > self.balance then error"insufficient funds" end
+      self.balance = self.balance - v
+    end
+
+From that class, we want to derive a subclass SpecialAccount, which allows the customer to withdraw more than his balance. We start with an empty class that simply inherits all its operations from its base class:
+
+    SpecialAccount = Account:new()
+Up to now, SpecialAccount is just an instance of Account. The nice thing happens now:
+    s = SpecialAccount:new{limit=1000.00}
+SpecialAccount inherits new from Account like any other method. This time, however, when new executes, the self parameter will refer to SpecialAccount. Therefore, the metatable of s will be SpecialAccount, whose value at index __index is also SpecialAccount. So, s inherits from SpecialAccount, which inherits from Account. When we evaluate
+    s:deposit(100.00)
+Lua cannot find a deposit field in s, so it looks into SpecialAccount; it cannot find a deposit field there, too, so it looks into Account and there it finds the original implementation for a deposit.
+What makes a SpecialAccount special is that it can redefine any method inherited from its superclass. All we have to do is to write the new method:
+
+    function SpecialAccount:withdraw (v)
+      if v - self.balance >= self:getLimit() then
+        error"insufficient funds"
+      end
+      self.balance = self.balance - v
+    end
+    
+    function SpecialAccount:getLimit ()
+      return self.limit or 0
+    end
+
+Now, when we call s:withdraw(200.00), Lua does not go to Account, because it finds the new withdraw method in SpecialAccount first. Because s.limit is 1000.00 (remember that we set this field when we created s), the program does the withdrawal, leaving s with a negative balance.
+An interesting aspect of OO in Lua is that you do not need to create a new class to specify a new behavior. If only a single object needs a specific behavior, you can implement that directly in the object. For instance, if the account s represents some special client whose limit is always 10% of her balance, you can modify only this single account:
+
+    function s:getLimit ()
+      return self.balance * 0.10
+    end
+
+After that declaration, the call s:withdraw(200.00) runs the withdraw method from SpecialAccount, but when that method calls self:getLimit, it is this last definition that it invokes.
+
+
+## 16.3 – Multiple Inheritance
+
+Because objects are not primitive in Lua, there are several ways to do object-oriented programming in Lua. The method we saw previously, using the index metamethod, is probably the best combination of simplicity, performance, and flexibility. Nevertheless, there are other implementations, which may be more appropriate to some particular cases. Here we will see an alternative implementation that allows multiple inheritance in Lua.
+
+The key for this implementation is the use of a function for the metafield __index. Remember that, when a table's metatable has a function in the field __index, Lua will call that function whenever it cannot find a key in the original table. Then, __index can look up for the missing key in how many parents it wants.
+
+Multiple inheritance means that a class may have more than one superclass. Therefore, we cannot use a class method to create subclasses. Instead, we will define a specific function for that purpose, createClass, which has as arguments the superclasses of the new class. This function creates a table to represent the new class, and sets its metatable with an __index metamethod that does the multiple inheritance. Despite the multiple inheritance, each instance still belongs to one single class, where it looks for all its methods. Therefore, the relationship between classes and superclasses is different from the relationship between classes and instances. Particularly, a class cannot be the metatable for its instances and its own metatable at the same time. In the following implementation, we keep a class as the metatable for its instances and create another table to be the class' metatable.
+
+    -- look up for `k' in list of tables `plist'
+    local function search (k, plist)
+      for i=1, table.getn(plist) do
+        local v = plist[i][k]     -- try `i'-th superclass
+        if v then return v end
+      end
+    end
+    
+    function createClass (...)
+      local c = {}        -- new class
+    
+      -- class will search for each method in the list of its
+      -- parents (`arg' is the list of parents)
+      setmetatable(c, {__index = function (t, k)
+        return search(k, arg)
+      end})
+    
+      -- prepare `c' to be the metatable of its instances
+      c.__index = c
+    
+      -- define a new constructor for this new class
+      function c:new (o)
+        o = o or {}
+        setmetatable(o, c)
+        return o
+      end
+    
+      -- return new class
+      return c
+    end
+
+Let us illustrate the use of createClass with a small example. Assume our previous class Account and another class, Named, with only two methods, setname and getname:
+
+    Named = {}
+    function Named:getname ()
+      return self.name
+    end
+    
+    function Named:setname (n)
+      self.name = n
+    end
+
+To create a new class NamedAccount that is a subclass of both Account and Named, we simply call createClass:
+
+    NamedAccount = createClass(Account, Named)
+
+To create and to use instances, we do as usual:
+
+    account = NamedAccount:new{name = "Paul"}
+    print(account:getname())     --> Paul
+
+Now let us follow what happens in the last statement. Lua cannot find the field "getname" in account. So, it looks for the field __index of account's metatable, which is NamedAccount. But NamedAccount also cannot provide a "getname" field, so Lua looks for the field __index of NamedAccount's metatable. Because this field contains a function, Lua calls it. This function then looks for "getname" first into Account, without success, and then into Named, where it finds a non-nil value, which is the final result of the search.
+Of course, due to the underlying complexity of this search, the performance of multiple inheritance is not the same as single inheritance. A simple way to improve this performance is to copy inherited methods into the subclasses. Using this technique, the index metamethod for classes would be like this:
+
+      ...
+      setmetatable(c, {__index = function (t, k)
+        local v = search(k, arg)
+        t[k] = v       -- save for next access
+        return v
+      end})
+      ...
+
+With this trick, accesses to inherited methods are as fast as to local methods (except for the first access). The drawback is that it is difficult to change method definitions after the system is running, because these changes do not propagate down the hierarchy chain.
+
+## 16.4 – Privacy
+
+Many people consider privacy to be an integral part of an object-oriented language; the state of each object should be its own internal affair. In some OO languages, such as C++ and Java, you can control whether an object field (also called an instance variable) or a method is visible outside the object. Other languages, such as Smalltalk, make all variables private and all methods public. The first OO language, Simula, did not offer any kind of protection.
+
+The main design for objects in Lua, which we have shown previously, does not offer privacy mechanisms. Partly, this is a consequence of our use of a general structure (tables) to represent objects. But this also reflects some basic design decisions behind Lua. Lua is not intended for building huge programs, where many programmers are involved for long periods. Quite the opposite, Lua aims at small to medium programs, usually part of a larger system, typically developed by one or a few programmers, or even by non programmers. Therefore, Lua avoids too much redundancy and artificial restrictions. If you do not want to access something inside an object, just do not do it.
+
+Nevertheless, another aim of Lua is to be flexible, offering to the programmer meta-mechanisms through which she can emulate many different mechanisms. Although the basic design for objects in Lua does not offer privacy mechanisms, we can implement objects in a different way, so as to have access control. Although this implementation is not used frequently, it is instructive to know about it, both because it explores some interesting corners of Lua and because it can be a good solution for other problems.
+
+The basic idea of this alternative design is to represent each object through two tables: one for its state; another for its operations, or its interface. The object itself is accessed through the second table, that is, through the operations that compose its interface. To avoid unauthorized access, the table that represents the state of an object is not kept in a field of the other table; instead, it is kept only in the closure of the methods. For instance, to represent our bank account with this design, we could create new objects running the following factory function:
+
+    function newAccount (initialBalance)
+      local self = {balance = initialBalance}
+    
+      local withdraw = function (v)
+                         self.balance = self.balance - v
+                       end
+    
+      local deposit = function (v)
+                        self.balance = self.balance + v
+                      end
+    
+      local getBalance = function () return self.balance end
+    
+      return {
+        withdraw = withdraw,
+        deposit = deposit,
+        getBalance = getBalance
+      }
+    end
+
+First, the function creates a table to keep the internal object state and stores it in the local variable self. Then, the function creates closures (that is, instances of nested functions) for each of the methods of the object. Finally, the function creates and returns the external object, which maps method names to the actual method implementations. The key point here is that those methods do not get self as an extra parameter; instead, they access self directly. Because there is no extra argument, we do not use the colon syntax to manipulate such objects. The methods are called just like any other function:
+
+    acc1 = newAccount(100.00)
+    acc1.withdraw(40.00)
+    print(acc1.getBalance())     --> 60
+
+This design gives full privacy to anything stored in the self table. After newAccount returns, there is no way to gain direct access to that table. We can only access it through the functions created inside newAccount. Although our example puts only one instance variable into the private table, we can store all private parts of an object in that table. We can also define private methods: They are like public methods, but we do not put them in the interface. For instance, our accounts may give an extra credit of 10% for users with balances above a certain limit, but we do not want the users to have access to the details of this computation. We can implement this as follows:
+
+    function newAccount (initialBalance)
+      local self = {
+        balance = initialBalance,
+        LIM = 10000.00,
+      }
+    
+      local extra = function ()
+        if self.balance > self.LIM then
+          return self.balance*0.10
+        else
+          return 0
+        end
+      end
+    
+      local getBalance = function ()
+        return self.balance + self.extra()
+      end
+    
+      ...
+
+Again, there is no way for any user to access the extra function directly.
+
+
+## 16.5 – The Single-Method Approach
+
+A particular case of the previous approach for OO programming occurs when an object has a single method. In such cases, we do not need to create an interface table; instead, we can return this single method as the object representation. If this sounds a little weird, it is worth remembering [Section 7.1](https://www.lua.org/pil/7.1.html#iter-closure), where we saw how to construct iterator functions that keep state as closures. An iterator that keeps state is nothing more than a single-method object.
+
+Another interesting case of single-method objects occurs when this single-method is actually a dispatch method that performs different tasks based on a distinguished argument. A possible implementation for such object is as follows:
+
+    function newObject (value)
+      return function (action, v)
+        if action == "get" then return value
+        elseif action == "set" then value = v
+        else error("invalid action")
+        end
+      end
+    end
+
+Its use is straightforward:
+
+    d = newObject(0)
+    print(d("get"))    --> 0
+    d("set", 10)
+    print(d("get"))    --> 10
+
+This unconventional implementation for objects is quite effective. The syntax d("set",10), although peculiar, is only two characters longer than the more conventional d:set(10). Each object uses one single closure, which is cheaper than one table. There is no inheritance, but we have full privacy: The only way to access an object state is through its sole method.
+
+Tcl/Tk uses a similar approach for its widgets. The name of a widget in Tk denotes a function (a widget command) that can perform all kinds of operations over the widget.
+
+# 17 – Weak Tables
+
+Lua does automatic memory management. A program only creates objects (tables, functions, etc.); there is no function to delete objects. Lua automatically deletes objects that become garbage, using garbage collection. That frees you from most of the burden of memory management and, more important, frees you from most of the bugs related to that activity, such as dangling pointers and memory leaks.
+
+Unlike some other collectors, Lua's garbage collector has no problems with cycles. You do not need to take any special action when using cyclic data structures; they are collected like any other data. Nevertheless, sometimes even the smarter collector needs your help. No garbage collector allows you to forget all worries about memory management.
+
+A garbage collector can collect only what it can be sure is garbage; it cannot know what you consider garbage. A typical example is a stack, implemented with an array and an index to the top. You know that the valid part of the array goes only up to the top, but Lua does not. If you pop an element by simply decrementing the top, the object left in the array is not garbage for Lua. Similarly, any object stored in a global variable is not garbage for Lua, even if your program will never use it again. In both cases, it is up to you (i.e., your program) to assign nil to these positions so that they do not lock an otherwise free object.
+
+However, simply cleaning your references is not always enough. Some constructions need extra collaboration between you and the collector. A typical example happens when you want to keep a collection of all live objects of some kind (e.g., files) in your program. That seems a simple task: All you have to do is to insert each new object into the collection. However, once the object is inside the collection, it will never be collected! Even if no one else points to it, the collection does. Lua cannot know that this reference should not prevent the reclamation of the object, unless you tell Lua about that.
+
+Weak tables are the mechanism that you use to tell Lua that a reference should not prevent the reclamation of an object. A weak reference is a reference to an object that is not considered by the garbage collector. If all references pointing to an object are weak, the object is collected and somehow these weak references are deleted. Lua implements weak references as weak tables: A weak table is a table where all references are weak. That means that, if an object is only held inside weak tables, Lua will collect the object eventually.
+
+Tables have keys and values and both may contain any kind of object. Under normal circumstances, the garbage collector does not collect objects that appear as keys or as values of an accessible table. That is, both keys and values are strong references, as they prevent the reclamation of objects to which they refer. In a weak table, keys and values may be weak. That means that there are three kinds of weak tables: tables with weak keys, tables with weak values, and fully weak tables, where both keys and values are weak. Irrespective of the table kind, when a key or a value is collected the whole entry disappears from the table.
+
+The weakness of a table is given by the field __mode of its metatable. The value of this field, when present, should be a string: If the string contains the letter `k´ (lower case), the keys in the table are weak; if the string contains the letter `v´ (lower case), the values in the table are weak. The following example, although artificial, illustrates the basic behavior of weak tables:
+
+    a = {}
+    b = {}
+    setmetatable(a, b)
+    b.__mode = "k"         -- now `a' has weak keys
+    key = {}               -- creates first key
+    a[key] = 1
+    key = {}               -- creates second key
+    a[key] = 2
+    collectgarbage()       -- forces a garbage collection cycle
+    for k, v in pairs(a) do print(v) end
+      --> 2
+
+In this example, the second assignment key = {} overwrites the first key. When the collector runs, there is no other reference to the first key, so it is collected and the corresponding entry in the table is removed. The second key, however, is still anchored in variable key, so it is not collected.
+Notice that only objects can be collected from a weak table. Values, such as numbers and booleans, are not collectible. For instance, if we insert a numeric key in table a (from our previous example), it will never be removed by the collector. Of course, if the value corresponding to a numeric key is collected, then the whole entry is removed from the weak table.
+
+Strings present a subtlety here: Although strings are collectible, from an implementation point of view, they are not like other collectible objects. Other objects, such as tables and functions, are created explicitly. For instance, whenever Lua evaluates {}, it creates a new table. Whenever it evaluates function () ... end, it creates a new function (a closure, actually). However, does Lua create a new string when it evaluates "a".."b"? What if there is already a string "ab" in the system? Does Lua create a new one? Can the compiler create that string before running the program? It does not matter: These are implementation details. Thus, from the programmer's point of view, strings are values, not objects. Therefore, like a number or a boolean, a string is not removed from weak tables (unless its associated value is collected).
+
+## -17.1 – Memoize Functions
+
+A common programming technique is to trade space for time. You can speed up some functions by memoizing their results so that, later, when you call the function with the same arguments, it can reuse the result.
+
+Imagine a generic server that receives requests containing strings with Lua code. Each time it gets a request, it runs loadstring on the string, and then calls the resulting function. However, loadstring is an expensive function and some commands to the server may be quite frequent. Instead of calling loadstring over and over each time it receives a common command like "closeconnection()", the server can memoize the results from loadstring using an auxiliary table. Before calling loadstring, the server checks in the table whether that string already has a translation. If it cannot find the string, then (and only then) the server calls loadstring and stores the result into the table. We can pack this behavior in a new function:
+
+    local results = {}
+    function mem_loadstring (s)
+      if results[s] then      -- result available?
+        return results[s]     -- reuse it
+      else
+        local res = loadstring(s)   -- compute new result
+        results[s] = res            -- save for later reuse
+        return res
+      end
+    end
+
+The savings with this scheme can be huge. However, it may also cause unsuspected wastes. Although some commands repeat over and over, many other commands happen only once. Gradually, the table results accumulates all commands the server has ever received plus their respective codes; after enough time, this will exhaust the server's memory. A weak table provides a simple solution to this problem. If the results table has weak values, each garbage-collection cycle will remove all translations not in use at that moment (which means virtually all of them):
+
+    local results = {}
+    setmetatable(results, {__mode = "v"})  -- make values weak
+    function mem_loadstring (s)
+       ...    -- as before
+
+Actually, because the indices are always strings, we can make that table fully weak, if we want:
+
+    setmetatable(results, {__mode = "kv"})
+
+The net result is exactly the same.
+The memoize technique is also useful to ensure the uniqueness of some kind of object. For instance, assume a system that represents colors as tables, with fields red, green, and blue in some range. A naive color factory generates a new color for each new request:
+
+    function createRGB (r, g, b)
+      return {red = r, green = g, blue = b}
+    end
+
+Using the memoize technique, we can reuse the same table for the same color. To create a unique key for each color, we simply concatenate the color indices with a separator in between:
+
+    local results = {}
+    setmetatable(results, {__mode = "v"})  -- make values weak
+    function createRGB (r, g, b)
+      local key = r .. "-" .. g .. "-" .. b
+      if results[key] then return results[key]
+      else
+        local newcolor = {red = r, green = g, blue = b}
+        results[key] = newcolor
+        return newcolor
+      end
+    end
+
+An interesting consequence of this implementation is that the user can compare colors using the primitive equality operator, because two coexistent equal colors are always represented by the same table. Note that the same color may be represented by different tables at different times, because from time to time a garbage-collector cycle clears the results table. However, as long as a given color is in use, it is not removed from results. So, whenever a color survives long enough to be compared with a new one, its representation also survives long enough to be reused by the new color.
+
+
+## 17.2 – Object Attributes
+
+Another important use of weak tables is to associate attributes with objects. There are endless situations where we need to attach some attribute to an object: names to functions, default values to tables, sizes to arrays, and so on.
+
+When the object is a table, we can store the attribute in the table itself, with an appropriate unique key. As we saw before, a simple and error-proof way to create a unique key is to create a new object (typically a table) and use it as key. However, if the object is not a table, it cannot keep its own attributes. Even for tables, sometimes we may not want to store the attribute in the original object. For instance, we may want to keep the attribute private, or we do not want the attribute to disturb a table traversal. In all these cases, we need an alternative way to associate attributes to objects. Of course, an external table provides an ideal way to associate attributes to objects (it is not by chance that tables are sometimes called associative arrays). We use the objects as keys, and their attributes as values. An external table can keep attributes of any type of object (as Lua allows us to use any type of object as a key). Moreover, attributes kept in an external table do not interfere with other objects and can be as private as the table itself.
+
+However, this seemingly perfect solution has a huge drawback: Once we use an object as a key in a table, we lock the object into existence. Lua cannot collect an object that is being used as a key. If we use a regular table to associate functions to its names, none of those functions will ever be collected. As you might expect, we can avoid this drawback by using a weak table. This time, however, we need weak keys. The use of weak keys does not prevent any key from being collected, once there are no other references to it. On the other hand, the table cannot have weak values; otherwise, attributes of live objects could be collected.
+
+Lua itself uses this technique to keep the size of tables used as arrays. As we will see later, the table library offers a function to set the size of an array and another to get this size. When you set the size of an array, Lua stores this size in a private weak table, where the index is the array itself and the value is its size.
+
+## 17.3 – Revisiting Tables with Default Values
+
+In [Section 13.4.3](https://www.lua.org/pil/13.4.3.html#def-values), we discussed how to implement tables with non-nil default values. We saw one particular technique and commented that two other techniques need weak tables so we postponed them. Now it is time to revisit the subject. As we will see, those two techniques for default values are actually particular applications of the two general techniques that we have seen here: object attributes and memoizing.
+
+In the first solution, we use a weak table to associate to each table its default value:
+
+    local defaults = {}
+    setmetatable(defaults, {__mode = "k"})
+    local mt = {__index = function (t) return defaults[t] end}
+    function setDefault (t, d)
+      defaults[t] = d
+      setmetatable(t, mt)
+    end
+
+If defaults had not weak keys, it would anchor all tables with default values into permanent existence.
+In the second solution, we use distinct metatables for distinct default values, but we reuse the same metatable whenever we repeat a default value. This is a typical use of memoizing:
+
+    local metas = {}
+    setmetatable(metas, {__mode = "v"})
+    function setDefault (t, d)
+      local mt = metas[d]
+      if mt == nil then
+        mt = {__index = function () return d end}
+        metas[d] = mt     -- memoize
+      end
+      setmetatable(t, mt)
+    end
+
+We use weak values, in this case, to allow the collection of metatables that are not being used anymore.
+Given these two implementations for default values, which is best? As usual, it depends. Both have similar complexity and similar performance. The first implementation needs a few words for each table with a default value (an entry in defaults). The second implementation needs a few dozen words for each distinct default value (a new table, a new closure, plus an entry in metas). So, if your application has thousands of tables with a few distinct default values, the second implementation is clearly superior. On the other hand, if few tables share common defaults, then you should use the first one.
+
+# 18 – The Mathematical Library
+
+In this chapter (and in the other chapters about the standard libraries), my purpose is not to give the complete specification of each function, but to show you what kind of functionality the library can provide. I may omit some subtle options or behaviors for clarity of exposition. The main idea is to spark your curiosity, which can then be satisfied by the reference manual.
+
+The math library comprises a standard set of mathematical functions, such as trigonometric functions (sin, cos, tan, asin, acos, etc.), exponentiation and logarithms (exp, log, log10), rounding functions (floor, ceil), max, min, plus a variable pi. The mathematical library also defines the operator `^´ to work as the exponentiation operator.
+
+All trigonometric functions work in radians. (Until Lua 4.0, they worked in degrees.) You can use the functions deg and rad to convert between degrees and radians. If you want to work in degrees, you can redefine the trigonometric functions:
+
+    local sin, asin, ... = math.sin, math.asin, ...
+    local deg, rad = math.deg, math.rad
+    math.sin = function (x) return sin(rad(x)) end
+    math.asin = function (x) return deg(asin(x)) end
+    ...
+
+The math.random function generates pseudo-random numbers. We can call it in three ways. When we call it without arguments, it returns a pseudo-random real number with uniform distribution in the interval [0,1). When we call it with only one argument, an integer n, it returns an integer pseudo-random number x such that 1 <= x <= n. For instance, you can simulate the result of a die with random(6). Finally, we can call random with two integer arguments, l and u, to get a pseudo-random integer x such that l <= x <= u.
+
+You can set a seed for the pseudo-random generator with the randomseed function; its only numeric argument is the seed. Usually, when a program starts, it initializes the generator with a fixed seed. That means that, every time you run your program, it generates the same sequence of pseudo-random numbers. For debugging, that is a nice property; but in a game, you will have the same scenario over and over. A common trick to solve this problem is to use the current time as a seed:
+
+    math.randomseed(os.time())
+
+(The os.time function returns a number that represents the current time, usually as the number of seconds since some epoch.)
+
+# 19 – The Table Library
+
+The table library comprises auxiliary functions to manipulate tables as arrays. One of its main roles is to give a reasonable meaning for the size of an array in Lua. It also provides functions to insert and remove elements from lists and to sort the elements of an array.
+
+## 19.1 – Array Size
+
+Frequently, in Lua, we assume that an array ends just before its first nil element. This convention has one drawback: We cannot have a nil inside an array. For several applications this restriction is not a hindrance, such as when all elements in the array have a fixed type. But sometimes we must allow nils inside an array. In such cases, we need a method to keep an explicit size for an array.
+
+The table library defines two functions to manipulate array sizes: getn, which returns the size of an array, and setn, which sets the size of an array. As we saw earlier, there are two methods to associate an attribute to a table: Either we store the attribute in a field of the table, or we use a separate (weak) table to do the association. Both methods have pros and cons; for that reason, the table library uses both.
+
+Usually, a call table.setn(t, n) associates t with n in an internal (weak) table and a call table.getn(t) retrieves the value associated with t in that internal table. However, if the table t has a field "n" with a numeric value, setn updates this value and getn returns it. The getn function still has a last option: If it cannot get an array size with any of those options, it uses the naive approach: to traverse the array looking for its first nil element. So, you can always use table.getn(t) in an array and get a reasonable result. See the examples:
+
+    print(table.getn{10,2,4})          --> 3
+    print(table.getn{10,2,nil})        --> 2
+    print(table.getn{10,2,nil; n=3})   --> 3
+    print(table.getn{n=1000})          --> 1000
+    
+    a = {}
+    print(table.getn(a))               --> 0
+    table.setn(a, 10000)
+    print(table.getn(a))               --> 10000
+    
+    a = {n=10}
+    print(table.getn(a))               --> 10
+    table.setn(a, 10000)
+    print(table.getn(a))               --> 10000
+
+By default, setn and getn use the internal table to store a size. This is the cleanest option, as it does not pollute the array with an extra element. However, the n-field option has some advantages too. The Lua core uses this option to set the size of the arg array, in functions with variable number of arguments; because the core cannot depend on a library, it cannot use setn. Another advantage of this option is that we can set the size of an array directly in its constructor, as we saw in the examples.
+
+It is a good practice to use both setn and getn to manipulate array sizes, even when you know that the size is at field n. All functions from the table library (sort, concat, insert, etc.) follow this practice. Actually, the possibility of setn to change the value of the field n is provided only for compatibility with older versions of Lua. This behavior may change in future versions of the language. To play safe, do not assume this behavior. Always use getn to get a size set by setn.
+
+## 19.2 – Insert and Remove
+
+The table library provides functions to insert and to remove elements from arbitrary positions of a list. The table.insert function inserts an element in a given position of an array, moving up other elements to open space. Moreover, insert increments the size of the array (using setn). For instance, if a is the array {10, 20, 30}, after the call table.insert(a, 1, 15) a will be {15, 10, 20, 30}. As a special (and frequent) case, if we call insert without a position, it inserts the element in the last position of the array (and, therefore, moves no elements). As an example, the following code reads the program input line by line, storing all lines in an array:
+
+    a = {}
+    for line in io.lines() do
+      table.insert(a, line)
+    end
+    print(table.getn(a))         --> (number of lines read)
+
+The table.remove function removes (and returns) an element from a given position in an array, moving down other elements to close space and decrementing the size of the array. When called without a position, it removes the last element of the array.
+
+With those two functions, it is straightforward to implement stacks, queues, and double queues. We can initialize such structures as a = {}. A push operation is equivalent to table.insert(a, x); a pop operation is equivalent to table.remove(a). To insert at the other end of the structure we use table.insert(a, 1, x); to remove from that end we use table.remove(a, 1). The last two operations are not particularly efficient, as they must move elements up and down. However, because the table library implements these functions in C, these loops are not too expensive and this implementation is good enough for small arrays (up to some hundred elements, say).
+
+## 19.3 – Sort
+
+Another useful function on arrays is table.sort, which we have seen before. It receives the array to be sorted, plus an optional order function. This order function receives two arguments and must return true if the first argument should come first in the sorted array. If this function is not provided, sort uses the default less-than operation (corresponding to the `<´ operator).
+
+A common mistake is to try to order the indices of a table. In a table, the indices form a set, and have no order whatsoever. If you want to order them, you have to copy them to an array and then sort the array. Let us see an example. Suppose that you read a source file and build a table that gives, for each function name, the line where that function is defined; something like this:
+
+    lines = {
+      luaH_set = 10,
+      luaH_get = 24,
+      luaH_present = 48,
+    }
+
+Now you want to print these function names in alphabetical order. If you traverse this table with pairs, the names appear in an arbitrary order. However, you cannot sort them directly, because these names are keys of the table. However, when you put these names into an array, then you can sort them. First, you must create an array with those names, then sort it, and finally print the result:
+    a = {}
+    for n in pairs(lines) do table.insert(a, n) end
+    table.sort(a)
+    for i,n in ipairs(a) do print(n) end
+Note that, for Lua, arrays also have no order. But we know how to count, so we get ordered values as long as we access the array with ordered indices. That is why you should always traverse arrays with ipairs, rather than pairs. The first imposes the key order 1, 2, ..., whereas the latter uses the natural arbitrary order of the table.
+
+As a more advanced solution, we can write an iterator that traverses a table following the order of its keys. An optional parameter f allows the specification of an alternative order. It first sorts the keys into an array, and then iterates on the array. At each step, it returns the key and value from the original table:
+
+    function pairsByKeys (t, f)
+      local a = {}
+      for n in pairs(t) do table.insert(a, n) end
+      table.sort(a, f)
+      local i = 0      -- iterator variable
+      local iter = function ()   -- iterator function
+        i = i + 1
+        if a[i] == nil then return nil
+        else return a[i], t[a[i]]
+        end
+      end
+      return iter
+    end
+
+With this function, it is easy to print those function names in alphabetical order. The loop
+
+    for name, line in pairsByKeys(lines) do
+      print(name, line)
+    end
+
+will print
+
+    luaH_get        24
+    luaH_present    48
+    luaH_set        10
+
+
+# 20 – The String Library
+
+The power of a raw Lua interpreter to manipulate strings is quite limited. A program can create string literals and concatenate them. But it cannot extract a substring, check its size, or examine its contents. The full power to manipulate strings in Lua comes from its string library.
+
+Some functions in the string library are quite simple: string.len(s) returns the length of a string s. string.rep(s, n) returns the string s repeated n times. You can create a string with 1M bytes (for tests, for instance) with string.rep("a", 2^20). string.lower(s) returns a copy of s with the upper-case letters converted to lower case; all other characters in the string are not changed (string.upper converts to upper case). As a typical use, if you want to sort an array of strings regardless of case, you may write something like
+
+    table.sort(a, function (a, b)
+      return string.lower(a) < string.lower(b)
+    end)
+
+Both string.upper and string.lower follow the current locale. Therefore, if you work with the European Latin-1 locale, the expression
+
+    string.upper("ação")
+
+results in "AÇÃO".
+
+The call string.sub(s,i,j) extracts a piece of the string s, from the i-th to the j-th character inclusive. In Lua, the first character of a string has index 1. You can also use negative indices, which count from the end of the string: The index -1 refers to the last character in a string, -2 to the previous one, and so on. Therefore, the call string.sub(s, 1, j) gets a prefix of the string s with length j; string.sub(s, j, -1) gets a suffix of the string, starting at the j-th character (if you do not provide a third argument, it defaults to -1, so we could write the last call as string.sub(s, j)); and string.sub(s, 2, -2) returns a copy of the string s with the first and last characters removed:
+
+    s = "[in brackets]"
+    print(string.sub(s, 2, -2))   -->  in brackets
+
+Remember that strings in Lua are immutable. The string.sub function, like any other function in Lua, does not change the value of a string, but returns a new string. A common mistake is to write something like
+
+    string.sub(s, 2, -2)
+
+and to assume that the value of s will be modified. If you want to modify the value of a variable, you must assign the new value to the variable:
+
+    s = string.sub(s, 2, -2)
+
+The string.char and string.byte functions convert between characters and their internal numeric representations. The function string.char gets zero or more integers, converts each one to a character, and returns a string concatenating all those characters. The function string.byte(s, i) returns the internal numeric representation of the i-th character of the string s; the second argument is optional, so that a call string.byte(s) returns the internal numeric representation of the first (or single) character of s. In the following examples, we assume that characters are represented in ASCII:
+
+    print(string.char(97))                    -->  a
+    i = 99; print(string.char(i, i+1, i+2))   -->  cde
+    print(string.byte("abc"))                 -->  97
+    print(string.byte("abc", 2))              -->  98
+    print(string.byte("abc", -1))             -->  99
+
+In the last line, we used a negative index to access the last character of the string.
+The function string.format is a powerful tool when formatting strings, typically for output. It returns a formatted version of its variable number of arguments following the description given by its first argument, the so-called format string. The format string has rules similar to those of the printf function of standard C: It is composed of regular text and directives, which control where and how each argument must be placed in the formatted string. A simple directive is the character `%´ plus a letter that tells how to format the argument: `d´ for a decimal number, `x´ for hexadecimal, `o´ for octal, `f´ for a floating-point number, `s´ for strings, plus other variants. Between the `%´ and the letter, a directive can include other options, which control the details of the format, such as the number of decimal digits of a floating-point number:
+
+    print(string.format("pi = %.4f", PI))     --> pi = 3.1416
+    d = 5; m = 11; y = 1990
+    print(string.format("%02d/%02d/%04d", d, m, y))
+      --> 05/11/1990
+    tag, title = "h1", "a title"
+    print(string.format("<%s>%s</%s>", tag, title, tag))
+      --> <h1>a title</h1>
+
+In the first example, the %.4f means a floating-point number with four digits after the decimal point. In the second example, the %02d means a decimal number (`d´), with at least two digits and zero padding; the directive %2d, without the zero, would use blanks for padding. For a complete description of those directives, see the Lua reference manual. Or, better yet, see a C manual, as Lua calls the standard C libraries to do the hard work here.
+
+
+## 20.1 – Pattern-Matching Functions
+
+The most powerful functions in the string library are string.find (string Find), string.gsub (Global Substitution), and string.gfind (Global Find). They all are based on patterns.
+
+Unlike several other scripting languages, Lua does not use POSIX regular expressions (regexp) for pattern matching. The main reason for this is size: A typical implementation of POSIX regexp takes more than 4,000 lines of code. This is bigger than all Lua standard libraries together. In comparison, the implementation of pattern matching in Lua has less than 500 lines. Of course, the pattern matching in Lua cannot do all that a full POSIX implementation does. Nevertheless, pattern matching in Lua is a powerful tool and includes some features that are difficult to match with standard POSIX implementations.
+
+
+The basic use of string.find is to search for a pattern inside a given string, called the subject string. The function returns the position where it found the pattern or nil if it could not find it. The simplest form of a pattern is a word, which matches only a copy of itself. For instance, the pattern 'hello' will search for the substring "hello" inside the subject string. When find finds its pattern, it returns two values: the index where the match begins and the index where the match ends.
+
+    s = "hello world"
+    i, j = string.find(s, "hello")
+    print(i, j)                      --> 1    5
+    print(string.sub(s, i, j))       --> hello
+    print(string.find(s, "world"))   --> 7    11
+    i, j = string.find(s, "l")
+    print(i, j)                      --> 3    3
+    print(string.find(s, "lll"))     --> nil
+
+When a match succeeds, a string.sub of the values returned by string.find would return the part of the subject string that matched the pattern. (For simple patterns, this is the pattern itself.)
+The string.find function has an optional third parameter: an index that tells where in the subject string to start the search. This parameter is useful when we want to process all the indices where a given pattern appears. We search for a new pattern repeatedly, each time starting after the position where we found the previous one. As an example, the following code makes a table with the positions of all newlines in a string:
+
+    local t = {}                   -- table to store the indices
+    local i = 0
+    while true do
+      i = string.find(s, "\n", i+1)    -- find 'next' newline
+      if i == nil then break end
+      table.insert(t, i)
+    end
+
+We will see later a simpler way to write such loops, using the string.gfind iterator.
+The string.gsub function has three parameters: a subject string, a pattern, and a replacement string. Its basic use is to substitute the replacement string for all occurrences of the pattern inside the subject string:
+
+    s = string.gsub("Lua is cute", "cute", "great")
+    print(s)         --> Lua is great
+    s = string.gsub("all lii", "l", "x")
+    print(s)         --> axx xii
+    s = string.gsub("Lua is great", "perl", "tcl")
+    print(s)         --> Lua is great
+
+An optional fourth parameter limits the number of substitutions to be made:
+
+    s = string.gsub("all lii", "l", "x", 1)
+    print(s)          --> axl lii
+    s = string.gsub("all lii", "l", "x", 2)
+    print(s)          --> axx lii
+
+The string.gsub function also returns as a second result the number of times it made the substitution. For instance, an easy way to count the number of spaces in a string is
+
+    _, count = string.gsub(str, " ", " ")
+
+(Remember, the _ is just a dummy variable name.)
+
+## 20.2 – Patterns
+
+You can make patterns more useful with character classes. A character class is an item in a pattern that can match any character in a specific set. For instance, the class %d matches any digit. Therefore, you can search for a date in the format dd/mm/yyyy with the pattern '%d%d/%d%d/%d%d%d%d':
+
+    s = "Deadline is 30/05/1999, firm"
+    date = "%d%d/%d%d/%d%d%d%d"
+    print(string.sub(s, string.find(s, date)))   --> 30/05/1999
+
+The following table lists all character classes:
+
+<html>
+<body>
+<!--StartFragment-->
+. | all characters
+-- | --
+%a | letters
+%c | control characters
+%d | digits
+%l | lower case letters
+%p | punctuation characters
+%s | space characters
+%u | upper case letters
+%w | alphanumeric characters
+%x | hexadecimal digits
+%z | the character with representation 0
+
+<br class="Apple-interchange-newline"><!--EndFragment-->
+</body>
+</html>
+
+An upper case version of any of those classes represents the complement of the class. For instance, '%A' represents all non-letter characters:
+
+    print(string.gsub("hello, up-down!", "%A", "."))
+      --> hello..up.down. 4
+
+(The 4 is not part of the result string. It is the second result of gsub, the total number of substitutions. Other examples that print the result of gsub will omit this count.)
+Some characters, called magic characters, have special meanings when used in a pattern. The magic characters are
+
+    ( ) . % + - * ? [ ^ $
+
+The character `%´ works as an escape for those magic characters. So, '%.' matches a dot; '%%' matches the character `%´ itself. You can use the escape `%´ not only for the magic characters, but also for all other non-alphanumeric characters. When in doubt, play safe and put an escape.
+For Lua, patterns are regular strings. They have no special treatment and follow the same rules as other strings. Only inside the functions are they interpreted as patterns and only then does the `%´ work as an escape. Therefore, if you need to put a quote inside a pattern, you must use the same techniques that you use to put a quote inside other strings; for instance, you can escape the quote with a `\´, which is the escape character for Lua.
+
+A char-set allows you to create your own character classes, combining different classes and single characters between square brackets. For instance, the char-set '[%w_]' matches both alphanumeric characters and underscores, the char-set '[01]' matches binary digits, and the char-set '[%[%]]' matches square brackets. To count the number of vowels in a text, you can write
+
+    _, nvow = string.gsub(text, "[AEIOUaeiou]", "")
+
+You can also include character ranges in a char-set, by writing the first and the last characters of the range separated by a hyphen. You will seldom need this facility, because most useful ranges are already predefined; for instance, '[0-9]' is simpler when written as '%d', '[0-9a-fA-F]' is the same as '%x'. However, if you need to find an octal digit, then you may prefer '[0-7]', instead of an explicit enumeration ('[01234567]'). You can get the complement of a char-set by starting it with `^´: '[^0-7]' finds any character that is not an octal digit and '[^\n]' matches any character different from newline. But remember that you can negate simple classes with its upper case version: '%S' is simpler than '[^%s]'.
+Character classes follow the current locale set for Lua. Therefore, the class '[a-z]' can be different from '%l'. In a proper locale, the latter form includes letters such as `ç´ and `ã´. You should always use the latter form, unless you have a strong reason to do otherwise: It is simpler, more portable, and slightly more efficient.
+
+You can make patterns still more useful with modifiers for repetitions and optional parts. Patterns in Lua offer four modifiers:
+
+<html>
+<body>
+<!--StartFragment-->
++ | 1 or more repetitions
+-- | --
+* | 0 or more repetitions
+- | also 0 or more repetitions
+? | optional (0 or 1 occurrence)
+
+<!--EndFragment-->
+</body>
+</html>
+
+
+The `+´ modifier matches one or more characters of the original class. It will always get the longest sequence that matches the pattern. For instance, the pattern '%a+' means one or more letters, or a word:
+
+    print(string.gsub("one, and two; and three", "%a+", "word"))
+      --> word, word word; word word
+
+The pattern '%d+' matches one or more digits (an integer):
+
+    i, j = string.find("the number 1298 is even", "%d+")
+    print(i,j)   --> 12  15
+
+The modifier `*´ is similar to `+´, but it also accepts zero occurrences of characters of the class. A typical use is to match optional spaces between parts of a pattern. For instance, to match an empty parenthesis pair, such as () or ( ), you use the pattern '%(%s*%)'. (The pattern '%s*' matches zero or more spaces. Parentheses have a special meaning in a pattern, so we must escape them with a `%´.) As another example, the pattern '[_%a][_%w]*' matches identifiers in a Lua program: a sequence that starts with a letter or an underscore, followed by zero or more underscores or alphanumeric characters.
+
+Like `*´, the modifier `-´ also matches zero or more occurrences of characters of the original class. However, instead of matching the longest sequence, it matches the shortest one. Sometimes, there is no difference between `*´ or `-´, but usually they present rather different results. For instance, if you try to find an identifier with the pattern '[_%a][_%w]-', you will find only the first letter, because the '[_%w]-' will always match the empty sequence. On the other hand, suppose you want to find comments in a C program. Many people would first try '/%*.*%*/' (that is, a "/*" followed by a sequence of any characters followed by "*/", written with the appropriate escapes). However, because the '.*' expands as far as it can, the first "/*" in the program would close only with the last "*/":
+
+    test = "int x; /* x */  int y; /* y */"
+    print(string.gsub(test, "/%*.*%*/", "<COMMENT>"))
+      --> int x; <COMMENT>
+
+The pattern '.-', instead, will expand the least amount necessary to find the first "*/", so that you get your desired result:
+
+    test = "int x; /* x */  int y; /* y */"
+    print(string.gsub(test, "/%*.-%*/", "<COMMENT>"))
+        --> int x; <COMMENT>  int y; <COMMENT>
+
+The last modifier, `?´, matches an optional character. As an example, suppose we want to find an integer in a text, where the number may contain an optional sign. The pattern '[+-]?%d+' does the job, matching numerals like "-12", "23" and "+1009". The '[+-]' is a character class that matches both a `+´ or a `-´ sign; the following `?´ makes that sign optional.
+
+Unlike some other systems, in Lua a modifier can only be applied to a character class; there is no way to group patterns under a modifier. For instance, there is no pattern that matches an optional word (unless the word has only one letter). Usually you can circumvent this limitation using some of the advanced techniques that we will see later.
+
+If a pattern begins with a `^´, it will match only at the beginning of the subject string. Similarly, if it ends with a `$´, it will match only at the end of the subject string. These marks can be used both to restrict the patterns that you find and to anchor patterns. For instance, the test
+
+    if string.find(s, "^%d") then ...
+
+checks whether the string s starts with a digit and the test
+
+    if string.find(s, "^[+-]?%d+$") then ...
+
+checks whether that string represents an integer number, without other leading or trailing characters.
+Another item in a pattern is the '%b', that matches balanced strings. Such item is written as '%bxy', where x and y are any two distinct characters; the x acts as an opening character and the y as the closing one. For instance, the pattern '%b()' matches parts of the string that start with a `(´ and finish at the respective `)´:
+
+    print(string.gsub("a (enclosed (in) parentheses) line",
+                      "%b()", ""))
+      --> a  line
+
+Typically, this pattern is used as '%b()', '%b[]', '%b%{%}', or '%b<>', but you can use any characters as delimiters.
+
+## 20.3 – Captures
+
+The capture mechanism allows a pattern to yank parts of the subject string that match parts of the pattern, for further use. You specify a capture by writing the parts of the pattern that you want to capture between parentheses.
+
+When you specify captures to string.find, it returns the captured values as extra results from the call. A typical use of this facility is to break a string into parts:
+
+    pair = "name = Anna"
+    _, _, key, value = string.find(pair, "(%a+)%s*=%s*(%a+)")
+    print(key, value)  --> name  Anna
+
+The pattern '%a+' specifies a non-empty sequence of letters; the pattern '%s*' specifies a possibly empty sequence of spaces. So, in the example above, the whole pattern specifies a sequence of letters, followed by a sequence of spaces, followed by `=´, again followed by spaces plus another sequence of letters. Both sequences of letters have their patterns enclosed by parentheses, so that they will be captured if a match occurs. The find function always returns first the indices where the matching happened (which we store in the dummy variable _ in the previous example) and then the captures made during the pattern matching. Below is a similar example:
+
+    date = "17/7/1990"
+    _, _, d, m, y = string.find(date, "(%d+)/(%d+)/(%d+)")
+    print(d, m, y)  --> 17  7  1990
+
+We can also use captures in the pattern itself. In a pattern, an item like '%d', where d is a single digit, matches only a copy of the d-th capture. As a typical use, suppose you want to find, inside a string, a substring enclosed between single or double quotes. You could try a pattern such as '["'].-["']', that is, a quote followed by anything followed by another quote; but you would have problems with strings like "it's all right". To solve that problem, you can capture the first quote and use it to specify the second one:
+
+    s = [[then he said: "it's all right"!]]
+    a, b, c, quotedPart = string.find(s, "([\"'])(.-)%1")
+    print(quotedPart)   --> it's all right
+    print(c)            --> "
+
+The first capture is the quote character itself and the second capture is the contents of the quote (the substring matching the '.-').
+The third use of captured values is in the replacement string of gsub. Like the pattern, the replacement string may contain items like '%d', which are changed to the respective captures when the substitution is made. (By the way, because of those changes, a `%´ in the replacement string must be escaped as "%%".) As an example, the following command duplicates every letter in a string, with a hyphen between the copies:
+
+    print(string.gsub("hello Lua!", "(%a)", "%1-%1"))
+      -->  h-he-el-ll-lo-o L-Lu-ua-a!
+This one interchanges adjacent characters:
+    print(string.gsub("hello Lua", "(.)(.)", "%2%1"))
+      -->  ehll ouLa
+
+As a more useful example, let us write a primitive format converter, which gets a string with commands written in a LaTeX style, such as
+
+    \command{some text}
+and changes them to a format in XML style,
+    <command>some text</command>
+For this specification, the following line does the job:
+    s = string.gsub(s, "\\(%a+){(.-)}", "<%1>%2</%1>")
+For instance, if s is the string
+    the \quote{task} is to \em{change} that.
+that gsub call will change it to
+    the <quote>task</quote> is to <em>change</em> that.
+Another useful example is how to trim a string:
+    function trim (s)
+      return (string.gsub(s, "^%s*(.-)%s*$", "%1"))
+    end
+
+Note the judicious use of pattern formats. The two anchors (`^´ and `$´) ensure that we get the whole string. Because the '.-' tries to expand as little as possible, the two patterns '%s*' match all spaces at both extremities. Note also that, because gsub returns two values, we use extra parentheses to discard the extra result (the count).
+The last use of captured values is perhaps the most powerful. We can call string.gsub with a function as its third argument, instead of a replacement string. When invoked this way, string.gsub calls the given function every time it finds a match; the arguments to this function are the captures, while the value that the function returns is used as the replacement string. As a first example, the following function does variable expansion: It substitutes the value of the global variable varname for every occurrence of $varname in a string:
+
+    function expand (s)
+      s = string.gsub(s, "$(%w+)", function (n)
+            return _G[n]
+          end)
+      return s
+    end
+    
+    name = "Lua"; status = "great"
+    print(expand("$name is $status, isn't it?"))
+      --> Lua is great, isn't it?
+If you are not sure whether the given variables have string values, you can apply tostring to their values:
+    function expand (s)
+      return (string.gsub(s, "$(%w+)", function (n)
+                return tostring(_G[n])
+              end))
+    end
+    
+    print(expand("print = $print; a = $a"))
+      --> print = function: 0x8050ce0; a = nil
+
+A more powerful example uses loadstring to evaluate whole expressions that we write in the text enclosed by square brackets preceded by a dollar sign:
+
+    s = "sin(3) = $[math.sin(3)]; 2^5 = $[2^5]"
+    
+    print((string.gsub(s, "$(%b[])", function (x)
+             x = "return " .. string.sub(x, 2, -2)
+             local f = loadstring(x)
+             return f()
+           end)))
+      -->  sin(3) = 0.1411200080598672; 2^5 = 32
+
+The first match is the string "$[math.sin(3)]", whose corresponding capture is "[math.sin(3)]". The call to string.sub removes the brackets from the captured string, so the string loaded for execution will be "return math.sin(3)". The same happens for the match "$[2^5]".
+Often we want a kind of string.gsub only to iterate on a string, without any interest in the resulting string. For instance, we could collect the words of a string into a table with the following code:
+
+    words = {}
+    string.gsub(s, "(%a+)", function (w)
+      table.insert(words, w)
+    end)
+
+If s were the string "hello hi, again!", after that command the word table would be
+
+    {"hello", "hi", "again"}
+
+The string.gfind function offers a simpler way to write that code:
+
+    words = {}
+    for w in string.gfind(s, "(%a)") do
+      table.insert(words, w)
+    end
+
+The gfind function fits perfectly with the generic for loop. It returns a function that iterates on all occurrences of a pattern in a string.
+We can simplify that code a little bit more. When we call gfind with a pattern without any explicit capture, the function will capture the whole pattern. Therefore, we can rewrite the previous example like this:
+
+    words = {}
+    for w in string.gfind(s, "%a") do
+      table.insert(words, w)
+    end
+
+For our next example, we use URL encoding, which is the encoding used by HTTP to send parameters in a URL. This encoding encodes special characters (such as `=´, `&´, and `+´) as "%XX", where XX is the hexadecimal representation of the character. Then, it changes spaces to `+´. For instance, it encodes the string "a+b = c" as "a%2Bb+%3D+c". Finally, it writes each parameter name and parameter value with an `=´ in between and appends all pairs name=value with an ampersand in-between. For instance, the values
+
+    name = "al";  query = "a+b = c"; q="yes or no"
+are encoded as
+    name=al&query=a%2Bb+%3D+c&q=yes+or+no
+Now, suppose we want to decode this URL and store each value in a table, indexed by its corresponding name. The following function does the basic decoding:
+
+    function unescape (s)
+      s = string.gsub(s, "+", " ")
+      s = string.gsub(s, "%%(%x%x)", function (h)
+            return string.char(tonumber(h, 16))
+          end)
+      return s
+    end
+
+The first statement changes each `+´ in the string to a space. The second gsub matches all two-digit hexadecimal numerals preceded by `%´ and calls an anonymous function. That function converts the hexadecimal numeral into a number (tonumber, with base 16) and returns the corresponding character (string.char). For instance,
+    print(unescape("a%2Bb+%3D+c"))  --> a+b = c
+To decode the pairs name=value we use gfind. Because both names and values cannot contain either `&´ or `=´, we can match them with the pattern '[^&=]+':
+
+    cgi = {}
+    function decode (s)
+      for name, value in string.gfind(s, "([^&=]+)=([^&=]+)") do
+        name = unescape(name)
+        value = unescape(value)
+        cgi[name] = value
+      end
+    end
+
+That call to gfind matches all pairs in the form name=value and, for each pair, the iterator returns the corresponding captures (as marked by the parentheses in the matching string) as the values to name and value. The loop body simply calls unescape on both strings and stores the pair in the cgi table.
+The corresponding encoding is also easy to write. First, we write the escape function; this function encodes all special characters as a `%´ followed by the character ASCII code in hexadecimal (the format option "%02X" makes an hexadecimal number with two digits, using 0 for padding), and then changes spaces to `+´:
+
+    function escape (s)
+      s = string.gsub(s, "([&=+%c])", function (c)
+            return string.format("%%%02X", string.byte(c))
+          end)
+      s = string.gsub(s, " ", "+")
+      return s
+    end
+
+The encode function traverses the table to be encoded, building the resulting string:
+
+    function encode (t)
+      local s = ""
+      for k,v in pairs(t) do
+        s = s .. "&" .. escape(k) .. "=" .. escape(v)
+      end
+      return string.sub(s, 2)     -- remove first `&'
+    end
+    
+    t = {name = "al",  query = "a+b = c", q="yes or no"}
+    print(encode(t)) --> q=yes+or+no&query=a%2Bb+%3D+c&name=al
+
+## 20.4 – Tricks of the Trade
+
+Pattern matching is a powerful tool for manipulating strings. You can perform many complex operations with only a few calls to string.gsub and find. However, as with any power, you must use it carefully.
+
+Pattern matching is not a replacement for a proper parser. For quick-and-dirty programs, you can do useful manipulations on source code, but it is hard to build a product with quality. As a good example, consider the pattern we used to match comments in a C program: '/%*.-%*/'. If your program has a string containing "/*", you will get a wrong result:
+
+    test = [[char s[] = "a /* here";  /* a tricky string */]]
+    print(string.gsub(test, "/%*.-%*/", "<COMMENT>"))
+      --> char s[] = "a <COMMENT>
+
+Strings with such contents are rare and, for your own use, that pattern will probably do its job. But you cannot sell a program with such a flaw.
+Usually, pattern matching is efficient enough for Lua programs: A Pentium 333MHz (which is not a fast machine by today's standards) takes less than a tenth of a second to match all words in a text with 200K characters (30K words). But you can take precautions. You should always make the pattern as specific as possible; loose patterns are slower than specific ones. An extreme example is '(.-)%$', to get all text in a string up to the first dollar sign. If the subject string has a dollar sign, everything goes fine; but suppose that the string does not contain any dollar signs. The algorithm will first try to match the pattern starting at the first position of the string. It will go through all the string, looking for a dollar. When the string ends, the pattern fails for the first position of the string. Then, the algorithm will do the whole search again, starting at the second position of the string, only to discover that the pattern does not match there, too; and so on. This will take a quadratic time, which results in more than three hours in a Pentium 333MHz for a string with 200K characters. You can correct this problem simply by anchoring the pattern at the first position of the string, with '^(.-)%$'. The anchor tells the algorithm to stop the search if it cannot find a match at the first position. With the anchor, the pattern runs in less than a tenth of a second.
+
+Beware also of empty patterns, that is, patterns that match the empty string. For instance, if you try to match names with a pattern like '%a*', you will find names everywhere:
+
+    i, j = string.find(";$%  **#$hello13", "%a*")
+    print(i,j)   --> 1  0
+
+In this example, the call to string.find has correctly found an empty sequence of letters at the beginning of the string.
+It never makes sense to write a pattern that begins or ends with the modifier `-´, because it will match only the empty string. This modifier always needs something around it, to anchor its expansion. Similarly, a pattern that includes '.*' is tricky, because this construction can expand much more than you intended.
+
+Sometimes, it is useful to use Lua itself to build a pattern. As an example, let us see how we can find long lines in a text, say lines with more than 70 characters. Well, a long line is a sequence of 70 or more characters different from newline. We can match a single character different from newline with the character class '[^\n]'. Therefore, we can match a long line with a pattern that repeats 70 times the pattern for one character, followed by zero or more of those characters. Instead of writing this pattern by hand, we can create it with string.rep:
+
+    pattern = string.rep("[^\n]", 70) .. "[^\n]*"
+
+As another example, suppose you want to make a case-insensitive search. A way to do that is to change any letter x in the pattern for the class '[xX]', that is, a class including both the upper and the lower versions of the original letter. We can automate that conversion with a function:
+
+    function nocase (s)
+      s = string.gsub(s, "%a", function (c)
+            return string.format("[%s%s]", string.lower(c),
+                                           string.upper(c))
+          end)
+      return s
+    end
+    
+    print(nocase("Hi there!"))
+      -->  [hH][iI] [tT][hH][eE][rR][eE]!
+
+Sometimes, you want to change every plain occurrence of s1 to s2, without regarding any character as magic. If the strings s1 and s2 are literals, you can add proper escapes to magic characters while you write the strings. But if those strings are variable values, you can use another gsub to put the escapes for you:
+
+    s1 = string.gsub(s1, "(%W)", "%%%1")
+    s2 = string.gsub(s2, "%%", "%%%%")
+
+In the search string, we escape all non-alphanumeric characters. In the replacement string, we escape only the `%´.
+Another useful technique for pattern matching is to pre-process the subject string before the real work. A simple example of the use of pre-processing is to change to upper case all quoted strings in a text, where a quoted string starts and ends with a double quote (`"´), but may contain escaped quotes ("\""):
+
+    follows a typical string: "This is \"great\"!".
+
+Our approach to handling such cases is to pre-process the text so as to encode the problematic sequence to something else. For instance, we could code "\"" as "\1". However, if the original text already contains a "\1", we are in trouble. An easy way to do the encoding and avoid this problem is to code all sequences "\x" as "\ddd", where ddd is the decimal representation of the character x:
+
+    function code (s)
+      return (string.gsub(s, "\\(.)", function (x)
+                return string.format("\\%03d", string.byte(x))
+              end))
+    end
+
+Now any sequence "\ddd" in the encoded string must have come from the coding, because any "\ddd" in the original string has been coded, too. So the decoding is an easy task:
+
+    function decode (s)
+      return (string.gsub(s, "\\(%d%d%d)", function (d)
+                return "\\" .. string.char(d)
+              end))
+    end
+
+Now we can complete our task. As the encoded string does not contain any escaped quote ("\""), we can search for quoted strings simply with '".-"':
+
+    s = [[follows a typical string: "This is \"great\"!".]]
+    s = code(s)
+    s = string.gsub(s, '(".-")', string.upper)
+    s = decode(s)
+    print(s)
+      --> follows a typical string: "THIS IS \"GREAT\"!".
+
+or, in a more compact notation,
+    print(decode(string.gsub(code(s), '(".-")', string.upper)))
+As a more complex task, let us return to our example of a primitive format converter, which changes format commands written as \command{string} to XML style:
+
+    <command>string</command>
+
+But now our original format is more powerful and uses the backslash character as a general escape, so that we can represent the characters `\´, `{´, and `}´, writing "\\", "\{", and "\}". To avoid our pattern matching mixing up commands and escaped characters, we should recode those sequences in the original string. However, this time we cannot code all sequences \x, because that would code our commands (written as \command) too. Instead, we code \x only when x is not a letter:
+    function code (s)
+      return (string.gsub(s, '\\(%A)', function (x)
+               return string.format("\\%03d", string.byte(x))
+             end))
+    end
+
+The decode is like that of the previous example, but it does not include the backslashes in the final string; therefore, we can call string.char directly:
+
+    function decode (s)
+      return (string.gsub(s, '\\(%d%d%d)', string.char))
+    end
+    
+    s = [[a \emph{command} is written as \\command\{text\}.]]
+    s = code(s)
+    s = string.gsub(s, "\\(%a+){(.-)}", "<%1>%2</%1>")
+    print(decode(s))
+      -->  a <emph>command</emph> is written as \command{text}.
+
+Our last example here deals with Comma-Separated Values (CSV), a text format supported by many programs, such as Microsoft Excel, to represent tabular data. A CSV file represents a list of records, where each record is a list of string values written in a single line, with commas between the values. Values that contain commas must be written between double quotes; if such values also have quotes, the quotes are written as two quotes. As an example, the array
+
+    {'a b', 'a,b', ' a,"b"c', 'hello "world"!', ''}
+can be represented as
+    a b,"a,b"," a,""b""c", hello "world"!,
+
+To transform an array of strings into CSV is easy. All we have to do is to concatenate the strings with commas between them:
+
+    function toCSV (t)
+      local s = ""
+      for _,p in pairs(t) do
+        s = s .. "," .. escapeCSV(p)
+      end
+      return string.sub(s, 2)      -- remove first comma
+    end
+
+If a string has commas or quotes inside, we enclose it between quotes and escape its original quotes:
+
+    function escapeCSV (s)
+      if string.find(s, '[,"]') then
+        s = '"' .. string.gsub(s, '"', '""') .. '"'
+      end
+      return s
+    end
+
+To break a CSV into an array is more difficult, because we must avoid mixing up the commas written between quotes with the commas that separate fields. We could try to escape the commas between quotes. However, not all quote characters act as quotes; only quote characters after a comma act as a starting quote, as long as the comma itself is acting as a comma (that is, it is not between quotes). There are too many subtleties. For instance, two quotes may represent a single quote, two quotes, or nothing:
+
+    "hello""hello", "",""
+
+The first field in this example is the string "hello"hello", the second field is the string " """ (that is, a space followed by two quotes), and the last field is an empty string.
+We could try to use multiple gsub calls to handle all those cases, but it is easier to program this task with a more conventional approach, using an explicit loop over the fields. The main task of the loop body is to find the next comma; it also stores the field contents in a table. For each field, we explicitly test whether the field starts with a quote. If it does, we do a loop looking for the closing quote. In this loop, we use the pattern '"("?)' to find the closing quote of a field: If a quote is followed by another quote, the second quote is captured and assigned to the c variable, meaning that this is not the closing quote yet.
+
+    function fromCSV (s)
+      s = s .. ','        -- ending comma
+      local t = {}        -- table to collect fields
+      local fieldstart = 1
+      repeat
+        -- next field is quoted? (start with `"'?)
+        if string.find(s, '^"', fieldstart) then
+          local a, c
+          local i  = fieldstart
+          repeat
+            -- find closing quote
+            a, i, c = string.find(s, '"("?)', i+1)
+          until c ~= '"'    -- quote not followed by quote?
+          if not i then error('unmatched "') end
+          local f = string.sub(s, fieldstart+1, i-1)
+          table.insert(t, (string.gsub(f, '""', '"')))
+          fieldstart = string.find(s, ',', i) + 1
+        else                -- unquoted; find next comma
+          local nexti = string.find(s, ',', fieldstart)
+          table.insert(t, string.sub(s, fieldstart, nexti-1))
+          fieldstart = nexti + 1
+        end
+      until fieldstart > string.len(s)
+      return t
+    end
+    
+    t = fromCSV('"hello "" hello", "",""')
+    for i, s in ipairs(t) do print(i, s) end
+      --> 1       hello " hello
+      --> 2        ""
+      --> 3
+
+# 21 – The I/O Library
+
+The I/O library offers two different models for file manipulation. The simple model assumes a current input and a current output files, and its I/O operations operate on those files. The complete model uses explicit file handles and it adopts an object-oriented style that defines all operations as methods on file handles.
+
+The simple model is convenient for simple things; we have been using it all along the book until now. But it is not enough for more advanced file manipulation, such as reading from several files simultaneously. For those manipulations, the complete model is more convenient.
+
+The I/O library puts all its functions into the io table.
+
+## 21.1 – The Simple I/O Model
+
+The simple model does all of its operations on two current files. The library initializes the current input file as the process's standard input (stdin) and the current output file as the process's standard output (stdout). Therefore, when we execute something like io.read(), we read a line from the standard input.
+
+We can change those current files with the io.input and io.output functions. A call like io.input(filename) opens the given file (in read mode) and sets it as the current input file. From this point on, all input will come from this file, until another call to io.input; io.output does a similar job for output. In case of errors, both functions raise the error. If you want to handle errors directly, you must use io.open, from the complete model.
+
+As write is simpler than read, we will look at it first. The io.write function simply gets an arbitrary number of string arguments and writes them to the current output file. Numbers are converted to strings following the usual conversion rules; for full control over this conversion, you should use the format function, from the string library:
+
+    > io.write("sin (3) = ", math.sin(3), "\n")
+      --> sin (3) = 0.1411200080598672
+    > io.write(string.format("sin (3) = %.4f\n", math.sin(3)))
+      --> sin (3) = 0.1411
+
+Avoid code like io.write(a..b..c); the call io.write(a,b,c) accomplishes the same effect with fewer resources, as it avoids the concatenations.
+As a rule, you should use print for quick-and-dirty programs, or for debugging, and write when you need full control over your output:
+
+    > print("hello", "Lua"); print("Hi")
+      --> hello   Lua
+      --> Hi
+    
+    > io.write("hello", "Lua"); io.write("Hi", "\n")
+      --> helloLuaHi
+
+Unlike print, write adds no extra characters to the output, such as tabs or newlines. Moreover, write uses the current output file, whereas print always uses the standard output. Finally, print automatically applies tostring to its arguments, so it can also show tables, functions, and nil.
+The read function reads strings from the current input file. Its arguments control what is read:
+
+"*all"	reads the whole file
+"*line"	reads the next line
+"*number"	reads a number
+num	reads a string with up to num characters
+
+
+The call io.read("*all") reads the whole current input file, starting at its current position. If we are at the end of file, or if the file is empty, the call returns an empty string.
+
+Because Lua handles long strings efficiently, a simple technique for writing filters in Lua is to read the whole file into a string, do the processing to the string (typically with gsub), and then write the string to the output:
+
+    t = io.read("*all")         -- read the whole file
+    t = string.gsub(t, ...)     -- do the job
+    io.write(t)                 -- write the file
+
+As an example, the following code is a complete program to code a file's content using the quoted-printable encoding of MIME. In this encoding, non-ASCII characters are coded as =XX, where XX is the numeric code of the character in hexadecimal. To keep the consistency of the encoding, the `=´ character must be encoded as well. The pattern used in the gsub captures all characters with codes from 128 to 255, plus the equal sign.
+
+    t = io.read("*all")
+    t = string.gsub(t, "([\128-\255=])", function (c)
+          return string.format("=%02X", string.byte(c))
+        end)
+    io.write(t)
+
+On a Pentium 333MHz, this program takes 0.2 seconds to convert a file with 200K characters.
+The call io.read("*line") returns the next line from the current input file, without the newline character. When we reach the end of file, the call returns nil (as there is no next line to return). This pattern is the default for read, so io.read() has the same effect as io.read("*line"). Usually, we use this pattern only when our algorithm naturally handles the file line by line; otherwise, we favor reading the whole file at once, with *all, or in blocks, as we will see later. As a simple example of the use of this pattern, the following program copies its current input to the current output, numbering each line:
+
+    local count = 1
+    while true do
+      local line = io.read()
+      if line == nil then break end
+      io.write(string.format("%6d  ", count), line, "\n")
+      count = count + 1
+    end
+
+However, to iterate on a whole file line by line, we do better to use the io.lines iterator. For instance, we can write a complete program to sort the lines of a file as follows:
+
+    local lines = {}
+    -- read the lines in table 'lines'
+    for line in io.lines() do
+      table.insert(lines, line)
+    end
+    -- sort
+    table.sort(lines)
+    -- write all the lines
+    for i, l in ipairs(lines) do io.write(l, "\n") end
+
+This program sorts a file with 4.5 MB (32K lines) in 1.8 seconds (on a Pentium 333MHz), against 0.6 seconds spent by the system sort program, which is written in C and highly optimized.
+The call io.read("*number") reads a number from the current input file. This is the only case where read returns a number, instead of a string. When you need to read many numbers from a file, the absence of the intermediate strings can make a significant performance improvement. The *number option skips any spaces before the number and accepts number formats like -3, +5.2, 1000, and -3.4e-23. If it cannot find a number at the current file position (because of bad format or end of file), it returns nil.
+
+You can call read with multiple options; for each argument, the function will return the respective result. Suppose you have a file with three numbers per line:
+
+    6.0       -3.23     15e12
+    4.3       234       1000001
+    ...
+
+Now you want to print the maximum of each line. You can read all three numbers in a single call to read:
+
+    while true do
+      local n1, n2, n3 = io.read("*number", "*number",
+                                 "*number")
+      if not n1 then break end
+      print(math.max(n1, n2, n3))
+    end
+
+In any case, you should always consider the alternative of reading the whole file with option "*all" from io.read and then using gfind to break it up:
+    local pat = "(%S+)%s+(%S+)%s+(%S+)%s+"
+    for n1, n2, n3 in string.gfind(io.read("*all"), pat) do
+      print(math.max(n1, n2, n3))
+    end
+
+Besides the basic read patterns, you can call read with a number n as argument: In this case, read tries to read n characters from the input file. If it cannot read any character (end of file), read returns nil; otherwise, it returns a string with at most n characters. As an example of this read pattern, the following program is an efficient way (in Lua, of course) to copy a file from stdin to stdout:
+
+    local size = 2^13      -- good buffer size (8K)
+    while true do
+      local block = io.read(size)
+      if not block then break end
+      io.write(block)
+    end
+
+As a special case, io.read(0) works as a test for end of file: It returns an empty string if there is more to be read or nil otherwise.
+
+
+## 21.2 – The Complete I/O Model
+
+For more control over I/O, you can use the complete model. A central concept in this model is the file handle, which is equivalent to streams (FILE*) in C: It represents an open file with a current position.
+
+To open a file, you use the io.open function, which mimics the fopen function in C. It receives as arguments the name of the file to open plus a mode string. That mode string may contain an `r´ for reading, a `w´ for writing (which also erases any previous content of the file), or an `a´ for appending, plus an optional `b´ to open binary files. The open function returns a new handle for the file. In case of errors, open returns nil, plus an error message and an error number:
+
+    print(io.open("non-existent file", "r"))
+      --> nil     No such file or directory       2
+    
+    print(io.open("/etc/passwd", "w"))
+      --> nil   Permission denied       13
+
+The interpretation of the error numbers is system dependent.
+A typical idiom to check for errors is
+
+    local f = assert(io.open(filename, mode))
+
+If the open fails, the error message goes as the second argument to assert, which then shows the message.
+After you open a file, you can read from it or write to it with the methods read/write. They are similar to the read/write functions, but you call them as methods on the file handle, using the colon syntax. For instance, to open a file and read it all, you can use a chunk like this:
+
+    local f = assert(io.open(filename, "r"))
+    local t = f:read("*all")
+    f:close()
+
+The I/O library also offers handles for the three predefined C streams: io.stdin, io.stdout, and io.stderr. So, you can send a message directly to the error stream with a code like this:
+
+    io.stderr:write(message)
+
+We can mix the complete model with the simple model. We get the current input file handle by calling io.input(), without arguments. We set the current input file handle with the call io.input(handle). (Similar calls are also valid for io.output.) For instance, if you want to change the current input file temporarily, you can write something like this:
+
+    local temp = io.input()   -- save current file
+    io.input("newinput")      -- open a new current file
+    ...                       -- do something with new input
+    io.input():close()        -- close current file
+    io.input(temp)            -- restore previous current file
+
+ ### 21.2.1 – A Small Performance Trick
+
+Usually, in Lua, it is much faster to read a file as a whole than to read it line by line. However, sometimes we must face some big files (say, tens or hundreds megabytes) for which it is not reasonable to read them all at once. If you want to handle such big files with maximum performance, the fastest way is to read them in reasonably large chunks (e.g., 8 KB each). To avoid the problem of breaking lines in the middle, you simply ask to read a chunk plus a line:
+
+    local lines, rest = f:read(BUFSIZE, "*line")
+The variable rest will get the rest of any line broken by the chunk. We then concatenate the chunk and this rest of line. That way, the resulting chunk will always break at line boundaries.
+A typical example of that technique is this implementation of wc, a program to count the number of characters, words, and lines in a file:
+
+    local BUFSIZE = 2^13     -- 8K
+    local f = io.input(arg[1])   -- open input file
+    local cc, lc, wc = 0, 0, 0   -- char, line, and word counts
+    while true do
+      local lines, rest = f:read(BUFSIZE, "*line")
+      if not lines then break end
+      if rest then lines = lines .. rest .. '\n' end
+      cc = cc + string.len(lines)
+      -- count words in the chunk
+      local _,t = string.gsub(lines, "%S+", "")
+      wc = wc + t
+      -- count newlines in the chunk
+      _,t = string.gsub(lines, "\n", "\n")
+      lc = lc + t
+    end
+    print(lc, wc, cc)
+
+### 21.2.2 – Binary Files
+
+The simple model functions io.input and io.output always open a file in text mode (the default). In Unix, there is no difference between binary files and text files. But in some systems, notably Windows, binary files must be opened with a special flag. To handle such binary files, you must use io.open, with the letter `b´ in the mode string.
+
+Binary data in Lua are handled similarly to text. A string in Lua may contain any bytes and almost all functions in the libraries can handle arbitrary bytes. (You can even do pattern matching over binary data, as long as the pattern does not contain a zero byte. If you want to match the byte zero, you can use the class %z instead.)
+
+Typically, you read binary data either with the *all pattern, that reads the whole file, or with the pattern n, that reads n bytes. As a simple example, the following program converts a text file from DOS format to Unix format (that is, it translates sequences of carriage return-newlines to newlines). It does not use the standard I/O files (stdin/stdout), because those files are open in text mode. Instead, it assumes that the names of the input file and the output file are given as arguments to the program:
+
+    local inp = assert(io.open(arg[1], "rb"))
+    local out = assert(io.open(arg[2], "wb"))
+    
+    local data = inp:read("*all")
+    data = string.gsub(data, "\r\n", "\n")
+    out:write(data)
+    
+    assert(out:close())
+
+You can call this program with the following command line:
+
+    > lua prog.lua file.dos file.unix
+
+As another example, the following program prints all strings found in a binary file. The program assumes that a string is any zero-terminated sequence of six or more valid characters, where a valid character is any character accepted by the pattern validchars. In our example, that comprises the alphanumeric, the punctuation, and the space characters. We use concatenation and string.rep to create a pattern that captures all sequences of six or more validchars. The %z at the end of the pattern matches the byte zero at the end of a string.
+
+    local f = assert(io.open(arg[1], "rb"))
+    local data = f:read("*all")
+    local validchars = "[%w%p%s]"
+    local pattern = string.rep(validchars, 6) .. "+%z"
+    for w in string.gfind(data, pattern) do
+      print(w)
+    end
+
+As a last example, the following program makes a dump of a binary file. Again, the first program argument is the input file name; the output goes to the standard output. The program reads the file in chunks of 10 bytes. For each chunk, it writes the hexadecimal representation of each byte, and then it writes the chunk as text, changing control characters to dots.
+
+    local f = assert(io.open(arg[1], "rb"))
+    local block = 10
+    while true do
+      local bytes = f:read(block)
+      if not bytes then break end
+      for b in string.gfind(bytes, ".") do
+        io.write(string.format("%02X ", string.byte(b)))
+      end
+      io.write(string.rep("   ", block - string.len(bytes) + 1))
+      io.write(string.gsub(bytes, "%c", "."), "\n")
+    end
+
+Suppose we store that program in a file named vip; if we apply the program to itself, with the call
+
+    prompt> lua vip vip
+
+it will produce an output like this (in a Unix machine):
+
+    6C 6F 63 61 6C 20 66 20 3D 20    local f = 
+    61 73 73 65 72 74 28 69 6F 2E    assert(io.
+    6F 70 65 6E 28 61 72 67 5B 31    open(arg[1
+    5D 2C 20 22 72 62 22 29 29 0A    ], "rb")).
+               ...
+    22 25 63 22 2C 20 22 2E 22 29    "%c", ".")
+    2C 20 22 5C 6E 22 29 0A 65 6E    , "\n").en
+    64 0A                            d.
+
+ ## 21.3 – Other Operations on Files
+
+The tmpfile function returns a handle for a temporary file, open in read/write mode. That file is automatically removed (deleted) when your program ends. The flush function executes all pending writes to a file. Like the write function, you can call it as a function, io.flush(), to flush the current output file; or as a method, f:flush(), to flush file f.
+
+The seek function can be used both to get and to set the current position of a file. Its general form is filehandle:seek(whence, offset). The whence parameter is a string that specifies how the offset will be interpreted. Its valid values are "set", when offsets are interpreted from the beginning of the file; "cur", when offsets are interpreted from the current position of the file; and "end", when offsets are interpreted from the end of the file. Independently of the value of whence, the call returns the final current position of the file, measured in bytes from the beginning of the file.
+
+The default value for whence is "cur" and for offset is zero. Therefore, the call file:seek() returns the current file position, without changing it; the call file:seek("set") resets the position to the beginning of the file (and returns zero); and the call file:seek("end") sets the position to the end of the file, and returns its size. The following function gets the file size without changing its current position:
+
+    function fsize (file)
+      local current = file:seek()      -- get current position
+      local size = file:seek("end")    -- get file size
+      file:seek("set", current)        -- restore position
+      return size
+    end
+
+All the previous functions return nil plus an error message in case of errors.
+
+# 22 – The Operating System Library
+
+The Operating System library includes functions for file manipulation, for getting the current date and time, and other facilities related to the operating system. It is defined in table os. This library pays a price for Lua portability. Because Lua is written in ANSI C, it uses only the functions that the ANSI standard defines. Many OS facilities, such as directory manipulation and sockets, are not part of this standard and therefore the system library does not provide them. There are other Lua libraries, not included in the main distribution, that provide extended OS access. Examples are the posix library, which offers all functionality of the POSIX.1 standard to Lua; and luasocket, for network support.
+
+For file manipulation, all that this library provides is an os.rename function, that changes the name of a file; and os.remove, that removes (deletes) a file.
+
+## 22.1 – Date and Time
+
+Two functions, time and date, do all date and time queries in Lua.
+
+The time function, when called without arguments, returns the current date and time, coded as a number. (In most systems, that number is the number of seconds since some epoch.) When called with a table, it returns the number representing the date and time described by the table. Such date tables have the following significant fields:
+
+<html>
+<body>
+<!--StartFragment-->
+year | a full year
+-- | --
+month | 01-12
+day | 01-31
+hour | 00-23
+min | 00-59
+sec | 00-59
+isdst | a boolean, true if daylight saving
+
+<!--EndFragment-->
+</body>
+</html>
+
+The first three fields are mandatory; the others default to noon (12:00:00) when not provided. In a Unix system (where the epoch is 00:00:00 UTC, January 1, 1970) running in Rio de Janeiro (which is three hours west of Greenwich), we have the following examples:
+
+    -- obs: 10800 = 3*60*60 (3 hours)
+    print(os.time{year=1970, month=1, day=1, hour=0})
+      --> 10800
+    print(os.time{year=1970, month=1, day=1, hour=0, sec=1})
+      --> 10801
+    print(os.time{year=1970, month=1, day=1})
+      --> 54000   (obs: 54000 = 10800 + 12*60*60)
+
+The date function, despite its name, is a kind of a reverse of the time function: It converts a number representing the date and time back to some higher-level representation. Its first parameter is a format string, describing the representation we want. The second is the numeric date-time; it defaults to the current date and time.
+
+To produce a date table, we use the format string "*t". For instance, the following code
+
+    temp = os.date("*t", 906000490)
+produces the table
+    {year = 1998, month = 9, day = 16, yday = 259, wday = 4,
+     hour = 23, min = 48, sec = 10, isdst = false}
+
+Notice that, besides the fields used by os.time, the table created by os.date also gives the week day (wday, 1 is Sunday) and the year day (yday, 1 is January 1).
+For other format strings, os.date formats the date as a string, which is a copy of the format string where specific tags are replaced by information about time and date. All tags are represented by a `%´ followed by a letter, as in the next examples:
+
+    print(os.date("today is %A, in %B"))
+      --> today is Tuesday, in May
+    print(os.date("%x", 906000490))
+      --> 09/16/1998
+
+All representations follow the current locale. Therefore, in a locale for Brazil-Portuguese, %B would result in "setembro" and %x in "16/09/98".
+The following table shows each tag, its meaning, and its value for September 16, 1998 (a Wednesday), at 23:48:10. For numeric values, the table shows also their range of possible values:
+
+<html>
+<body>
+<!--StartFragment-->
+%a | abbreviated weekday name (e.g., Wed)
+-- | --
+%A | full weekday name (e.g., Wednesday)
+%b | abbreviated month name (e.g., Sep)
+%B | full month name (e.g., September)
+%c | date and time (e.g., 09/16/98 23:48:10)
+%d | day of the month (16) [01-31]
+%H | hour, using a 24-hour clock (23) [00-23]
+%I | hour, using a 12-hour clock (11) [01-12]
+%M | minute (48) [00-59]
+%m | month (09) [01-12]
+%p | either "am" or "pm" (pm)
+%S | second (10) [00-61]
+%w | weekday (3) [0-6 = Sunday-Saturday]
+%x | date (e.g., 09/16/98)
+%X | time (e.g., 23:48:10)
+%Y | full year (1998)
+%y | two-digit year (98) [00-99]
+%% | the character `%´
+
+<!--EndFragment-->
+</body>
+</html>
+
+If you call date without any arguments, it uses the %c format, that is, complete date and time information in a reasonable format. Note that the representations for %x, %X, and %c change according to the locale and the system. If you want a fixed representation, such as mm/dd/yyyy, use an explicit format string, such as "%m/%d/%Y".
+
+The os.clock function returns the number of seconds of CPU time for the program. Its typical use is to benchmark a piece of code:
+
+    local x = os.clock()
+    local s = 0
+    for i=1,100000 do s = s + i end
+    print(string.format("elapsed time: %.2f\n", os.clock() - x))
+
+
+## 22.2 – Other System Calls
+
+The os.exit function terminates the execution of a program. The os.getenv function gets the value of an environment variable. It receives the name of the variable and returns a string with its value:
+
+    print(os.getenv("HOME"))    --> /home/lua
+If the variable is not defined, the call returns nil. The function os.execute runs a system command; it is equivalent to the system function in C. It receives a string with the command and returns an error code. For instance, both in Unix and in DOS-Windows, you can write the following function to create new directories:
+    function createDir (dirname)
+      os.execute("mkdir " .. dirname)
+    end
+
+The os.execute function is powerful, but it is also highly system dependent.
+The os.setlocale function sets the current locale used by a Lua program. Locales define behavior that is sensitive to cultural or linguistic differences. The setlocale function has two string parameters: the locale name and a category, which specifies what features the locale will affect. There are six categories of locales: "collate" controls the alphabetic order of strings; "ctype" controls the types of individual characters (e.g., what is a letter) and the conversion between lower and upper cases; "monetary" has no influence in Lua programs; "numeric" controls how numbers are formatted; "time" controls how date and time are formatted (i.e., function os.date); and "all" controls all the above functions. The default category is "all", so that if you call setlocale with only the locale name it will set all categories. The setlocale function returns the locale name or nil if it fails (usually because the system does not support the given locale).
+
+    print(os.setlocale("ISO-8859-1", "collate"))   --> ISO-8859-1
+
+The category "numeric" is a little tricky. Although Portuguese and other Latin languages use a comma instead of a point to represent decimal numbers, the locale does not change the way that Lua parses numbers (among other reasons because expressions like print(3,4) already have a meaning in Lua). Therefore, you may end with a system that cannot recognize numbers with commas, but cannot understand numbers with points either:
+
+    -- set locale for Portuguese-Brazil
+    print(os.setlocale('pt_BR'))    --> pt_BR
+    print(3,4)                      --> 3    4
+    print(3.4)       --> stdin:1: malformed number near `3.4'
+
+# 23 – The Debug Library
+
+The debug library does not give you a debugger for Lua, but it offers all the primitives that you need for writing a debugger for Lua. For performance reasons, the official interface to these primitives is through the C API. The debug library in Lua is a way to access these functions directly within Lua code. This library declares all its functions inside the debug table.
+
+Unlike the other libraries, you should use the debug library with parsimony. First, some of its functionality is not exactly famous for performance. Second, it breaks some sacred truths of the language, such as that you cannot access a local variable from outside the function that created it. Frequently, you may not want to open this library in your final version of a product, or else you may want to erase it:
+
+    debug = nil
+
+The debug library comprises two kinds of functions: introspective functions and hooks. Introspective functions allow us to inspect several aspects of the running program, such as its stack of active functions, current line of execution, and values and names of local variables. Hooks allow you to trace the execution of a program.
+
+An important concept in the debug library is the stack level. A stack level is a number that refers to a particular function that is active at that moment, that is, it has been called and has not returned yet. The function calling the debug library has level 1, the function that called it has level 2, and so on.
+
+23.1 – Introspective Facilities
+The main introspective function in the debug library is the debug.getinfo function. Its first parameter may be a function or a stack level. When you call debug.getinfo(foo) for some function foo, you get a table with some data about that function. The table may have the following fields:
+
+* source --- Where the function was defined. If the function was defined in a string (through loadstring), source is that string. If the function was defined in a file, source is the file name prefixed with a `@´.
+* short_src --- A short version of source (up to 60 characters), useful for error messages.
+* linedefined --- The line of the source where the function was defined.
+* what --- What this function is. Options are "Lua" if foo is a regular Lua function, "C" if it is a C function, or "main" if it is the main part of a Lua chunk.
+* name --- A reasonable name for the function.
+* namewhat --- What the previous field means. This field may be "global", "local", "method", "field", or "" (the empty string). The empty string means that Lua did not find a name for the function.
+* nups --- Number of upvalues of that function.
+* func --- The function itself; see later.
+
+When foo is a C function, Lua does not have much data about it. For such functions, only the fields what, name, and namewhat are relevant.
+
+When you call debug.getinfo(n) for some number n, you get data about the function active at that stack level. For instance, if n is 1, you get data about the function doing the call. (When n is 0, you get data about getinfo itself, a C function.) If n is larger than the number of active functions in the stack, debug.getinfo returns nil. When you query an active function, calling debug.getinfo with a number, the result table has an extra field, currentline, with the line where the function is at that moment. Moreover, func has the function that is active at that level.
+
+The field name is tricky. Remember that, because functions are first-class values in Lua, a function may not have a name, or may have several names. Lua tries to find a name for a function by looking for a global variable with that value, or else looking into the code that called the function, to see how it was called. This second option works only when we call getinfo with a number, that is, we get information about a particular invocation.
+
+The getinfo function is not efficient. Lua keeps debug information in a form that does not impair program execution; efficient retrieval is a secondary goal here. To achieve better performance, getinfo has an optional second parameter that selects what information to get. With this parameter, it does not waste time collecting data that the user does not need. The format of this parameter is a string, where each letter selects a group of data, according to the following table:
+
+<html>
+<body>
+<!--StartFragment-->
+`n´ | selects fields name and namewhat
+-- | --
+`f´ | selects field func
+`S´ | selects fields source, short_src, what, and linedefined
+`l´ | selects field currentline
+`u´ | selects field nup
+
+<!--EndFragment-->
+</body>
+</html>
+
+The following function illustrates the use of debug.getinfo. It prints a primitive traceback of the active stack:
+
+    function traceback ()
+      local level = 1
+      while true do
+        local info = debug.getinfo(level, "Sl")
+        if not info then break end
+        if info.what == "C" then   -- is a C function?
+          print(level, "C function")
+        else   -- a Lua function
+          print(string.format("[%s]:%d",
+                              info.short_src, info.currentline))
+        end
+        level = level + 1
+      end
+    end
+
+It is not difficult to improve this function, including more data from getinfo. Actually, the debug library offers such an improved version, debug.traceback. Unlike our version, debug.traceback does not print its result; instead, it returns a string.
+
+
+### 23.1.1 – Accessing Local Variables
+
+You can access the local variables of any active function by calling getlocal, from the debug library. It has two parameters: the stack level of the function you are querying and a variable index. It returns two values: the name and the current value of that variable. If the variable index is larger than the number of active variables, getlocal returns nil. If the stack level is invalid, it raises an error. (You can use debug.getinfo to check the validity of a stack level.)
+
+Lua numbers local variables in the order that they appear in a function, counting only the variables that are active in the current scope of the function. For instance, the code
+
+    function foo (a,b)
+      local x
+      do local c = a - b end
+      local a = 1
+      while true do
+        local name, value = debug.getlocal(1, a)
+        if not name then break end
+        print(name, value)
+        a = a + 1
+      end
+    end
+    
+    foo(10, 20)
+
+will print
+
+    a       10
+    b       20
+    x       nil
+    a       4
+
+The variable with index 1 is a (the first parameter), 2 is b, 3 is x, and 4 is another a. At the point where getlocal is called, c is already out of scope, while name and value are not yet in scope. (Remember that local variables are only visible after their initialization code.)
+You can also change the values of local variables, with debug.setlocal. Its first two parameters are a stack level and a variable index, like in getlocal. Its third parameter is the new value for that variable. It returns the variable name, or nil if the variable index is out of scope.
+
+### 23.1.2 – Accessing Upvalues
+
+The debug library also allows us to access the upvalues that a Lua function uses, with getupvalue. Unlike local variables, however, a function has its upvalues even when it is not active (this is what closures are about, after all). Therefore, the first argument for getupvalue is not a stack level, but a function (a closure, more precisely). The second argument is the upvalue index. Lua numbers upvalues in the order they are first referred in a function, but this order is not relevant, because a function cannot have two upvalues with the same name.
+
+You can also update upvalues, with debug.setupvalue. As you might expect, it has three parameters: a closure, an upvalue index, and the new value. Like setlocal, it returns the name of the upvalue, or nil if the upvalue index is out of range.
+
+The following code shows how we can access the value of any given variable of a calling function, given the variable name:
+
+    function getvarvalue (name)
+      local value, found
+    
+      -- try local variables
+      local i = 1
+      while true do
+        local n, v = debug.getlocal(2, i)
+        if not n then break end
+        if n == name then
+          value = v
+          found = true
+        end
+        i = i + 1
+      end
+      if found then return value end
+    
+      -- try upvalues
+      local func = debug.getinfo(2).func
+      i = 1
+      while true do
+        local n, v = debug.getupvalue(func, i)
+        if not n then break end
+        if n == name then return v end
+        i = i + 1
+      end
+    
+      -- not found; get global
+      return getfenv(func)[name]
+    end
+
+First, we try a local variable. If there is more than one variable with the given name, we must get the one with the highest index; so we must always go through the whole loop. If we cannot find any local variable with that name, then we try upvalues. First, we get the calling function, with debug.getinfo(2).func, and then we traverse its upvalues. Finally, if we cannot find an upvalue with that name, then we get a global variable. Notice the use of the argument 2 in the calls to debug.getlocal and debug.getinfo to access the calling function.
+
+## 23.2 – Hooks
+
+The hook mechanism of the debug library allows us to register a function that will be called at specific events as your program runs. There are four kinds of events that can trigger a hook: call events happen every time Lua calls a function; return events happen every time a function returns; line events happen when Lua starts executing a new line of code; and count events happen after a given number of instructions. Lua calls hooks with a single argument, a string describing the event that generated the call: "call", "return", "line", or "count". Moreover, for line events, it also passes a second argument, the new line number. We can always use debug.getinfo to get more information inside a hook.
+
+To register a hook, we call debug.sethook with two or three arguments: The first argument is the hook function; the second argument is a string that describes the events we want to monitor; and an optional third argument is a number that describes at what frequency we want to get count events. To monitor the call, return, and line events, we add their first letters (`c´, `r´, or `l´) in the mask string. To monitor the count event, we simply supply a counter as the third argument. To turn off hooks, we call sethook with no arguments.
+
+As a simple example, the following code installs a primitive tracer, which prints the number of each new line the interpreter executes:
+
+    debug.sethook(print, "l")
+It simply installs print as the hook function and instructs Lua to call it only at line events. A more elaborated tracer can use getinfo to add the current file name to the trace:
+
+    function trace (event, line)
+      local s = debug.getinfo(2).short_src
+      print(s .. ":" .. line)
+    end
+    
+    debug.sethook(trace, "l")
+
+
+## 23.3 – Profiles
+Despite its name, the debug library is useful for tasks other than debugging. A common such task is profiling. For a profile with timing, it is better to use the C interface: The overhead of a Lua call for each hook is too high and usually invalidates any measure. However, for counting profiles, Lua code does a decent job. In this section, we will develop a rudimentary profiler, which lists the number of times that each function in the program is called in a run.
+
+The main data structure of our program is a table that associates functions to their call counters and a table that associates functions to their names. The indices to these tables are the functions themselves.
+
+    local Counters = {}
+    local Names = {}
+
+We could retrieve the name data after the profiling, but remember that we get better results if we get the name of a function while it is active, because then Lua can look at the code that is calling the function to find its name.
+Now we define the hook function. Its job is to get the function being called and increment the corresponding counter; it also collects the function name:
+
+    local function hook ()
+      local f = debug.getinfo(2, "f").func
+      if Counters[f] == nil then    -- first time `f' is called?
+        Counters[f] = 1
+        Names[f] = debug.getinfo(2, "Sn")
+      else  -- only increment the counter
+        Counters[f] = Counters[f] + 1
+      end
+    end
+
+The next step is to run the program with this hook. We will assume that the main chunk of the program is in a file and that the user gives this 
+
+file name as an argument to the profiler:
+    prompt> lua profiler main-prog
+
+With this scheme, we get the file name in arg[1], turn on the hook, and run the file:
+
+    local f = assert(loadfile(arg[1]))
+    debug.sethook(hook, "c")  -- turn on the hook
+    f()   -- run the main program
+    debug.sethook()   -- turn off the hook
+
+The last step is to show the results. The next function produces a name for a function. Because function names in Lua are so uncertain, we add to each function its location, given as a pair file:line. If a function has no name, then we use only its location. If a function is a C function, we use only its name (it has no location).
+
+    function getname (func)
+      local n = Names[func]
+      if n.what == "C" then
+        return n.name
+      end
+      local loc = string.format("[%s]:%s",
+                                n.short_src, n.linedefined)
+      if n.namewhat ~= "" then
+        return string.format("%s (%s)", loc, n.name)
+      else
+        return string.format("%s", loc)
+      end
+    end
+
+Finally, we print each function with its counter:
+
+    for func, count in pairs(Counters) do
+      print(getname(func), count)
+    end
+
+If we apply our profiler to the markov example that we developed in [Section 10.2](https://www.lua.org/pil/10.2.html#Markov), we get a result like this:
+
+    [markov.lua]:4 884723
+    write   10000
+    [markov.lua]:0 (f)     1
+    read    31103
+    sub     884722
+    [markov.lua]:1 (allwords)      1
+    [markov.lua]:20 (prefix)       894723
+    find    915824
+    [markov.lua]:26 (insert)       884723
+    random  10000
+    sethook 1
+    insert  884723
+
+That means that the anonymous function at line 4 (which is the iterator function defined inside allwords) was called 884,723 times, write (io.write) was called 10,000 times, and so on.
+There are several improvements that you can make to this profiler, such as to sort the output, to print better function names, and to improve the output format. Nevertheless, this basic profiler is already useful as it is and can be used as a base for more advanced tools.
+
+# 24 – An Overview of the C API
+
+Lua is an embedded language. That means that Lua is not a stand-alone package, but a library that can be linked with other applications so as to incorporate Lua facilities into these applications.
+
+You may be wondering: If Lua is not a stand-alone program, how come we have been using Lua stand alone through the whole book? The solution to this puzzle is the Lua interpreter (the executable lua). This interpreter is a tiny application (with less than five hundred lines of code) that uses the Lua library to implement the stand-alone interpreter. This program handles the interface with the user, taking her files and strings to feed them to the Lua library, which does the bulk of the work (such as actually running Lua code).
+
+This ability to be used as a library to extend an application is what makes Lua an extension language. At the same time, a program that uses Lua can register new functions in the Lua environment; such functions are implemented in C (or another language) and can add facilities that cannot be written directly in Lua. This is what makes Lua an extensible language.
+
+These two views of Lua (as an extension language and as an extensible language) correspond to two kinds of interaction between C and Lua. In the first kind, C has the control and Lua is the library. The C code in this kind of interaction is what we call application code. In the second kind, Lua has the control and C is the library. Here, the C code is called library code. Both application code and library code use the same API to communicate with Lua, the so called C API.
+
+The C API is the set of functions that allow C code to interact with Lua. It comprises functions to read and write Lua global variables, to call Lua functions, to run pieces of Lua code, to register C functions so that they can later be called by Lua code, and so on. (Throughout this text, the term "function" actually means "function or macro". The API implements several facilities as macros.)
+
+The C API follows the C modus operandi, which is quite different from Lua. When programming in C, we must care about type checking (and type errors), error recovery, memory-allocation errors, and several other sources of complexity. Most functions in the API do not check the correctness of their arguments; it is your responsibility to make sure that the arguments are valid before calling a function. If you make mistakes, you can get a "segmentation fault" error or something similar, instead of a well-behaved error message. Moreover, the API emphasizes flexibility and simplicity, sometimes at the cost of ease of use. Common tasks may involve several API calls. This may be boring, but it gives you full control over all details, such as error handling, buffer sizes, and the like.
+
+As its title says, the goal of this chapter is to give an overview of what is involved when you use Lua from C. Do not bother understanding all the details of what is going on now. Later we will fill in the details. Nevertheless, do not forget that you can find more details about specific functions in the Lua reference manual. Moreover, you can find several examples of the use of the API in the Lua distribution itself. The Lua stand-alone interpreter (lua.c) provides examples of application code, while the standard libraries (lmathlib.c, lstrlib.c, etc.) provide examples of library code.
+
+From now on, we are wearing a C programmers' hat. When we talk about "you", we mean you when programming in C, or you impersonated by the C code you write.
+
+A major component in the communication between Lua and C is an omnipresent virtual stack. Almost all API calls operate on values on this stack. All data exchange from Lua to C and from C to Lua occurs through this stack. Moreover, you can use the stack to keep intermediate results too. The stack helps to solve two impedance mismatches between Lua and C: The first is caused by Lua being garbage collected, whereas C requires explicit deallocation; the second results from the shock between dynamic typing in Lua versus the static typing of C. We will discuss the stack in more detail in [Section 24.2](https://www.lua.org/pil/24.2.html#API-stack).
+
+## 24.1 – A First Example
+
+We will start this overview with a simple example of an application program: a stand-alone Lua interpreter. We can write a primitive stand-alone interpreter as follows:
+
+WARNING: this code is for Lua 5.0. To run it in Lua 5.1, you must change the five calls luaopen_*(L) to a single call to luaL_openlibs(L).
+
+    #include <stdio.h>
+    #include <string.h>
+    #include <lua.h>
+    #include <lauxlib.h>
+    #include <lualib.h>
+    
+    int main (void) {
+      char buff[256];
+      int error;
+      lua_State *L = lua_open();   /* opens Lua */
+      luaopen_base(L);             /* opens the basic library */
+      luaopen_table(L);            /* opens the table library */
+      luaopen_io(L);               /* opens the I/O library */
+      luaopen_string(L);           /* opens the string lib. */
+      luaopen_math(L);             /* opens the math lib. */
+    
+      while (fgets(buff, sizeof(buff), stdin) != NULL) {
+        error = luaL_loadbuffer(L, buff, strlen(buff), "line") ||
+                lua_pcall(L, 0, 0, 0);
+        if (error) {
+          fprintf(stderr, "%s", lua_tostring(L, -1));
+          lua_pop(L, 1);  /* pop error message from the stack */
+        }
+      }
+    
+      lua_close(L);
+      return 0;
+    }
+
+The header file lua.h defines the basic functions provided by Lua. That includes functions to create a new Lua environment (such as lua_open), to invoke Lua functions (such as lua_pcall), to read and write global variables in the Lua environment, to register new functions to be called by Lua, and so on. Everything defined in lua.h has the lua_ prefix.
+The header file lauxlib.h defines the functions provided by the auxiliary library (auxlib). All its definitions start with luaL_ (e.g., luaL_loadbuffer). The auxiliary library uses the basic API provided by lua.h to provide a higher abstraction level; all Lua standard libraries use the auxlib. The basic API strives for economy and orthogonality, whereas auxlib strives for practicality for common tasks. Of course, it is very easy for your program to create other abstractions that it needs, too. Keep in mind that the auxlib has no access to the internals of Lua. It does its entire job through the official basic API.
+
+The Lua library defines no global variables at all. It keeps all its state in the dynamic structure lua_State and a pointer to this structure is passed as an argument to all functions inside Lua. This implementation makes Lua reentrant and ready to be used in multithreaded code.
+
+The lua_open function creates a new environment (or state). When lua_open creates a fresh environment, this environment contains no predefined functions, not even print. To keep Lua small, all standard libraries are provided as separate packages, so that you do not have to use them if you do not need to. The header file lualib.h defines functions to open the libraries. The call to luaopen_io, for instance, creates the io table and registers the I/O functions (io.read, io.write, etc.) inside it.
+
+After creating a state and populating it with the standard libraries, it is time to interpret the user input. For each line the user enters, the program first calls luaL_loadbuffer to compile the code. If there are no errors, the call returns zero and pushes the resulting chunk on the stack. (Remember that we will discuss this "magic" stack in detail in the next section.) Then the program calls lua_pcall, which pops the chunk from the stack and runs it in protected mode. Like luaL_loadbuffer, lua_pcall returns zero if there are no errors. In case of errors, both functions push an error message on the stack; we get this message with lua_tostring and, after printing it, we remove it from the stack with lua_pop.
+
+Notice that, in case of errors, this program simply prints the error message to the standard error stream. Real error handling can be quite complex in C and how to do it depends on the nature of your application. The Lua core never writes anything directly to any output stream; it signals errors by returning error codes and error messages. Each application can handle these signals in a way most appropriate for its needs. To simplify our discussions, we will assume for now a simple error handler like the following one, which prints an error message, closes the Lua state, and exits from the whole application:
+
+    #include <stdarg.h>
+    #include <stdio.h>
+    #include <stdlib.h>
+    
+    void error (lua_State *L, const char *fmt, ...) {
+      va_list argp;
+      va_start(argp, fmt);
+      vfprintf(stderr, argp);
+      va_end(argp);
+      lua_close(L);
+      exit(EXIT_FAILURE);
+    }
+
+Later we will discuss more about error handling in the application code.
+Because you can compile Lua both as C and as C++ code, lua.h does not include this typical adjustment code that is present in several other C libraries:
+
+    #ifdef __cplusplus
+    extern "C" {
+    #endif
+       ...
+    #ifdef __cplusplus
+    }
+    #endif
+
+Therefore, if you have compiled Lua as C code (the most common case) and are using it in C++, you must include lua.h as follows:
+
+    extern "C" {
+    #include <lua.h>
+    }
+
+A common trick is to create a header file lua.hpp with the above code and to include this new file in your C++ programs.
+
+## 24.2 – The Stack
+
+We face two problems when trying to exchange values between Lua and C: the mismatch between a dynamic and a static type system and the mismatch between automatic and manual memory management.
+
+In Lua, when we write a[k] = v, both k and v can have several different types (even a may have different types, due to metatables). If we want to offer this operation in C, however, any settable function must have a fixed type. We would need dozens of different functions for this single operation (one function for each combination of types for the three arguments).
+
+We could solve this problem by declaring some kind of union type in C, let us call it lua_Value, that could represent all Lua values. Then, we could declare settable as
+
+    void lua_settable (lua_Value a, lua_Value k, lua_Value v);
+This solution has two drawbacks. First, it can be difficult to map such a complex type to other languages; Lua has been designed to interface easily not only with C/C++, but also with Java, Fortran, and the like. Second, Lua does garbage collection: If we keep a Lua value in a C variable, the Lua engine has no way to know about this use; it may (wrongly) assume that this value is garbage and collect it.
+Therefore, the Lua API does not define anything like a lua_Value type. Instead, it uses an abstract stack to exchange values between Lua and C. Each slot in this stack can hold any Lua value. Whenever you want to ask for a value from Lua (such as the value of a global variable), you call Lua, which pushes the required value on the stack. Whenever you want to pass a value to Lua, you first push the value on the stack, and then you call Lua (which will pop the value). We still need a different function to push each C type on the stack and a different function to get each value from the stack, but we avoid the combinatorial explosion. Moreover, because this stack is managed by Lua, the garbage collector knows which values C is using.
+
+Nearly all functions in the API use the stack. As we saw in our first example, luaL_loadbuffer leaves its result on the stack (either the compiled chunk or an error message); lua_pcall gets the function to be called from the stack and leaves any occasional error message there.
+
+Lua manipulates this stack in a strict LIFO discipline (Last In, First Out; that is, always through the top). When you call Lua, it only changes the top part of the stack. Your C code has more freedom; specifically, it can inspect any element inside the stack and even insert and delete elements in any arbitrary position.
+
+### 24.2.1 – Pushing Elements
+
+The API has one push function for each Lua type that can be represented in C: lua_pushnil for the constant nil, lua_pushnumber for numbers (double), lua_pushboolean for booleans (integers, in C), lua_pushlstring for arbitrary strings (char *), and lua_pushstring for zero-terminated strings:
+
+    void lua_pushnil (lua_State *L);
+    void lua_pushboolean (lua_State *L, int bool);
+    void lua_pushnumber (lua_State *L, double n);
+    void lua_pushlstring (lua_State *L, const char *s,
+                                        size_t length);
+    void lua_pushstring (lua_State *L, const char *s);
+
+There are also functions to push C functions and userdata values on the stack; we will discuss them later.
+
+Strings in Lua are not zero-terminated; in consequence, they can contain arbitrary binary data and rely on an explicit length. The official function to push a string onto the stack is lua_pushlstring, which requires an explicit length as an argument. For zero-terminated strings, you can use also lua_pushstring, which uses strlen to supply the string length. Lua never keeps pointers to external strings (or to any other object, except to C functions, which are always static). For any string that it has to keep, Lua either makes an internal copy or reuses one. Therefore, you can free or modify your buffer as soon as these functions return.
+
+Whenever you push an element onto the stack, it is your responsibility to ensure that the stack has space for it. Remember, you are a C programmer now; Lua will not spoil you. When Lua starts and any time that Lua calls C, the stack has at least 20 free slots (this constant is defined as LUA_MINSTACK in lua.h). This is more than enough for most common uses, so usually we do not even think about that. However, some tasks may need more stack space (e.g., for calling a function with a variable number of arguments). In such cases, you may want to call
+
+    int lua_checkstack (lua_State *L, int sz);
+
+which checks whether the stack has enough space for your needs. (More about that later.)
+
+### 24.2.2 – Querying Elements
+
+To refer to elements in the stack, the API uses indices. The first element in the stack (that is, the element that was pushed first) has index 1, the next one has index 2, and so on. We can also access elements using the top of the stack as our reference, using negative indices. In that case, -1 refers to the element at the top (that is, the last element pushed), -2 to the previous element, and so on. For instance, the call lua_tostring(L, -1) returns the value at the top of the stack as a string. As we will see, there are several occasions when it is natural to index the stack from the bottom (that is, with positive indices) and several other occasions when the natural way is to use negative indices.
+
+To check whether an element has a specific type, the API offers a family of functions lua_is*, where the * can be any Lua type. So, there are lua_isnumber, lua_isstring, lua_istable, and the like. All these functions have the same prototype:
+
+    int lua_is... (lua_State *L, int index);
+The lua_isnumber and lua_isstring functions do not check whether the value has that specific type, but whether the value can be converted to that type. For instance, any number satisfies lua_isstring.
+There is also a function lua_type, which returns the type of an element in the stack. (Some of the lua_is* functions are actually macros that use this function.) Each type is represented by a constant defined in the header file lua.h: LUA_TNIL, LUA_TBOOLEAN, LUA_TNUMBER, LUA_TSTRING, LUA_TTABLE, LUA_TFUNCTION, LUA_TUSERDATA, and LUA_TTHREAD. This function is mainly used in conjunction with a switch statement. It is also useful when we need to check for strings and numbers without coercions.
+
+To get a value from the stack, there are the lua_to* functions:
+
+    int            lua_toboolean (lua_State *L, int index);
+    double         lua_tonumber (lua_State *L, int index);
+    const char    *lua_tostring (lua_State *L, int index);
+    size_t         lua_strlen (lua_State *L, int index);
+
+It is OK to call them even when the given element does not have the correct type. In this case, lua_toboolean, lua_tonumber and lua_strlen return zero and the others return NULL. The zero is not useful, but ANSI C provides us with no invalid numeric value that we could use to signal errors. For the other functions, however, we frequently do not need to use the corresponding lua_is* function: We just call lua_to* and then test whether the result is not NULL.
+The lua_tostring function returns a pointer to an internal copy of the string. You cannot change it (there is a const there to remind you). Lua ensures that this pointer is valid as long as the corresponding value is in the stack. When a C function returns, Lua clears its stack; therefore, as a rule, you should never store pointers to Lua strings outside the function that got them.
+
+Any string that lua_tostring returns always has a zero at its end, but it can have other zeros inside it. The lua_strlen function returns the correct length of the string. In particular, assuming that the value at the top of the stack is a string, the following assertions are always valid:
+
+    const char *s = lua_tostring(L, -1);   /* any Lua string */
+    size_t l = lua_strlen(L, -1);          /* its length */
+    assert(s[l] == '\0');
+    assert(strlen(s) <= l);
+
+### 24.2.3 – Other Stack Operations
+
+Besides the above functions, which interchange values between C and the stack, the API offers also the following operations for generic stack manipulation:
+
+    int   lua_gettop (lua_State *L);
+    void  lua_settop (lua_State *L, int index);
+    void  lua_pushvalue (lua_State *L, int index);
+    void  lua_remove (lua_State *L, int index);
+    void  lua_insert (lua_State *L, int index);
+    void  lua_replace (lua_State *L, int index);
+
+The lua_gettop function returns the number of elements in the stack, which is also the index of the top element. Notice that a negative index -x is equivalent to the positive index gettop - x + 1.
+lua_settop sets the top (that is, the number of elements in the stack) to a specific value. If the previous top was higher than the new one, the top values are discarded. Otherwise, the function pushes nils on the stack to get the given size. As a particular case, lua_settop(L, 0) empties the stack. You can also use negative indices with lua_settop; that will set the top element to the given index. Using this facility, the API offers the following macro, which pops n elements from the stack:
+
+    #define lua_pop(L,n)  lua_settop(L, -(n)-1)
+
+The lua_pushvalue function pushes on the top of the stack a copy of the element at the given index; lua_remove removes the element at the given index, shifting down all elements on top of that position to fill in the gap; lua_insert moves the top element into the given position, shifting up all elements on top of that position to open space; finally, lua_replace pops a value from the top and sets it as the value of the given index, without moving anything. Notice that the following operations have no effect on the stack:
+
+    lua_settop(L, -1);  /* set top to its current value */
+    lua_insert(L, -1);  /* move top element to the top */
+
+To illustrate the use of those functions, here is a useful helper function that dumps the entire content of the stack:
+
+    static void stackDump (lua_State *L) {
+      int i;
+      int top = lua_gettop(L);
+      for (i = 1; i <= top; i++) {  /* repeat for each level */
+        int t = lua_type(L, i);
+        switch (t) {
+    
+          case LUA_TSTRING:  /* strings */
+            printf("`%s'", lua_tostring(L, i));
+            break;
+    
+          case LUA_TBOOLEAN:  /* booleans */
+            printf(lua_toboolean(L, i) ? "true" : "false");
+            break;
+    
+          case LUA_TNUMBER:  /* numbers */
+            printf("%g", lua_tonumber(L, i));
+            break;
+    
+          default:  /* other values */
+            printf("%s", lua_typename(L, t));
+            break;
+    
+        }
+        printf("  ");  /* put a separator */
+      }
+      printf("\n");  /* end the listing */
+    }
+
+This function traverses the stack from bottom to top, printing each element according to its type. It prints strings between quotes; for numbers it uses a `%g´ format; for other values (tables, functions, etc.) it prints only their types (lua_typename converts a type code to a type name).
+The following program uses stackDump to further illustrate the manipulation of the API stack:
+
+    #include <stdio.h>
+    #include <lua.h>
+    
+    static void stackDump (lua_State *L) {
+      ...
+    }
+    
+    int main (void) {
+      lua_State *L = lua_open();
+      lua_pushboolean(L, 1); lua_pushnumber(L, 10);
+      lua_pushnil(L); lua_pushstring(L, "hello");
+      stackDump(L);
+                       /* true  10  nil  `hello'  */
+    
+      lua_pushvalue(L, -4); stackDump(L);
+                       /* true  10  nil  `hello'  true  */
+    
+      lua_replace(L, 3); stackDump(L);
+                       /* true  10  true  `hello'  */
+    
+      lua_settop(L, 6); stackDump(L);
+                       /* true  10  true  `hello'  nil  nil  */
+    
+      lua_remove(L, -3); stackDump(L);
+                       /* true  10  true  nil  nil  */
+    
+      lua_settop(L, -5); stackDump(L);
+                       /* true  */
+    
+      lua_close(L);
+      return 0;
+    }
+
+## 24.3 – Error Handling with the C API
+
+Unlike C++ or Java, the C language does not offer an exception handling mechanism. To ameliorate this difficulty, Lua uses the setjmp facility from C, which results in a mechanism similar to exception handling. (If you compile Lua with C++, it is not difficult to change the code so that it uses real exceptions instead.)
+
+All structures in Lua are dynamic: They grow as needed, and eventually shrink again when possible. That means that the possibility of a memory-allocation failure is pervasive in Lua. Almost any operation may face this eventuality. Instead of using error codes for each operation in its API, Lua uses exceptions to signal these errors. That means that almost all API functions may throw an error (that is, call longjmp) instead of returning.
+
+When we write library code (that is, C functions to be called from Lua), the use of long jumps is almost as convenient as a real exception-handling facility, because Lua catches any occasional error. When we write application code (that is, C code that calls Lua), however, we must provide a way to catch those errors.
+
+### 24.3.1 – Error Handling in Application Code
+
+Typically, your application code runs unprotected. Because its code is not called by Lua, Lua cannot set an appropriate context to catch errors (that is, it cannot call setjmp). In such environments, when Lua faces an error like "not enough memory", there is not much that it can do. It calls a panic function and, if the function returns, exits the application. (You can set your own panic function with the lua_atpanic function.)
+
+Not all API functions throw exceptions. The functions lua_open, lua_close, lua_pcall, and lua_load are all safe. Moreover, most other functions can only throw an exception in case of memory-allocation failure: For instance, luaL_loadfile fails if there is not enough memory for a copy of the file name. Several programs have nothing to do when they run out of memory, so they may ignore these exceptions. For those programs, if Lua runs out of memory, it is OK to panic.
+
+If you do not want your application to exit, even in case of a memory-allocation failure, then you must run your code in protected mode. Most (or all) of your Lua code typically runs through a call to lua_pcall; therefore, it runs in protected mode. Even in case of memory-allocation failure, lua_pcall returns an error code, leaving the interpreter in a consistent state. If you also want to protect all your C code that interacts with Lua, then you can use lua_cpcall. (See the reference manual for further details of this function; see file lua.c in the Lua distribution for an example of its use.)
+
+### 24.3.2 – Error Handling in Library Code
+
+Lua is a safe language. That means that, no matter what you write, no matter how wrong it is, you can always understand the behavior of a program in terms of Lua itself. Moreover, errors are detected and explained in terms of Lua, too. You can contrast that with C, where the behavior of many wrong programs can only be explained in terms of the underling hardware and error positions are given as a program counter.
+
+Whenever you add new C functions to Lua, you can break that safety. For instance, a function like poke, which stores an arbitrary byte at an arbitrary memory address, can cause all sorts of memory corruption. You must strive to ensure that your add-ons are safe to Lua and provide good error handling.
+
+As we discussed earlier, each C program has its own way to handle errors. When you write library functions for Lua, however, there is a standard way to handle errors. Whenever a C function detects an error, it simply calls lua_error, (or better yet luaL_error, which formats the error message and then calls lua_error). The lua_error function clears whatever needs to be cleared in Lua and jumps back to the lua_pcall that originated that execution, passing along the error message.
+
+# 25 – Extending your Application
+
+An important use of Lua is as a configuration language. In this chapter, we will illustrate how we can use Lua to configure a program, starting with a simple example and evolving it to perform more complex tasks.
+
+As our first task, let us imagine a simple configuration scenario: Your C program (let us call it pp) has a window and you want the user to be able to specify the initial window size. Clearly, for such simple tasks, there are several options simpler than using Lua, such as environment variables or files with name-value pairs. But even using a simple text file, you have to parse it somehow; so, you decide to use a Lua configuration file (that is, a plain text file that happens to be a Lua program). In its simplest form, this file can contain something like the next lines:
+
+    -- configuration file for program `pp'
+    -- define window size
+    width = 200
+    height = 300
+
+Now, you must use the Lua API to direct Lua to parse this file, and then to get the values of the global variables width and height. The following function does the job:
+
+    #include <lua.h>
+    #include <lauxlib.h>
+    #include <lualib.h>
+    
+    void load (char *filename, int *width, int *height) {
+      lua_State *L = lua_open();
+      luaopen_base(L);
+      luaopen_io(L);
+      luaopen_string(L);
+      luaopen_math(L);
+    
+      if (luaL_loadfile(L, filename) || lua_pcall(L, 0, 0, 0))
+        error(L, "cannot run configuration file: %s",
+                 lua_tostring(L, -1));
+    
+      lua_getglobal(L, "width");
+      lua_getglobal(L, "height");
+      if (!lua_isnumber(L, -2))
+        error(L, "`width' should be a number\n");
+      if (!lua_isnumber(L, -1))
+        error(L, "`height' should be a number\n");
+      *width = (int)lua_tonumber(L, -2);
+      *height = (int)lua_tonumber(L, -1);
+    
+      lua_close(L);
+    }
+
+First, it opens the Lua package and loads the standard libraries (they are optional, but usually it is a good idea to have them around). Then, it uses luaL_loadfile to load the chunk from file filename and calls lua_pcall to run it. In case of errors in any of these functions (e.g., a syntax error in your configuration file), the call returns a non-zero error code and pushes the error message onto the stack. As usual, our program uses lua_tostring with index -1 to get the message from the top of the stack. (We defined the error function in [Section 24.1](https://www.lua.org/pil/24.1.html#first-ex).)
+After running the chunk, the program needs to get the values of the global variables. For that, it calls twice lua_getglobal, whose single parameter (besides the omnipresent lua_State) is the variable name. Each call pushes the corresponding global value onto the top of the stack, so that the width will be at index -2 and the height at index -1 (at the top). (Because the stack was previously empty, you could also index from the bottom, using 1 from the first value and 2 from the second. By indexing from the top, however, your code would work even if the stack was not empty.) Next, our example uses lua_isnumber to check whether each value is numeric. It then uses lua_tonumber to convert such values to double and C does the coercion to int. Finally, it closes the Lua state and returns.
+
+Is it worth using Lua? As I said before, for such simple tasks, a simple file with only two numbers in it would be much easier to use than Lua. Even so, the use of Lua brings some advantages. First, Lua handles all syntax details (and errors) for you; your configuration file can even have comments! Second, the user is already able to do more complex configurations with it. For instance, the script may prompt the user for some information, or it can query an environment variable to choose a proper size:
+
+    -- configuration file for program `pp'
+    if getenv("DISPLAY") == ":0.0" then
+      width = 300; height = 300
+    else
+      width = 200; height = 200
+    end
+
+Even in such simple configuration scenarios, it is hard to anticipate what users will want; but as long as the script defines the two variables, your C application works without changes.
+A final reason for using Lua is that now it is easy to add new configuration facilities to your program; this easiness creates an attitude that results in programs that are more flexible.
+
+## 25.1 – Table Manipulation
+
+Let us adopt that attitude: Now, we want to configure a background color for the window, too. We will assume that the final color specification is composed of three numbers, where each number is a color component in RGB. Usually, in C, those numbers are integers in some range like [0,255]. In Lua, because all numbers are real, we can use the more natural range [0,1].
+
+A naive approach here is to ask the user to set each component in a different global variable:
+
+    -- configuration file for program `pp'
+    width = 200
+    height = 300
+    background_red = 0.30
+    background_green = 0.10
+    background_blue = 0
+
+This approach has two drawbacks: It is too verbose (real programs may need dozens of different colors, for window background, window foreground, menu background, etc.); and there is no way to predefine common colors, so that, later, the user can simply write something like background = WHITE. To avoid these drawbacks, we will use a table to represent a color:
+
+    background = {r=0.30, g=0.10, b=0}
+
+The use of tables gives more structure to the script; now it is easy for the user (or for the application) to predefine colors for later use in the configuration file:
+
+    BLUE = {r=0, g=0, b=1}
+    ...
+    background = BLUE
+
+To get these values in C, we can do as follows:
+
+    lua_getglobal(L, "background");
+    if (!lua_istable(L, -1))
+      error(L, "`background' is not a valid color table");
+    
+    red = getfield("r");
+    green = getfield("g");
+    blue = getfield("b");
+
+As usual, we first get the value of the global variable background and ensure that it is a table. Next, we use getfield to get each color component. This function is not part of the API; we must define it, as follows:
+
+    #define MAX_COLOR       255
+    
+    /* assume that table is on the stack top */
+    int getfield (const char *key) {
+      int result;
+      lua_pushstring(L, key);
+      lua_gettable(L, -2);  /* get background[key] */
+      if (!lua_isnumber(L, -1))
+        error(L, "invalid component in background color");
+      result = (int)lua_tonumber(L, -1) * MAX_COLOR;
+      lua_pop(L, 1);  /* remove number */
+      return result;
+    }
+
+Again, we face the problem of polymorphism: There are potentially many versions of getfield functions, varying the key type, value type, error handling, etc. The Lua API offers a single function, lua_gettable. It receives the position of the table in the stack, pops the key from the stack, and pushes the corresponding value. Our private getfield assumes that the table is on the top of the stack; so, after pushing the key (lua_pushstring), the table will be at index -2. Before returning, getfield pops the retrieved value from the stack, to leave the stack at the same level that it was before the call.
+We will extend our example a little further and introduce color names for the user. The user can still use color tables, but she can also use predefined names for the more common colors. To implement this feature, we need a color table in our C application:
+
+    struct ColorTable {
+      char *name;
+      unsigned char red, green, blue;
+    } colortable[] = {
+      {"WHITE",   MAX_COLOR, MAX_COLOR, MAX_COLOR},
+      {"RED",     MAX_COLOR,   0,   0},
+      {"GREEN",     0, MAX_COLOR,   0},
+      {"BLUE",      0,   0, MAX_COLOR},
+      {"BLACK",     0, 0, 0},
+      ...
+      {NULL,        0, 0, 0}  /* sentinel */
+    };
+
+Our implementation will create global variables with the color names and initialize these variables using color tables. The result is the same as if the user had the following lines in her script:
+
+    WHITE = {r=1, g=1, b=1}
+    RED   = {r=1, g=0, b=0}
+    ...
+
+The only difference from these user-defined colors is that the application defines these colors in C, before running the user script.
+To set the table fields, we define an auxiliary function, setfield; it pushes the index and the field value on the stack, and then calls lua_settable:
+
+    /* assume that table is at the top */
+    void setfield (const char *index, int value) {
+      lua_pushstring(L, index);
+      lua_pushnumber(L, (double)value/MAX_COLOR);
+      lua_settable(L, -3);
+    }
+
+Like other API functions, lua_settable works for many different types, so it gets all its operands from the stack. It receives the table index as an argument and pops the key and the value. The setfield function assumes that before the call the table is at the top of the stack (index -1); after pushing the index and the value, the table will be at index -3.
+The setcolor function defines a single color. It must create a table, set the appropriate fields, and assign this table to the corresponding global variable:
+
+    void setcolor (struct ColorTable *ct) {
+      lua_newtable(L);               /* creates a table */
+      setfield("r", ct->red);        /* table.r = ct->r */
+      setfield("g", ct->green);      /* table.g = ct->g */
+      setfield("b", ct->blue);       /* table.b = ct->b */
+      lua_setglobal(L, ct->name);    /* `name' = table */
+    }
+
+The lua_newtable function creates an empty table and pushes it on the stack; the setfield calls set the table fields; finally, lua_setglobal pops the table and sets it as the value of the global with the given name.
+With those previous functions, the following loop will register all colors in the application's global environment:
+
+    int i = 0;
+    while (colortable[i].name != NULL)
+      setcolor(&colortable[i++]);
+
+Remember that the application must execute this loop before running the user script.
+There is another option for implementing named colors. Instead of global variables, the user can denote color names with strings, writing her settings as background = "BLUE". Therefore, background can be either a table or a string. With this implementation, the application does not need to do anything before running the user's script. Instead, it needs more work to get a color. When it gets the value of the variable background, it has to test whether the value has type string, and then look up the string in the color table:
+
+    lua_getglobal(L, "background");
+    if (lua_isstring(L, -1)) {
+      const char *name = lua_tostring(L, -1);
+      int i = 0;
+      while (colortable[i].name != NULL &&
+             strcmp(colorname, colortable[i].name) != 0)
+        i++;
+      if (colortable[i].name == NULL)  /* string not found? */
+        error(L, "invalid color name (%s)", colorname);
+      else {  /* use colortable[i] */
+        red = colortable[i].red;
+        green = colortable[i].green;
+        blue = colortable[i].blue;
+      }
+    } else if (lua_istable(L, -1)) {
+      red = getfield("r");
+      green = getfield("g");
+      blue = getfield("b");
+    } else
+        error(L, "invalid value for `background'");
+
+What is the best option? In C programs, the use of strings to denote options is not a good practice, because the compiler cannot detect misspellings. In Lua, however, global variables do not need declarations, so Lua does not signal any error when a user misspells a color name. If the user writes WITE instead of WHITE, the background variable receives nil (the value of WITE, a variable not initialized), and that is all that the application knows: that background is nil. There is no other information about what is wrong. With strings, on the other hand, the value of background would be the misspelled string; so, the application can add that information to the error message. The application can also compare strings regardless of case, so that a user can write "white", "WHITE", or even "White". Moreover, if the user script is small and there are many colors, it may be odd to register hundreds of colors (and to create hundreds of tables and global variables) only for the user to choose a few. With strings, you avoid this overhead.
+
+## 25.2 – Calling Lua Functions
+
+A great strength of Lua is that a configuration file can define functions to be called by the application. For instance, you can write an application to plot the graph of a function and use Lua to define the functions to be plotted.
+
+The API protocol to call a function is simple: First, you push the function to be called; second, you push the arguments to the call; then you use lua_pcall to do the actual call; finally, you pop the results from the stack.
+
+As an example, let us assume that our configuration file has a function like
+
+    function f (x, y)
+      return (x^2 * math.sin(y))/(1 - x)
+    end
+
+and you want to evaluate, in C, z = f(x, y) for given x and y. Assuming that you have already opened the Lua library and run the configuration file, you can encapsulate this call in the following C function:
+
+    /* call a function `f' defined in Lua */
+    double f (double x, double y) {
+      double z;
+    
+      /* push functions and arguments */
+      lua_getglobal(L, "f");  /* function to be called */
+      lua_pushnumber(L, x);   /* push 1st argument */
+      lua_pushnumber(L, y);   /* push 2nd argument */
+    
+      /* do the call (2 arguments, 1 result) */
+      if (lua_pcall(L, 2, 1, 0) != 0)
+        error(L, "error running function `f': %s",
+                 lua_tostring(L, -1));
+    
+      /* retrieve result */
+      if (!lua_isnumber(L, -1))
+        error(L, "function `f' must return a number");
+      z = lua_tonumber(L, -1);
+      lua_pop(L, 1);  /* pop returned value */
+      return z;
+    }
+
+You call lua_pcall with the number of arguments you are passing and the number of results you want. The fourth argument indicates an error-handling function; we will discuss it in a moment. As in a Lua assignment, lua_pcall adjusts the actual number of results to what you have asked for, pushing nils or discarding extra values as needed. Before pushing the results, lua_pcall removes from the stack the function and its arguments. If a function returns multiple results, the first result is pushed first; so, if there are n results, the first one will be at index -n and the last at index -1.
+
+If there is any error while lua_pcall is running, lua_pcall returns a value different from zero; moreover, it pushes the error message on the stack (but still pops the function and its arguments). Before pushing the message, however, lua_pcall calls the error handler function, if there is one. To specify an error handler function, we use the last argument of lua_pcall. A zero means no error handler function; that is, the final error message is the original message. Otherwise, that argument should be the index in the stack where the error handler function is located. Notice that, in such cases, the handler must be pushed in the stack before the function to be called and its arguments.
+
+For normal errors, lua_pcall returns the error code LUA_ERRRUN. Two special kinds of errors deserve different codes, because they never run the error handler. The first kind is a memory allocation error. For such errors, lua_pcall always returns LUA_ERRMEM. The second kind is an error while Lua is running the error handler itself. In that case it is of little use to call the error handler again, so lua_pcall returns immediately with a code LUA_ERRERR.
+
+## 25.3 – A Generic Call Function
+
+As a more advanced example, we will build a wrapper for calling Lua functions, using the vararg facility in C. Our wrapper function (let us call it call_va) receives the name of the function to be called, a string describing the types of the arguments and results, then the list of arguments, and finally a list of pointers to variables to store the results; it handles all the details of the API. With this function, we could write our previous example simply as
+
+    call_va("f", "dd>d", x, y, &z);
+
+where the string "dd>d" means "two arguments of type double, one result of type double". This descriptor can use the letters `d´ for double, `i´ for integer, and `s´ for strings; a `>´ separates arguments from the results. If the function has no results, the `>´ is optional.
+
+    #include <stdarg.h>
+    
+    void call_va (const char *func, const char *sig, ...) {
+      va_list vl;
+      int narg, nres;  /* number of arguments and results */
+    
+      va_start(vl, sig);
+      lua_getglobal(L, func);  /* get function */
+    
+      /* push arguments */
+      narg = 0;
+      while (*sig) {  /* push arguments */
+        switch (*sig++) {
+    
+          case 'd':  /* double argument */
+            lua_pushnumber(L, va_arg(vl, double));
+            break;
+    
+          case 'i':  /* int argument */
+            lua_pushnumber(L, va_arg(vl, int));
+            break;
+    
+          case 's':  /* string argument */
+            lua_pushstring(L, va_arg(vl, char *));
+            break;
+    
+          case '>':
+            goto endwhile;
+    
+          default:
+            error(L, "invalid option (%c)", *(sig - 1));
+        }
+        narg++;
+        luaL_checkstack(L, 1, "too many arguments");
+      } endwhile:
+    
+      /* do the call */
+      nres = strlen(sig);  /* number of expected results */
+      if (lua_pcall(L, narg, nres, 0) != 0)  /* do the call */
+        error(L, "error running function `%s': %s",
+                 func, lua_tostring(L, -1));
+    
+      /* retrieve results */
+      nres = -nres;  /* stack index of first result */
+      while (*sig) {  /* get results */
+        switch (*sig++) {
+    
+          case 'd':  /* double result */
+            if (!lua_isnumber(L, nres))
+              error(L, "wrong result type");
+            *va_arg(vl, double *) = lua_tonumber(L, nres);
+            break;
+    
+          case 'i':  /* int result */
+            if (!lua_isnumber(L, nres))
+              error(L, "wrong result type");
+            *va_arg(vl, int *) = (int)lua_tonumber(L, nres);
+            break;
+    
+          case 's':  /* string result */
+            if (!lua_isstring(L, nres))
+              error(L, "wrong result type");
+            *va_arg(vl, const char **) = lua_tostring(L, nres);
+            break;
+    
+          default:
+            error(L, "invalid option (%c)", *(sig - 1));
+        }
+        nres++;
+      }
+      va_end(vl);
+    }
+
+Despite its generality, this function follows the same steps of our previous example: It pushes the function, pushes the arguments, does the call, and gets the results. Most of its code is straightforward, but there are some subtleties. First, it does not need to check whether func is a function; lua_pcall will trigger any occasional error. Second, because it pushes an arbitrary number of arguments, it must check the stack space. Third, because the function may return strings, call_va cannot pop the results from the stack. It is up to the caller to pop them, after it finishes using occasional string results (or after copying them to other buffers).
+
+# 26 – Calling C from Lua
+
+One of the basic means for extending Lua is for the application to register new C functions into Lua.
+
+When we say that Lua can call C functions, this does not mean that Lua can call any C function. (There are packages that allow Lua to call any C function, but they are neither portable nor robust.) As we saw previously, when C calls a Lua function, it must follow a simple protocol to pass the arguments and to get the results. Similarly, for a C function to be called from Lua, it must follow a protocol to get its arguments and to return its results. Moreover, for a C function to be called from Lua, we must register it, that is, we must give its address to Lua in an appropriate way.
+
+When Lua calls a C function, it uses the same kind of stack that C uses to call Lua. The C function gets its arguments from the stack and pushes the results on the stack. To distinguish the results from other values on the stack, the function returns (in C) the number of results it is leaving on the stack. An important concept here is that the stack is not a global structure; each function has its own private local stack. When Lua calls a C function, the first argument will always be at index 1 of this local stack. Even when a C function calls Lua code that calls the same (or another) C function again, each of these invocations sees only its own private stack, with its first argument at index 1.
+
+## 26.1 – C Functions
+
+As a first example, let us see how to implement a simplified version of a function that returns the sine of a given number (a more professional implementation should check whether its argument is a number):
+
+    static int l_sin (lua_State *L) {
+      double d = lua_tonumber(L, 1);  /* get argument */
+      lua_pushnumber(L, sin(d));  /* push result */
+      return 1;  /* number of results */
+    }
+
+Any function registered with Lua must have this same prototype, defined as lua_CFunction in lua.h:
+    typedef int (*lua_CFunction) (lua_State *L);
+From the point of view of C, a C function gets as its single argument the Lua state and returns (in C) an integer with the number of values it is returning (in Lua). Therefore, the function does not need to clear the stack before pushing its results. After it returns, Lua automatically removes whatever is in the stack below the results.
+Before we can use this function from Lua, we must register it. We do this magic with lua_pushcfunction: It gets a pointer to a C function and creates a value of type "function" to represent this function inside Lua. A quick-and-dirty way to test l_sin is to put its code directly into the file lua.c and add the following lines right after the call to lua_open:
+
+    lua_pushcfunction(l, l_sin);
+    lua_setglobal(l, "mysin");
+
+The first line pushes a value of type function. The second line assigns it to the global variable mysin. After these modifications, you rebuild your Lua executable; then you can use the new function mysin in your Lua programs. In the next section, we will discuss better ways to link new C functions with Lua.
+For a more professional sine function, we must check the type of its argument. Here, the auxiliary library helps us. The luaL_checknumber function checks whether a given argument is a number: In case of errors, it throws an informative error message; otherwise, it returns the number. The modification in our function is minimal:
+
+    static int l_sin (lua_State *L) {
+      double d = luaL_checknumber(L, 1);
+      lua_pushnumber(L, sin(d));
+      return 1;  /* number of results */
+    }
+
+With the above definition, if you call mysin('a'), you get the message
+
+    bad argument #1 to `mysin' (number expected, got string)
+
+Notice how luaL_checknumber automatically fills the message with the argument number (1), the function name ("mysin"), the expected parameter type ("number"), and the actual parameter type ("string").
+As a more complex example, let us write a function that returns the contents of a given directory. Lua does not provide this function in its standard libraries, because ANSI C does not have functions for this job. Here, we will assume that we have a POSIX compliant system. Our function, dir, gets as argument a string with the directory path and returns an array with the directory entries. For instance, a call dir("/home/lua") may return the table {".", "..", "src", "bin", "lib"}. In case of errors, the function returns nil plus a string with the error message.
+
+    #include <dirent.h>
+    #include <errno.h>
+    
+    static int l_dir (lua_State *L) {
+      DIR *dir;
+      struct dirent *entry;
+      int i;
+      const char *path = luaL_checkstring(L, 1);
+    
+      /* open directory */
+      dir = opendir(path);
+      if (dir == NULL) {  /* error opening the directory? */
+        lua_pushnil(L);  /* return nil and ... */
+        lua_pushstring(L, strerror(errno));  /* error message */
+        return 2;  /* number of results */
+      }
+    
+      /* create result table */
+      lua_newtable(L);
+      i = 1;
+      while ((entry = readdir(dir)) != NULL) {
+        lua_pushnumber(L, i++);  /* push key */
+        lua_pushstring(L, entry->d_name);  /* push value */
+        lua_settable(L, -3);
+      }
+    
+      closedir(dir);
+      return 1;  /* table is already on top */
+    }
+
+The luaL_checkstring function, from the auxiliary library, is the equivalent of luaL_checknumber for strings.
+
+(In extreme conditions, that implementation of l_dir may cause a small memory leak. Three of the Lua functions it calls can fail due to insufficient memory: lua_newtable, lua_pushstring, and lua_settable. If any of these calls fails, it will raise an error and interrupt l_dir, which therefore will not call closedir. As we discussed earlier, on most programs this is not a big problem: If the program runs out of memory, the best it can do is to shut down anyway. Nevertheless, in [Chapter 29](https://www.lua.org/pil/29.html#__gc) we will see an alternative implementation for a directory function that avoids this problem.)
+
+## 26.2 – C Libraries
+
+A Lua library is a chunk that defines several Lua functions and stores them in appropriate places, typically as entries in a table. A C library for Lua mimics this behavior. Besides the definition of its C functions, it must also define a special function that corresponds to the main chunk of a Lua library. Once called, this function registers all C functions of the library and stores them in appropriate places. Like a Lua main chunk, it also initializes anything else that needs initialization in the library.
+
+Lua "sees" C functions through this registration process. Once a C function is represented and stored in Lua, a Lua program calls it through direct reference to its address (which is what we give to Lua when we register a function). In other words, Lua does not depend on a function name, package location, or visibility rules to call a function, once it is registered. Typically, a C library has one single public (extern) function, which is the function that opens the library. All other functions may be private, declared as static in C.
+
+When you extend Lua with C functions, it is a good idea to design your code as a C library, even when you want to register only one C function: Sooner or later (usually sooner) you will need other functions. As usual, the auxiliary library offers a helper function for this job. The luaL_openlib function receives a list of C functions and their respective names and registers all of them inside a table with the library name. As an example, suppose we want to create a library with the l_dir function that we defined earlier. First, we must define the library functions:
+
+    static int l_dir (lua_State *L) {
+       ...  /* as before */
+    }
+
+Next, we declare an array with all functions and their respective names. This array has elements of type luaL_reg, which is a structure with two fields: a string and a function pointer.
+
+    static const struct luaL_reg mylib [] = {
+      {"dir", l_dir},
+      {NULL, NULL}  /* sentinel */
+    };
+
+In our example, there is only one function (l_dir) to declare. Notice that the last pair in the array must be {NULL, NULL}, to signal its end. Finally, we declare a main function, using luaL_openlib:
+
+    int luaopen_mylib (lua_State *L) {
+      luaL_openlib(L, "mylib", mylib, 0);
+      return 1;
+    }
+
+The second argument to luaL_openlib is the library name. This function creates (or reuses) a table with the given name, and fills it with the pairs name-function specified by the array mylib. The luaL_openlib function also allows us to register common upvalues for all functions in a library. For now, we are not using upvalues, so the last argument in the call is zero. When it returns, luaL_openlib leaves on the stack the table wherein it opened the library. The luaopen_mylib function returns 1 to return this value to Lua. (As with Lua libraries, this return is optional, because the library is already assigned to a global variable. Again, like in Lua libraries, it costs nothing, and may be useful occasionally.)
+After finishing the library, we must link it to the interpreter. The most convenient way to do it is with the dynamic linking facility, if your Lua interpreter supports this facility. (Remember the discussion about dynamic linking in [Section 8.2](https://www.lua.org/pil/8.2.html#C-packages).) In this case, you must create a dynamic library with your code (a .dll file in Windows, a .so file in Linux). After that, you can load your library directly from within Lua, with loadlib. The call
+
+    mylib = loadlib("fullname-of-your-library", "luaopen_mylib")
+
+transforms the luaopen_mylib function into a C function inside Lua and assigns this function to mylib. (That explains why luaopen_mylib must have the same prototype as any other C function.) Next, the call mylib() runs luaopen_mylib, opening the library.
+If your interpreter does not support dynamic linking, then you have to recompile Lua with your new library. Besides that, you need some way to tell the stand-alone interpreter that it should open this library when it opens a new state. Some macros facilitate this task. First, you must create a header file (let us call it mylib.h) with the following content:
+
+    int luaopen_mylib (lua_State *L);
+    
+    #define LUA_EXTRALIBS { "mylib", luaopen_mylib },
+
+The first line declares the open function. The next line defines the macro LUA_EXTRALIBS as a new entry in the array of functions that the interpreter calls when it creates a new state. (This array has type struct luaL_reg[], so we need to put a name there.)
+To include this header file in the interpreter, you can define the macro LUA_USERCONFIG in your compiler options. For a command-line compiler, you typically must add an option like
+
+    -DLUA_USERCONFIG=\"mylib.h\"
+
+(The backslashes protect the quotes from the shell; those quotes are necessary in C when we specify an include file name.) In an integrated development environment, you must add something similar in the project settings. Then, when you re-compile lua.c, it includes mylib.h, and therefore uses the new definition of LUA_EXTRALIBS in the list of libraries to open.
+
+# 27 – Techniques for Writing C Functions
+
+Both the official API and the auxiliary library provide several mechanisms to help writing C functions. In this chapter, we cover special mechanisms for array manipulation, for string manipulation, and for storing Lua values in C.
+
+## 27.1 – Array Manipulation
+
+"Array", in Lua, is just a name for a table used in a specific way. We can manipulate arrays using the same functions we use to manipulate tables, namely lua_settable and lua_gettable. However, contrary to the general philosophy of Lua, economy and simplicity, the API provides special functions for array manipulation. The reason for that is performance: Frequently we have an array access operation inside the inner loop of an algorithm (e.g., sorting), so that any performance gain in this operation can have a big impact on the overall performance of the function.
+
+The functions that the API provides for array manipulation are
+
+    void lua_rawgeti (lua_State *L, int index, int key);
+    void lua_rawseti (lua_State *L, int index, int key);
+
+The description of lua_rawgeti and lua_rawseti is a little confusing, as it involves two indices: index refers to where the table is in the stack; key refers to where the element is in the table. The call lua_rawgeti(L, t, key) is equivalent to the sequence
+
+    lua_pushnumber(L, key);
+    lua_rawget(L, t);
+
+when t is positive (otherwise, you must compensate for the new item in the stack). The call lua_rawseti(L, t, key) (again for t positive) is equivalent to
+
+    lua_pushnumber(L, key);
+    lua_insert(L, -2);  /* put `key' below previous value */
+    lua_rawset(L, t);
+
+Note that both functions use raw operations. They are faster and, anyway, tables used as arrays seldom use metamethods.
+As a concrete example of the use of these functions, we could rewrite the loop body from our previous l_dir function from
+
+        lua_pushnumber(L, i++);  /* key */
+        lua_pushstring(L, entry->d_name);  /* value */
+        lua_settable(L, -3);
+to
+        lua_pushstring(L, entry->d_name);  /* value */
+        lua_rawseti(L, -2, i++);  /* set table at key `i' */
+
+As a more complete example, the following code implements the map function: It applies a given function to all elements of an array, replacing each element by the result of the call.
+
+    int l_map (lua_State *L) {
+      int i, n;
+    
+      /* 1st argument must be a table (t) */
+      luaL_checktype(L, 1, LUA_TTABLE);
+    
+      /* 2nd argument must be a function (f) */
+      luaL_checktype(L, 2, LUA_TFUNCTION);
+    
+      n = luaL_getn(L, 1);  /* get size of table */
+    
+      for (i=1; i<=n; i++) {
+        lua_pushvalue(L, 2);   /* push f */
+        lua_rawgeti(L, 1, i);  /* push t[i] */
+        lua_call(L, 1, 1);     /* call f(t[i]) */
+        lua_rawseti(L, 1, i);  /* t[i] = result */
+      }
+    
+      return 0;  /* no results */
+    }
+
+This example introduces three new functions. The luaL_checktype function (from lauxlib.h) ensures that a given argument has a given type; otherwise, it raises an error. The luaL_getn function gets the size of the array at the given index (table.getn calls luaL_getn to do its job). The lua_call function does an unprotected call. It is similar to lua_pcall, but in case of errors it throws the error, instead of returning an error code. When you are writing the main code in an application, you should not use lua_call, because you want to catch any errors. When you are writing functions, however, it is usually a good idea to use lua_call; if there is an error, just leave it to someone that cares about it.
+
