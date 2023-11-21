@@ -1628,3 +1628,1415 @@ The iterator function does the real work:
 
 Whenever it is possible, you should try to write stateless iterators, those that keep all their state in the for variables. With them, you do not create new objects when you start a loop. If you cannot fit your iteration into that model, then you should try closures. Besides being more elegant, typically a closure is more efficient than an iterator using tables: First, it is cheaper to create a closure than a table; second, access to upvalues is faster than access to table fields. Later we will see yet another way to write iterators, with coroutines. This is the most powerful solution, but a little more expensive.
 
+# 8 – Compilation, Execution, and Errors
+
+Although we refer to Lua as an interpreted language, Lua always precompiles source code to an intermediate form before running it. (This is not a big deal: Most interpreted languages do the same.) The presence of a compilation phase may sound out of place in an interpreted language like Lua. However, the distinguishing feature of interpreted languages is not that they are not compiled, but that any compiler is part of the language runtime and that, therefore, it is possible (and easy) to execute code generated on the fly. We may say that the presence of a function like dofile is what allows Lua to be called an interpreted language.
+
+Previously, we introduced dofile as a kind of primitive operation to run chunks of Lua code. The dofile function is actually an auxiliary function; loadfile does the hard work. Like dofile, loadfile also loads a Lua chunk from a file, but it does not run the chunk. Instead, it only compiles the chunk and returns the compiled chunk as a function. Moreover, unlike dofile, loadfile does not raise errors, but instead returns error codes, so that we can handle the error. We could define dofile as follows:
+
+    function dofile (filename)
+      local f = assert(loadfile(filename))
+      return f()
+    end
+
+Note the use of assert to raise an error if loadfile fails.
+For simple tasks, dofile is handy, as it does the whole job in one call. However, loadfile is more flexible. In case of errors, loadfile returns nil plus the error message, which allows us to handle the error in customized ways. Moreover, if we need to run a file several times, we can call loadfile once and call its result several times. This is much cheaper than several calls to dofile, because the program compiles the file only once.
+
+The loadstring function is similar to loadfile, except that it reads its chunk from a string, not from a file. For instance, after the code
+
+    f = loadstring("i = i + 1")
+
+f will be a function that, when invoked, executes i = i + 1:
+    
+i = 0
+    f(); print(i)   --> 1
+    f(); print(i)   --> 2
+
+The loadstring function is powerful; it must be used with care. It is also an expensive function (when compared to its alternatives) and may result in incomprehensible code. Before you use it, make sure that there is no simpler way to solve the problem at hand.
+Lua treats any independent chunk as the body of an anonymous function. For instance, for the chunk "a = 1", loadstring returns the equivalent of
+
+    function () a = 1 end
+
+Like any other function, chunks can declare local variables and return values:
+   
+ f = loadstring("local a = 10; return a + 20")
+    print(f())          --> 30
+
+Both loadstring and loadfile never raise errors. In case of any kind of error, both functions return nil plus an error message:
+
+    print(loadstring("i i"))
+      --> nil     [string "i i"]:1: `=' expected near `i'
+
+Moreover, both functions never have any kind of side effect. They only compile the chunk to an internal representation and return the result, as an anonymous function. A common mistake is to assume that loadfile (or loadstring) defines functions. In Lua, function definitions are assignments; as such, they are made at runtime, not at compile time. For instance, suppose we have a file foo.lua like this:
+  
+  -- file `foo.lua'
+    function foo (x)
+      print(x)
+    end
+We then run the command
+    f = loadfile("foo.lua")
+
+After this command, foo is compiled, but it is not defined yet. To define it, you must run the chunk:
+
+    f()           -- defines `foo'
+    foo("ok")     --> ok
+
+If you want to do a quick-and-dirty dostring (i.e., to load and run a chunk) you may call the result from loadstring directly:
+
+    loadstring(s)()
+
+However, if there is any syntax error, loadstring will return nil and the final error message will be an "attempt to call a nil value". For clearer error messages, use assert:
+
+
+    assert(loadstring(s))()
+
+Usually, it does not make sense to use loadstring on a literal string. For instance, the code
+
+    f = loadstring("i = i + 1")
+is roughly equivalent to
+    f = function () i = i + 1 end
+
+but the second code is much faster, because it is compiled only once, when the chunk is compiled. In the first code, each call to loadstring involves a new compilation. However, the two codes are not completely equivalent, because loadstring does not compile with lexical scoping. To see the difference, let us change the previous examples a little:
+
+    local i = 0
+    f = loadstring("i = i + 1")
+    g = function () i = i + 1 end
+
+The g function manipulates the local i, as expected, but f manipulates a global i, because loadstring always compiles its strings in a global environment.
+The most typical use of loadstring is to run external code, that is, pieces of code that come from outside your program. For instance, you may want to plot a function defined by the user; the user enters the function code and then you use loadstring to evaluate it. Note that loadstring expects a chunk, that is, statements. If you want to evaluate an expression, you must prefix it with return, so that you get a statement that returns the value of the given expression. See the example:
+
+    print "enter your expression:"
+    local l = io.read()
+    local func = assert(loadstring("return " .. l))
+    print("the value of your expression is " .. func())
+
+The function returned by loadstring is a regular function, so you can call it several times:
+
+    print "enter function to be plotted (with variable `x'):"
+    local l = io.read()
+    local f = assert(loadstring("return " .. l))
+    for i=1,20 do
+      x = i   -- global `x' (to be visible from the chunk)
+      print(string.rep("*", f()))
+    end
+
+In a production-quality program that needs to run external code, you should handle any errors reported by loadstring. Moreover, if the code cannot be trusted, you may want to run the new chunk in a protected environment, to avoid unpleasant side effects when running the code.
+
+## 8.1 – The require Function
+
+Lua offers a higher-level function to load and run libraries, called require. Roughly, require does the same job as dofile, but with two important differences. First, require searches for the file in a path; second, require controls whether a file has already been run to avoid duplicating the work. Because of these features, require is the preferred function in Lua for loading libraries.
+
+The path used by require is a little different from typical paths. Most programs use paths as a list of directories wherein to search for a given file. However, ANSI C (the abstract platform where Lua runs) does not have the concept of directories. Therefore, the path used by require is a list of patterns, each of them specifying an alternative way to transform a virtual file name (the argument to require) into a real file name. More specifically, each component in the path is a file name containing optional interrogation marks. For each component, require replaces each `?´ by the virtual file name and checks whether there is a file with that name; if not, it goes to the next component. The components in a path are separated by semicolons (a character seldom used for file names in most operating systems). For instance, if the path is
+
+    ?;?.lua;c:\windows\?;/usr/local/lua/?/?.lua
+
+then the call require"lili" will try to open the following files:
+
+    lili
+    lili.lua
+    c:\windows\lili
+    /usr/local/lua/lili/lili.lua
+
+The only things that require fixes is the semicolon (as the component separator) and the interrogation mark; everything else (such as directory separators or file extensions) is defined in the path.
+To determine its path, require first checks the global variable LUA_PATH. If the value of LUA_PATH is a string, that string is the path. Otherwise, require checks the environment variable LUA_PATH. Finally, if both checks fail, require uses a fixed path (typically "?;?.lua", although it is easy to change that when you compile Lua).
+
+The other main job of require is to avoid loading the same file twice. For that purpose, it keeps a table with the names of all loaded files. If a required file is already in the table, require simply returns. The table keeps the virtual names of the loaded files, not their real names. Therefore, if you load the same file with two different virtual names, it will be loaded twice. For instance, the command require"foo" followed by require"foo.lua", with a path like "?;?.lua", will load the file foo.lua twice. You can access this control table through the global variable _LOADED. Using this table, you can check which files have been loaded; you can also fool require into running a file twice. For instance, after a successful require"foo", _LOADED["foo"] will not be nil. If you then assign nil to _LOADED["foo"], a subsequent require"foo" will run the file again.
+
+A component does not need to have interrogation marks; it can be a fixed file name, such as the last component in the following path:
+
+    ?;?.lua;/usr/local/default.lua
+
+In this case, whenever require cannot find another option, it will run this fixed file. (Of course, it only makes sense to have a fixed component as the last component in a path.) Before require runs a chunk, it defines a global variable _REQUIREDNAME containing the virtual name of the file being required. We can use these facilities to extend the functionality of require. In an extreme example, we may set the path to something like "/usr/local/lua/newrequire.lua", so that every call to require runs newrequire.lua, which can then use the value of _REQUIREDNAME to actually load the required file.
+
+
+## 8.2 – C Packages
+
+Because it is easy to interface Lua with C, it is also easy to write packages for Lua in C. Unlike packages written in Lua, however, C packages need to be loaded and linked with an application before use. In most popular systems, the easiest way to do that is with a dynamic linking facility. However, this facility is not part of the ANSI C specification; that is, there is no portable way to implement it.
+
+Usually, Lua does not include any facility that cannot be implemented in ANSI C. However, dynamic linking is different. We can view it as the mother of all other facilities: Once we have it, we can dynamically load any other facility that is not in Lua. Therefore, in this particular case, Lua breaks its compatibility rules and implements a dynamic linking facility for several platforms, using conditional code. The standard implementation offers this support for Windows (DLL), Linux, FreeBSD, Solaris, and some other Unix implementations. It should not be difficult to extend this facility to other platforms; check your distribution. (To check it, run print(loadlib()) from the Lua prompt and see the result. If it complains about bad arguments, then you have dynamic linking facility. Otherwise, the error message indicates that this facility is not supported or not installed.)
+
+Lua provides all the functionality of dynamic linking in a single function, called loadlib. Its has two string arguments: the complete path of the library and the name of an initialization function. So, a typical call to it looks like the next fragment:
+
+    local path = "/usr/local/lua/lib/libluasocket.so"
+    local f = loadlib(path, "luaopen_socket")
+
+The loadlib function loads the given library and links Lua to it. However, it does not open the library (that is, it does not call the initialization function); instead, it returns the initialization function as a Lua function, so that we can call it directly from Lua. If there is any error loading the library or finding the initialization function, loadlib returns nil plus an error message. We can improve our previous fragment so that it checks for errors and calls the initialization function:
+
+    local path = "/usr/local/lua/lib/libluasocket.so"
+    -- or path = "C:\\windows\\luasocket.dll"
+    local f = assert(loadlib(path, "luaopen_socket"))
+    f()  -- actually open the library
+
+Typically, we could expect a library distribution to include a stub file similar to that previous code fragment. Then, to install the library, we put the actual binary shared library anywhere, edit the stub to reflect the real path, and then add the stub file in a directory in our LUA_PATH. With this setting, we can use the regular require function to open the C library.
+
+
+## 8.3 – Errors
+
+Errare humanum est. Therefore, we must handle errors the best way we can. Because Lua is an extension language, frequently embedded in an application, it cannot simply crash or exit when an error happens. Instead, whenever an error occurs, Lua ends the current chunk and returns to the application.
+
+Any unexpected condition that Lua encounters raises an error. Errors occur when you (that is, your program) try to add values that are not numbers, to call values that are not functions, to index values that are not tables, and so on. (You can modify this behavior using metatables, as we will see later.) You can also explicitly raise an error calling the error function; its argument is the error message. Usually, that function is the appropriate way to handle errors in your code:
+
+    print "enter a number:"
+    n = io.read("*number")
+    if not n then error("invalid input") end
+
+Such combination of if not ... then error end is so common that Lua has a built-in function just for that job, called assert:
+    
+print "enter a number:"
+    n = assert(io.read("*number"), "invalid input")
+
+The assert function checks whether its first argument is not false and simply returns that argument; if the argument is false (that is, false or nil), assert raises an error. Its second argument, the message, is optional, so that if you do not want to say anything in the error message, you do not have to. Beware, however, that assert is a regular function. As such, Lua always evaluates its arguments before calling the function. Therefore, if you have something like
+    
+n = io.read()
+    assert(tonumber(n),
+           "invalid input: " .. n .. " is not a number")
+
+Lua will always do the concatenation, even when n is a number. It may be wiser to use an explicit test in such cases.
+When a function finds an unexpected situation (an exception), it can assume two basic behaviors: It can return an error code (typically nil) or it can raise an error, calling the error function. There are no fixed rules for choosing between those two options, but we can provide a general guideline: An exception that is easily avoided should raise an error; otherwise, it should return an error code.
+
+For instance, let us consider the sin function. How should it behave when called on a table? Suppose it returns an error code. If we need to check for errors, we would have to write something like
+
+    local res = math.sin(x)
+    if not res then     -- error
+      ...
+
+However, we could as easily check this exception before calling the function:
+    
+if not tonumber(x) then     -- error: x is not a number
+      ...
+
+Usually, however, we check neither the argument nor the result of a call to sin; if the argument is not a number, it means probably something wrong in our program. In such situations, to stop the computation and to issue an error message is the simplest and most practical way to handle the exception.
+On the other hand, let us consider the io.open function, which opens a file. How should it behave when called to read a file that does not exist? In this case, there is no simple way to check for the exception before calling the function. In many systems, the only way of knowing whether a file exists is to try to open it. Therefore, if io.open cannot open a file because of an external reason (such as "file does not exist" or "permission denied"), it returns nil, plus a string with the error message. In this way, you have a chance to handle the situation in an appropriate way, for instance by asking the user for another file name:
+
+    local file, msg
+    repeat
+      print "enter a file name:"
+      local name = io.read()
+      if not name then return end   -- no input
+      file, msg = io.open(name, "r")
+      if not file then print(msg) end
+    until file
+
+If you do not want to handle such situations, but still want to play safe, you simply use assert to guard the operation:
+    
+file = assert(io.open(name, "r"))
+
+This is a typical Lua idiom: If io.open fails, assert will raise an error.
+    
+file = assert(io.open("no-file", "r"))
+
+      --> stdin:1: no-file: No such file or directory
+
+Notice how the error message, which is the second result from io.open, goes as the second argument to assert.
+
+
+## 8.4 – Error Handling and Exceptions
+
+For many applications, you do not need to do any error handling in Lua. Usually, the application program does this handling. All Lua activities start from a call by the application, usually asking Lua to run a chunk. If there is any error, this call returns an error code and the application can take appropriate actions. In the case of the stand-alone interpreter, its main loop just prints the error message and continues showing the prompt and running the commands.
+
+If you need to handle errors in Lua, you should use the pcall function (protected call) to encapsulate your code.
+
+Suppose you want to run a piece of Lua code and to catch any error raised while running that code. Your first step is to encapsulate that piece of code in a function; let us call it foo:
+
+    function foo ()
+        ...
+      if unexpected_condition then error() end
+        ...
+      print(a[i])    -- potential error: `a' may not be a table
+        ...
+    end
+
+Then, you call foo with pcall:
+   
+ if pcall(foo) then
+      -- no errors while running `foo'
+      ...
+    else
+      -- `foo' raised an error: take appropriate actions
+      ...
+    end
+
+Of course, you can call pcall with an anonymous function:
+   
+ if pcall(function () ... end) then ...
+    else ...
+
+The pcall function calls its first argument in protected mode, so that it catches any errors while the function is running. If there are no errors, pcall returns true, plus any values returned by the call. Otherwise, it returns false, plus the error message.
+
+Despite its name, the error message does not have to be a string. Any Lua value that you pass to error will be returned by pcall:
+
+    local status, err = pcall(function () error({code=121}) end)
+    print(err.code)  -->  121
+
+These mechanisms provide all we need to do exception handling in Lua. We throw an exception with error and catch it with pcall. The error message identifies the kind or error.
+
+## 8.5 – Error Messages and Tracebacks
+
+Although you can use a value of any type as an error message, usually error messages are strings describing what went wrong. When there is an internal error (such as an attempt to index a non-table value), Lua generates the error message; otherwise, the error message is the value passed to the error function. In any case, Lua tries to add some information about the location where the error happened:
+
+    local status, err = pcall(function () a = 'a'+1 end)
+    print(err)
+     --> stdin:1: attempt to perform arithmetic on a string value
+    
+    local status, err = pcall(function () error("my error") end)
+    print(err)
+     --> stdin:1: my error
+
+The location information gives the file name (stdin, in the example) plus the line number (1, in the example).
+The error function has an additional second parameter, which gives the level where it should report the error; with it, you can blame someone else for the error. For instance, suppose you write a function and its first task is to check whether it was called correctly:
+
+    function foo (str)
+      if type(str) ~= "string" then
+        error("string expected")
+      end
+      ...
+    end
+
+Then, someone calls your function with a wrong argument:
+
+    foo({x=1})
+
+Lua points its finger to your function---after all, it was foo that called error---and not to the real culprit, the caller. To correct that, you inform error that the error you are reporting occurred on level 2 in the calling hierarchy (level 1 is your own function):
+
+    function foo (str)
+      if type(str) ~= "string" then
+        error("string expected", 2)
+      end
+      ...
+    end
+
+Frequently, when an error happens, we want more debug information than only the location where the error occurred. At least, we want a traceback, showing the complete stack of calls leading to the error. When pcall returns its error message, it destroys part of the stack (the part that went from it to the error point). Consequently, if we want a traceback, we must build it before pcall returns. To do that, Lua provides the xpcall function. Besides the function to be called, it receives a second argument, an error handler function. In case of errors, Lua calls that error handler before the stack unwinds, so that it can use the debug library to gather any extra information it wants about the error. Two common error handlers are debug.debug, which gives you a Lua prompt so that you can inspect by yourself what was going on when the error happened (later we will see more about that, when we discuss the debug library); and debug.traceback, which builds an extended error message with a traceback. The latter is the function that the stand-alone interpreter uses to build its error messages. You also can call debug.traceback at any moment to get a traceback of the current execution:
+
+    print(debug.traceback())
+
+
+# 9 – Coroutines
+
+A coroutine is similar to a thread (in the sense of multithreading): a line of execution, with its own stack, its own local variables, and its own instruction pointer; but sharing global variables and mostly anything else with other coroutines. The main difference between threads and coroutines is that, conceptually (or literally, in a multiprocessor machine), a program with threads runs several threads concurrently. Coroutines, on the other hand, are collaborative: A program with coroutines is, at any given time, running only one of its coroutines and this running coroutine only suspends its execution when it explicitly requests to be suspended.
+
+Coroutine is a powerful concept. As such, several of its main uses are complex. Do not worry if you do not understand some of the examples in this chapter on your first reading. You can read the rest of the book and come back here later. But please come back. It will be time well spent.
+
+## 9.1 – Coroutine Basics
+Lua offers all its coroutine functions packed in the coroutine table. The create function creates new coroutines. It has a single argument, a function with the code that the coroutine will run. It returns a value of type thread, which represents the new coroutine. Quite often, the argument to create is an anonymous function, like here:
+
+    co = coroutine.create(function ()
+           print("hi")
+         end)
+    
+    print(co)   --> thread: 0x8071d98
+
+A coroutine can be in one of three different states: suspended, running, and dead. When we create a coroutine, it starts in the suspended state. That means that a coroutine does not run its body automatically when we create it. We can check the state of a coroutine with the status function:
+
+    print(coroutine.status(co))   --> suspended
+
+The function coroutine.resume (re)starts the execution of a coroutine, changing its state from suspended to running:
+   
+ coroutine.resume(co)   --> hi
+
+In this example, the coroutine body simply prints "hi" and terminates, leaving the coroutine in the dead state, from which it cannot return:
+
+    print(coroutine.status(co))   --> dead
+
+Until now, coroutines look like nothing more than a complicated way to call functions. The real power of coroutines stems from the yield function, which allows a running coroutine to suspend its execution so that it can be resumed later. Let us see a simple example:
+
+    co = coroutine.create(function ()
+           for i=1,10 do
+             print("co", i)
+             coroutine.yield()
+           end
+         end)
+
+Now, when we resume this coroutine, it starts its execution and runs until the first yield:
+
+    coroutine.resume(co)    --> co   1
+
+If we check its status, we can see that the coroutine is suspended and therefore can be resumed again:
+    print(coroutine.status(co))   --> suspended
+From the coroutine's point of view, all activity that happens while it is suspended is happening inside its call to yield. When we resume the coroutine, this call to yield finally returns and the coroutine continues its execution until the next yield or until its end:
+
+    coroutine.resume(co)    --> co   2
+    coroutine.resume(co)    --> co   3
+    ...
+    coroutine.resume(co)    --> co   10
+    coroutine.resume(co)    -- prints nothing
+
+During the last call to resume, the coroutine body finished the loop and then returned, so the coroutine is dead now. If we try to resume it again, resume returns false plus an error message:
+    print(coroutine.resume(co))
+    --> false   cannot resume dead coroutine
+Note that resume runs in protected mode. Therefore, if there is any error inside a coroutine, Lua will not show the error message, but instead will return it to the resume call.
+A useful facility in Lua is that a pair resume-yield can exchange data between them. The first resume, which has no corresponding yield waiting for it, passes its extra arguments as arguments to the coroutine main function:
+
+    co = coroutine.create(function (a,b,c)
+           print("co", a,b,c)
+         end)
+
+    coroutine.resume(co, 1, 2, 3)    --> co  1  2  3
+A call to resume returns, after the true that signals no errors, any arguments passed to the corresponding yield:
+
+    co = coroutine.create(function (a,b)
+           coroutine.yield(a + b, a - b)
+         end)
+    print(coroutine.resume(co, 20, 10))  --> true  30  10
+
+Symmetrically, yield returns any extra arguments passed to the corresponding resume:
+
+    co = coroutine.create (function ()
+           print("co", coroutine.yield())
+         end)
+    coroutine.resume(co)
+    coroutine.resume(co, 4, 5)     --> co  4  5
+
+Finally, when a coroutine ends, any values returned by its main function go to the corresponding resume:
+
+    co = coroutine.create(function ()
+           return 6, 7
+         end)
+    print(coroutine.resume(co))   --> true  6  7
+
+We seldom use all these facilities in the same coroutine, but all of them have their uses.
+
+For those that already know something about coroutines, it is important to clarify some concepts before we go on. Lua offers what I call asymmetric coroutines. That means that it has a function to suspend the execution of a coroutine and a different function to resume a suspended coroutine. Some other languages offer symmetric coroutines, where there is only one function to transfer control from any coroutine to another.
+
+Some people call asymmetric coroutine semi-coroutines (because they are not symmetrical, they are not really co). However, other people use the same term semi-coroutine to denote a restricted implementation of coroutines, where a coroutine can only suspend its execution when it is not inside any auxiliary function, that is, when it has no pending calls in its control stack. In other words, only the main body of such semi-coroutines can yield. A generator in Python is an example of this meaning of semi-coroutines.
+
+Unlike the difference between symmetric and asymmetric coroutines, the difference between coroutines and generators (as presented in Python) is a deep one; generators are simply not powerful enough to implement several interesting constructions that we can write with true coroutines. Lua offers true, asymmetric coroutines. Those that prefer symmetric coroutines can implement them on top of the asymmetric facilities of Lua. It is an easy task. (Basically, each transfer does a yield followed by a resume.)
+
+## 9.2 – Pipes and Filters
+
+One of the most paradigmatic examples of coroutines is in the producer-consumer problem. Let us suppose that we have a function that continually produces values (e.g., reading them from a file) and another function that continually consumes these values (e.g., writing them to another file). Typically, these two functions look like this:
+
+    function producer ()
+      while true do
+        local x = io.read()     -- produce new value
+        send(x)                 -- send to consumer
+      end
+    end
+    
+    function consumer ()
+      while true do
+        local x = receive()        -- receive from producer
+        io.write(x, "\n")          -- consume new value
+      end
+    end
+
+(In that implementation, both the producer and the consumer run forever. It is an easy task to change them to stop when there is no more data to be handled.) The problem here is how to match send with receive. It is a typical case of a who-has-the-main-loop problem. Both the producer and the consumer are active, both have their own main loops, and both assume that the other is a callable service. For this particular example, it is easy to change the structure of one of the functions, unrolling its loop and making it a passive agent. However, this change of structure may be far from easy in other real scenarios.
+Coroutines provide an ideal tool to match producers and consumers, because a resume-yield pair turns upside-down the typical relationship between caller and callee. When a coroutine calls yield, it does not enter into a new function; instead, it returns a pending call (to resume). Similarly, a call to resume does not start a new function, but returns a call to yield. This property is exactly what we need to match a send with a receive in such a way that each one acts as if it were the master and the other the slave. So, receive resumes the producer so that it can produce a new value; and send yields the new value back to the consumer:
+
+    function receive ()
+      local status, value = coroutine.resume(producer)
+      return value
+    end
+    
+    function send (x)
+      coroutine.yield(x)
+    end
+
+Of course, the producer must now be a coroutine:
+
+    producer = coroutine.create(
+      function ()
+        while true do
+        local x = io.read()     -- produce new value
+          send(x)
+        end
+      end)
+
+In this design, the program starts calling the consumer. When the consumer needs an item, it resumes the producer, which runs until it has an item to give to the consumer, and then stops until the consumer restarts it again. Therefore, we have what we call a consumer-driven design.
+We can extend this design with filters, which are tasks that sit between the producer and the consumer doing some kind of transformation in the data. A filter is a consumer and a producer at the same time, so it resumes a producer to get new values and yields the transformed values to a consumer. As a trivial example, we can add to our previous code a filter that inserts a line number at the beginning of each line. The complete code would be like this:
+
+    function receive (prod)
+      local status, value = coroutine.resume(prod)
+      return value
+    end
+    
+    function send (x)
+      coroutine.yield(x)
+    end
+    
+    function producer ()
+      return coroutine.create(function ()
+        while true do
+          local x = io.read()     -- produce new value
+          send(x)
+        end
+      end)
+    end
+    
+    function filter (prod)
+      return coroutine.create(function ()
+        local line = 1
+        while true do
+          local x = receive(prod)   -- get new value
+          x = string.format("%5d %s", line, x)
+          send(x)      -- send it to consumer
+          line = line + 1
+        end
+      end)
+    end
+    
+    function consumer (prod)
+      while true do
+        local x = receive(prod)   -- get new value
+        io.write(x, "\n")          -- consume new value
+      end
+    end
+
+The final bit simply creates the components it needs, connects them, and starts the final consumer:
+   
+ p = producer()
+    f = filter(p)
+    consumer(f)
+Or better yet:
+    consumer(filter(producer()))
+
+If you thought about Unix pipes after reading the previous example, you are not alone. After all, coroutines are a kind of (non-preemptive) multithreading. While in pipes each task runs in a separate process, with coroutines each task runs in a separate coroutine. Pipes provide a buffer between the writer (producer) and the reader (consumer) so there is some freedom in their relative speeds. This is important in the context of pipes, because the cost of switching between processes is high. With coroutines, the cost of switching between tasks is much smaller (roughly the same cost of a function call), so the writer and the reader can go hand in hand.
+
+## 9.3 – Coroutines as Iterators
+
+We can see loop iterators as a quite specific example of the producer-consumer pattern. An iterator produces items to be consumed by the loop body. Therefore, it seems appropriate to use coroutines to write iterators. Actually, coroutines provide a powerful tool for this task. Again, the key feature is their ability to turn upside-down the relationship between caller and callee. With this feature, we can write iterators without worrying about how to keep state between successive calls to the iterator.
+
+To illustrate this kind of use, let us write an iterator to traverse all permutations of a given array. It is not an easy task to write directly such iterator, but it is not so difficult to write a recursive function that generates all those permutations. The idea is simple: Put each array element in the last position, in turn, and recursively generate all permutations of the remaining elements. The code is as follows:
+
+    function permgen (a, n)
+      if n == 0 then
+        printResult(a)
+      else
+        for i=1,n do
+    
+          -- put i-th element as the last one
+          a[n], a[i] = a[i], a[n]
+    
+          -- generate all permutations of the other elements
+          permgen(a, n - 1)
+    
+          -- restore i-th element
+          a[n], a[i] = a[i], a[n]
+    
+        end
+      end
+    end
+
+To see it working, we should define an appropriate printResult function and call permgen with proper arguments:
+
+    function printResult (a)
+      for i,v in ipairs(a) do
+        io.write(v, " ")
+      end
+      io.write("\n")
+    end
+    
+    permgen ({1,2,3,4}, 4)
+
+After we have the generator ready, it is an automatic task to convert it to an iterator. First, we change printResult to yield:
+
+    function permgen (a, n)
+      if n == 0 then
+        coroutine.yield(a)
+      else
+      ...
+
+Then, we define a factory that arranges for the generator to run inside a coroutine, and then create the iterator function. The iterator simply resumes the coroutine to produce the next permutation:
+
+    function perm (a)
+      local n = table.getn(a)
+      local co = coroutine.create(function () permgen(a, n) end)
+      return function ()   -- iterator
+        local code, res = coroutine.resume(co)
+        return res
+      end
+    end
+
+With that machinery in place, it is trivial to iterate over all permutations of an array with a for statement:
+
+    for p in perm{"a", "b", "c"} do
+      printResult(p)
+    end
+      --> b c a
+      --> c b a
+      --> c a b
+      --> a c b
+      --> b a c
+      --> a b c
+
+The perm function uses a common pattern in Lua, which packs a call to resume with its corresponding coroutine inside a function. This pattern is so common that Lua provides a special function for it: coroutine.wrap. Like create, wrap creates a new coroutine. Unlike create, wrap does not return the coroutine itself; instead, it returns a function that, when called, resumes the coroutine. Unlike the original resume, that function does not return an error code as its first result; instead, it raises the error in case of errors. Using wrap, we can write perm as follows:
+
+    function perm (a)
+      local n = table.getn(a)
+      return coroutine.wrap(function () permgen(a, n) end)
+    end
+
+Usually, coroutine.wrap is simpler to use than coroutine.create. It gives us exactly what we need from a coroutine: a function to resume it. However, it is also less flexible. There is no way to check the status of a coroutine created with wrap. Moreover, we cannot check for errors.
+
+## 9.4 – Non-Preemptive Multithreading
+
+As we saw earlier, coroutines are a kind of collaborative multithreading. Each coroutine is equivalent to a thread. A pair yield-resume switches control from one thread to another. However, unlike "real" multithreading, coroutines are non preemptive. While a coroutine is running, it cannot be stopped from the outside. It only suspends execution when it explicitly requests so (through a call to yield). For several applications this is not a problem, quite the opposite. Programming is much easier in the absence of preemption. You do not need to be paranoid about synchronization bugs, because all synchronization among threads is explicit in the program. You only have to ensure that a coroutine only yields when it is outside a critical region.
+
+However, with non-preemptive multithreading, whenever any thread calls a blocking operation, the whole program blocks until the operation completes. For most applications, this is an unacceptable behavior, which leads many programmers to disregard coroutines as a real alternative to conventional multithreading. As we will see here, that problem has an interesting (and obvious, with hindsight) solution.
+
+Let us assume a typical multithreading situation: We want to download several remote files through HTTP. Of course, to download several remote files, we must know how to download one remote file. In this example, we will use the LuaSocket library, developed by Diego Nehab. To download a file, we must open a connection to its site, send a request to the file, receive the file (in blocks), and close the connection. In Lua, we can write this task as follows. First, we load the LuaSocket library:
+
+    require "luasocket"
+
+Then, we define the host and the file we want to download. In this example, we will download the HTML 3.2 Reference Specification from the World Wide Web Consortium site:
+
+    host = "www.w3.org"
+    file = "/TR/REC-html32.html"
+
+Then, we open a TCP connection to port 80 (the standard port for HTTP connections) of that site:
+
+    c = assert(socket.connect(host, 80))
+
+The operation returns a connection object, which we use to send the file request:
+
+    c:send("GET " .. file .. " HTTP/1.0\r\n\r\n")
+
+The receive method always returns a string with what it read plus another string with the status of the operation. When the host closes the connection we break the receive loop.
+
+Finally, we close the connection:
+
+    c:close()
+
+Now that we know how to download one file, let us return to the problem of downloading several files. The trivial approach is to download one at a time. However, this sequential approach, where we only start reading a file after finishing the previous one, is too slow. When reading a remote file, a program spends most of its time waiting for data to arrive. More specifically, it spends most of its time blocked in the call to receive. So, the program could run much faster if it downloaded all files simultaneously. Then, while a connection has no data available, the program can read from another connection. Clearly, coroutines offer a convenient way to structure those simultaneous downloads. We create a new thread for each download task. When a thread has no data available, it yields control to a simple dispatcher, which invokes another thread.
+
+To rewrite the program with coroutines, let us first rewrite the previous download code as a function:
+
+    function download (host, file)
+      local c = assert(socket.connect(host, 80))
+      local count = 0    -- counts number of bytes read
+      c:send("GET " .. file .. " HTTP/1.0\r\n\r\n")
+      while true do
+        local s, status = receive(c)
+        count = count + string.len(s)
+        if status == "closed" then break end
+      end
+      c:close()
+      print(file, count)
+    end
+
+Because we are not interested in the remote file contents, this function only counts the file size, instead of writing the file to the standard output. (With several threads reading several files, the output would intermix all files.) In this new code, we use an auxiliary function (receive) to receive data from the connection. In the sequential approach, its code would be like this:
+
+    function receive (connection)
+      return connection:receive(2^10)
+    end
+
+For the concurrent implementation, this function must receive data without blocking. Instead, if there is not enough data available, it yields. The new code is like this:
+
+    function receive (connection)
+      connection:timeout(0)   -- do not block
+      local s, status = connection:receive(2^10)
+      if status == "timeout" then
+        coroutine.yield(connection)
+      end
+      return s, status
+    end
+
+The call to timeout(0) makes any operation over the connection a non-blocking operation. When the operation status is "timeout", it means that the operation returned without completion. In this case, the thread yields. The non-false argument passed to yield signals to the dispatcher that the thread is still performing its task. (Later we will see another version where the dispatcher needs the timed-out connection.) Notice that, even in case of a timeout, the connection returns what it read until the timeout, so receive always returns s to its caller.
+The next function ensures that each download runs in an individual thread:
+
+    threads = {}    -- list of all live threads
+    function get (host, file)
+      -- create coroutine
+      local co = coroutine.create(function ()
+        download(host, file)
+      end)
+      -- insert it in the list
+      table.insert(threads, co)
+    end
+
+The table threads keeps a list of all live threads, for the dispatcher.
+The dispatcher is simple. It is mainly a loop that goes through all threads, calling one by one. It must also remove from the list the threads that finish their tasks. It stops the loop when there are no more threads to run:
+
+    function dispatcher ()
+      while true do
+        local n = table.getn(threads)
+        if n == 0 then break end   -- no more threads to run
+        for i=1,n do
+          local status, res = coroutine.resume(threads[i])
+          if not res then    -- thread finished its task?
+            table.remove(threads, i)
+            break
+          end
+        end
+      end
+    end
+
+Finally, the main program creates the threads it needs and calls the dispatcher. For instance, to download four documents from the W3C site, the main program could be like this:
+
+    host = "www.w3.org"
+    
+    get(host, "/TR/html401/html40.txt")
+    get(host,"/TR/2002/REC-xhtml1-20020801/xhtml1.pdf")
+    get(host,"/TR/REC-html32.html")
+    get(host,
+        "/TR/2000/REC-DOM-Level-2-Core-20001113/DOM2-Core.txt")
+    
+    dispatcher()   -- main loop
+
+My machine takes six seconds to download those four files using coroutines. With the sequential implementation, it takes more than twice that time (15 seconds).
+Despite the speedup, this last implementation is far from optimal. Everything goes fine while at least one thread has something to read. However, when no thread has data to read, the dispatcher does a busy wait, going from thread to thread only to check that they still have no data. As a result, this coroutine implementation uses almost 30 times more CPU than the sequential solution.
+
+To avoid this behavior, we can use the select function from LuaSocket. It allows a program to block while waiting for a status change in a group of sockets. The changes in our implementation are small. We only have to change the dispatcher. The new version is like this:
+
+    function dispatcher ()
+      while true do
+        local n = table.getn(threads)
+        if n == 0 then break end   -- no more threads to run
+        local connections = {}
+        for i=1,n do
+          local status, res = coroutine.resume(threads[i])
+          if not res then    -- thread finished its task?
+            table.remove(threads, i)
+            break
+          else    -- timeout
+            table.insert(connections, res)
+          end
+        end
+        if table.getn(connections) == n then
+          socket.select(connections)
+        end
+      end
+    end
+
+Along the inner loop, this new dispatcher collects the timed-out connections in table connections. Remember that receive passes such connections to yield; thus resume returns them. When all connections time out, the dispatcher calls select to wait for any of those connections to change status. This final implementation runs as fast as the first implementation with coroutines. Moreover, as it does no busy waits, it uses just a little more CPU than the sequential implementation.
+
+
+# 10 – Complete Examples
+
+To end this introduction about the language, we show two complete programs that illustrate different facilities of Lua. The first example is a real program from the Lua site; it illustrates the use of Lua as a data description language. The second example is an implementation of the Markov chain algorithm, described by Kernighan & Pike in their book The Practice of Programming (Addison-Wesley, 1999).
+
+## 10.1 – Data Description
+
+The Lua site keeps a database containing a sample of projects around the world that use Lua. We represent each entry in the database by a constructor in an auto-documented way, as the following example shows:
+
+    entry{
+      title = "Tecgraf",
+      org = "Computer Graphics Technology Group, PUC-Rio",
+      url = "http://www.tecgraf.puc-rio.br/",
+      contact = "Waldemar Celes",
+      description = [[
+        TeCGraf is the result of a partnership between PUC-Rio,
+        the Pontifical Catholic University of Rio de Janeiro,
+        and <A HREF="http://www.petrobras.com.br/">PETROBRAS</A>,
+        the Brazilian Oil Company.
+        TeCGraf is Lua's birthplace,
+        and the language has been used there since 1993.
+        Currently, more than thirty programmers in TeCGraf use
+        Lua regularly; they have written more than two hundred
+        thousand lines of code, distributed among dozens of
+        final products.]]
+      }
+
+The interesting thing about this representation is that a file with a sequence of such entries is a Lua program, which does a sequence of calls to a function entry, using the tables as the call arguments.
+Our goal is to write a program that shows that data in HTML, so that it becomes the web page http://www.lua.org/uses.html. Because there are many projects, the final page first shows a list of all project titles, and then shows the details of each project. The result of the program is something like this:
+
+    `<HTML>`
+    `<HEAD><TITLE>Projects using Lua</TITLE></HEAD>`
+    `<BODY BGCOLOR="#FFFFFF">`
+    `Here are brief descriptions of some projects around the`
+    `world that use <A HREF="home.html">Lua</A>.`
+    `<BR>`
+    `<UL>`
+    `<LI><A HREF="#1">TeCGraf</A>`
+    `<LI> ...`
+    `</UL>`
+    
+    `<H3>`
+    `<A NAME="1" HREF="http://www.tecgraf.puc-rio.br/">TeCGraf</A>`
+    `<BR>`
+    `<SMALL><EM>Computer Graphics Technology Group,`
+               `PUC-Rio</EM></SMALL>`
+    `</H3>`
+    
+        `TeCGraf is the result of a partnership between`
+        `...`
+        `distributed among dozens of final products.<P>`
+    `Contact: Waldemar Celes`
+    
+    `<A NAME="2"></A><HR>`
+    `...`
+    
+    `</BODY></HTML>`
+
+To read the data, all the program has to do is to give a proper definition for entry, and then run the data file as a program (with dofile). Note that we have to traverse all the entries twice, first for the title list, and again for the project descriptions. A first approach would be to collect all entries in an array. However, because Lua compiles so fast, there is a second attractive solution: run the data file twice, each time with a different definition for entry. We follow this approach in the next program.
+
+First, we define an auxiliary function for writing formatted text (we already saw this function in [Section 5.2](https://www.lua.org/pil/5.2.html#Vararg)):
+
+    function fwrite (fmt, ...)
+      return io.write(string.format(fmt, unpack(arg)))
+    end
+
+The BEGIN function simply writes the page header, which is always the same:
+
+    function BEGIN()
+      io.write([[
+        <HTML>
+        <HEAD><TITLE>Projects using Lua</TITLE></HEAD>
+        <BODY BGCOLOR="#FFFFFF">
+        Here are brief descriptions of some projects around the
+        world that use <A HREF="home.html">Lua</A>.
+        <BR>
+      ]])
+    end
+
+The first definition for entry writes each title project as a list item. The argument o will be the table describing the project:
+
+    function entry0 (o)
+      N=N + 1
+      local title = o.title or '(no title)'
+      fwrite('<LI><A HREF="#%d">%s</A>\n', N, title)
+    end
+
+If o.title is nil (that is, the field was not provided), the function uses a fixed string "(no title)".
+The second definition writes all useful data about a project. It is a little more complex, because all items are optional.
+
+    function entry1 (o)
+      N=N + 1
+      local title = o.title or o.org or 'org'
+      fwrite('<HR>\n<H3>\n')
+      local href = ''
+    
+      if o.url then
+        href = string.format(' HREF="%s"', o.url)
+      end
+      fwrite('<A NAME="%d"%s>%s</A>\n', N, href, title)
+    
+      if o.title and o.org then
+        fwrite('<BR>\n<SMALL><EM>%s</EM></SMALL>', o.org)
+      end
+      fwrite('\n</H3>\n')
+    
+      if o.description then
+        fwrite('%s', string.gsub(o.description,
+                                 '\n\n\n*', '<P>\n'))
+        fwrite('<P>\n')
+      end
+    
+      if o.email then
+        fwrite('Contact: <A HREF="mailto:%s">%s</A>\n',
+               o.email, o.contact or o.email)
+      elseif o.contact then
+        fwrite('Contact: %s\n', o.contact)
+      end
+    end
+
+(To avoid conflict with HTML, which uses double quotes, we used only single quotes in this program.) The last function closes the page:
+
+    function END()
+      fwrite('</BODY></HTML>\n')
+    end
+
+Finally, the main program starts the page, runs the data file with the first definition for entry (entry0) to create the list of titles, then runs the data file again with the second definition for entry, and closes the page:
+
+    BEGIN()
+    
+    N = 0
+    entry = entry0
+    fwrite('<UL>\n')
+    dofile('db.lua')
+    fwrite('</UL>\n')
+    
+    N = 0
+    entry = entry1
+    dofile('db.lua')
+    
+    END()
+
+## 10.2 – Markov Chain Algorithm
+
+Our second example is an implementation of the Markov chain algorithm. The program generates random text, based on what words may follow a sequence of n previous words in a base text. For this implementation, we will use n=2.
+
+The first part of the program reads the base text and builds a table that, for each prefix of two words, gives a list with the words that follow that prefix in the text. After building the table, the program uses the table to generate random text, wherein each word follows two previous words with the same probability of the base text. As a result, we have text that is very, but not quite, random. For instance, when applied over this book, the output of the program has pieces like "Constructors can also traverse a table constructor, then the parentheses in the following line does the whole file in a field n to store the contents of each function, but to show its only argument. If you want to find the maximum element in an array can return both the maximum value and continues showing the prompt and running the code. The following words are reserved and cannot be used to convert between degrees and radians."
+
+We will code each prefix by its two words concatenated with spaces in between:
+
+    function prefix (w1, w2)
+      return w1 .. ' ' .. w2
+    end
+
+We use the string NOWORD ("\n") to initialize the prefix words and to mark the end of the text. For instance, for the following text
+    the more we try the more we do
+the table of following words would be
+
+    { ["\n \n"] = {"the"},
+      ["\n the"] = {"more"},
+      ["the more"] = {"we", "we"},
+      ["more we"] = {"try", "do"},
+      ["we try"] = {"the"},
+      ["try the"] = {"more"},
+      ["we do"] = {"\n"},
+    }
+
+The program keeps its table in the global variable statetab. To insert a new word in a prefix list of this table, we use the following function:
+
+    function insert (index, value)
+      if not statetab[index] then
+        statetab[index] = {value}
+      else
+        table.insert(statetab[index], value)
+      end
+    end
+
+It first checks whether that prefix already has a list; if not, it creates a new one with the new value. Otherwise, it uses the predefined function table.insert to insert the new value at the end of the existing list.
+To build the statetab table, we keep two variables, w1 and w2, with the last two words read. For each prefix, we keep a list of all words that follow it.
+
+After building the table, the program starts to generate a text with MAXGEN words. First, it re-initializes variables w1 and w2. Then, for each prefix, it chooses randomly a next word from the list of valid next words, prints that word, and updates w1 and w2. Next we show the complete program.
+
+    -- Markov Chain Program in Lua
+    
+    function allwords ()
+      local line = io.read()    -- current line
+      local pos = 1             -- current position in the line
+      return function ()        -- iterator function
+        while line do           -- repeat while there are lines
+          local s, e = string.find(line, "%w+", pos)
+          if s then      -- found a word?
+            pos = e + 1  -- update next position
+            return string.sub(line, s, e)   -- return the word
+          else
+            line = io.read()    -- word not found; try next line
+            pos = 1             -- restart from first position
+          end
+        end
+        return nil            -- no more lines: end of traversal
+      end
+    end
+    
+    function prefix (w1, w2)
+      return w1 .. ' ' .. w2
+    end
+    
+    local statetab
+    
+    function insert (index, value)
+      if not statetab[index] then
+        statetab[index] = {n=0}
+      end
+      table.insert(statetab[index], value)
+    end
+    
+    local N  = 2
+    local MAXGEN = 10000
+    local NOWORD = "\n"
+    
+    -- build table
+    statetab = {}
+    local w1, w2 = NOWORD, NOWORD
+    for w in allwords() do
+      insert(prefix(w1, w2), w)
+      w1 = w2; w2 = w;
+    end
+    insert(prefix(w1, w2), NOWORD)
+    -- generate text
+    w1 = NOWORD; w2 = NOWORD     -- reinitialize
+    for i=1,MAXGEN do
+      local list = statetab[prefix(w1, w2)]
+      -- choose a random item from list
+      local r = math.random(table.getn(list))
+      local nextword = list[r]
+      if nextword == NOWORD then return end
+      io.write(nextword, " ")
+      w1 = w2; w2 = nextword
+    end
+
+
+ # 11 – Data Structures
+
+Tables in Lua are not a data structure; they are the data structure. All structures that other languages offer---arrays, records, lists, queues, sets---are represented with tables in Lua. More to the point, tables implement all these structures efficiently.
+
+In traditional languages, such as C and Pascal, we implement most data structures with arrays and lists (where lists = records + pointers). Although we can implement arrays and lists using Lua tables (and sometimes we do that), tables are more powerful than arrays and lists; many algorithms are simplified to the point of triviality with the use of tables. For instance, you seldom write a search in Lua, because tables offer direct access to any type.
+
+It takes a while to learn how to use tables efficiently. Here, we will show how you can implement typical data structures with tables and will provide some examples of their use. We will start with arrays and lists, not because we need them for the other structures, but because most programmers are already familiar with them. We have already seen the basics of this material in our chapters about the language, but I will repeat it here for completeness.
+
+## 11.1 – Arrays
+
+We implement arrays in Lua simply by indexing tables with integers. Therefore, arrays do not have a fixed size, but grow as we need. Usually, when we initialize the array we define its size indirectly. For instance, after the following code
+
+    a = {}    -- new array
+    for i=1, 1000 do
+      a[i] = 0
+    end
+
+any attempt to access a field outside the range 1-1000 will return nil, instead of zero.
+You can start an array at index 0, 1, or any other value:
+
+    -- creates an array with indices from -5 to 5
+    a = {}
+    for i=-5, 5 do
+      a[i] = 0
+    end
+
+However, it is customary in Lua to start arrays with index 1. The Lua libraries adhere to this convention; so, if your arrays also start with 1, you will be able to use their functions directly.
+We can use constructors to create and initialize arrays in a single expression:
+
+    squares = {1, 4, 9, 16, 25, 36, 49, 64, 81}
+
+Such constructors can be as large as you need (well, up to a few million elements).
+
+
+## 11.2 – Matrices and Multi-Dimensional Arrays
+
+There are two main ways to represent matrices in Lua. The first one is to use an array of arrays, that is, a table wherein each element is another table. For instance, you can create a matrix of zeros with dimensions N by M with the following code:
+
+    mt = {}          -- create the matrix
+    for i=1,N do
+      mt[i] = {}     -- create a new row
+      for j=1,M do
+        mt[i][j] = 0
+      end
+    end
+
+Because tables are objects in Lua, you have to create each row explicitly to create a matrix. On the one hand, this is certainly more verbose than simply declaring a matrix, as you do in C or Pascal. On the other hand, that gives you more flexibility. For instance, you can create a triangular matrix changing the line
+      for j=1,M do
+in the previous example to
+      for j=1,i do
+With that code, the triangular matrix uses only half the memory of the original one.
+The second way to represent a matrix in Lua is by composing the two indices into a single one. If the two indices are integers, you can multiply the first one by a constant and then add the second index. With this approach, the following code would create our matrix of zeros with dimensions N by M:
+
+    mt = {}          -- create the matrix
+    for i=1,N do
+      for j=1,M do
+        mt[i*M + j] = 0
+      end
+    end
+
+If the indices are strings, you can create a single index concatenating both indices with a character in between to separate them. For instance, you can index a matrix m with string indices s and t with the code m[s..':'..t], provided that both s and t do not contain colons (otherwise, pairs like ("a:", "b") and ("a", ":b") would collapse into a single index "a::b"). When in doubt, you can use a control character like `\0´ to separate the indices.
+
+
+Quite often, applications use a sparse matrix, a matrix wherein most elements are 0 or nil. For instance, you can represent a graph by its adjacency matrix, which has the value x in position m,n only when the nodes m and n are connected with cost x; when those nodes are not connected, the value in position m,n is nil. To represent a graph with ten thousand nodes, where each node has about five neighbors, you will need a matrix with a hundred million entries (a square matrix with 10,000 columns and 10,000 rows), but approximately only fifty thousand of them will not be nil (five non-nil columns for each row, corresponding to the five neighbors of each node). Many books on data structures discuss at length how to implement such sparse matrices without wasting 400 MB of memory, but you do not need those techniques when programming in Lua. Because arrays are represented by tables, they are naturally sparse. With our first representation (tables of tables), you will need ten thousand tables, each one with about five elements, with a grand total of fifty thousand entries. With the second representation, you will have a single table, with fifty thousand entries in it. Whatever the representation, you only need space for the non-nil elements.
+
+## 11.3 – Linked Lists
+
+Because tables are dynamic entities, it is easy to implement linked lists in Lua. Each node is represented by a table and links are simply table fields that contain references to other tables. For instance, to implement a basic list, where each node has two fields, next and value, we need a variable to be the list root:
+
+    list = nil
+
+To insert an element at the beginning of the list, with a value v, we do
+
+    list = {next = list, value = v}
+
+To traverse the list, we write:
+
+    local l = list
+    while l do
+      print(l.value)
+      l = l.next
+    end
+
+Other kinds of lists, such as double-linked lists or circular lists, are also implemented easily. However, you seldom need those structures in Lua, because usually there is a simpler way to represent your data without using lists. For instance, we can represent a stack with an (unbounded) array, with a field n pointing to the top.
+
+
+
+## 11.4 – Queues and Double Queues
+
+Although we can implement queues trivially using insert and remove (from the table library), this implementation can be too slow for large structures. A more efficient implementation uses two indices, one for the first and another for the last element:
+
+    function ListNew ()
+      return {first = 0, last = -1}
+    end
+
+To avoid polluting the global space, we will define all list operations inside a table, properly called List. Therefore, we rewrite our last example like this:
+
+    List = {}
+    function List.new ()
+      return {first = 0, last = -1}
+    end
+
+Now, we can insert or remove an element at both ends in constant time:
+
+    function List.pushleft (list, value)
+      local first = list.first - 1
+      list.first = first
+      list[first] = value
+    end
+    
+    function List.pushright (list, value)
+      local last = list.last + 1
+      list.last = last
+      list[last] = value
+    end
+    
+    function List.popleft (list)
+      local first = list.first
+      if first > list.last then error("list is empty") end
+      local value = list[first]
+      list[first] = nil        -- to allow garbage collection
+      list.first = first + 1
+      return value
+    end
+    
+    function List.popright (list)
+      local last = list.last
+      if list.first > last then error("list is empty") end
+      local value = list[last]
+      list[last] = nil         -- to allow garbage collection
+      list.last = last - 1
+      return value
+    end
+
+If you use this structure in a strict queue discipline, calling only pushright and popleft, both first and last will increase continually. However, because we represent arrays in Lua with tables, you can index them either from 1 to 20 or from 16,777,216 to 16,777,236. Moreover, because Lua uses double precision to represent numbers, your program can run for two hundred years, doing one million insertions per second, before it has problems with overflows.
+
+## 11.5 – Sets and Bags
+
+Suppose you want to list all identifiers used in a program source; somehow you need to filter the reserved words out of your listing. Some C programmers could be tempted to represent the set of reserved words as an array of strings, and then to search this array to know whether a given word is in the set. To speed up the search, they could even use a binary tree or a hash table to represent the set.
+
+In Lua, an efficient and simple way to represent such sets is to put the set elements as indices in a table. Then, instead of searching the table for a given element, you just index the table and test whether the result is nil or not. In our example, we could write the next code:
+
+    reserved = {
+      ["while"] = true,     ["end"] = true,
+      ["function"] = true,  ["local"] = true,
+    }
+    
+    for w in allwords() do
+      if reserved[w] then
+        -- `w' is a reserved word
+        ...
+
+(Because while is a reserved word in Lua, we cannot use it as an identifier. Therefore, we cannot write while = 1; instead, we use the ["while"] = 1 notation.)
+You can have a clearer initialization using an auxiliary function to build the set:
+
+    function Set (list)
+      local set = {}
+      for _, l in ipairs(list) do set[l] = true end
+      return set
+    end
+    
+    reserved = Set{"while", "end", "function", "local", }
+
+
+## 11.6 – String Buffers
+
+Suppose you are building a string piecemeal, for instance reading a file line by line. Your typical code would look like this:
+
+    -- WARNING: bad code ahead!!
+    local buff = ""
+    for line in io.lines() do
+    buff = buff .. line .. "\n"
+    end
+
+Despite its innocent look, that code in Lua can cause a huge performance penalty for large files: For instance, it takes almost a minute to read a 350 KB file. (That is why Lua provides the io.read("*all") option, which reads the whole file in 0.02 seconds.)
+Why is that? Lua uses a true garbage-collection algorithm; when it detects that the program is using too much memory, it goes through all its data structures and frees those structures that are not in use anymore (the garbage). Usually this algorithm has a good performance (it is not by chance that Lua is so fast), but the above loop takes the worst of the algorithm.
+
+To understand what happens, let us assume that we are in the middle of the read loop; buff is already a string with 50 KB and each line has 20 bytes. When Lua concatenates buff..line.."\n", it creates a new string with 50,020 bytes and copies 50 KB from buff into this new string. That is, for each new line, Lua moves 50 KB of memory, and growing. After reading 100 new lines (only 2 KB), Lua has already moved more than 5 MB of memory. To make things worse, after the assignment
+
+        buff = buff .. line .. "\n"
+the old string is now garbage. After two loop cycles, there are two old strings making a total of more than 100 KB of garbage. So, Lua decides, quite correctly, that it is a good time to run its garbage collector and so it frees those 100 KB. The problem is that this will happen every two cycles and so Lua will run its garbage collector two thousand times before reading the whole file. Even with all this work, its memory usage will be approximately three times the file size.
+This problem is not peculiar to Lua: Other languages with true garbage collection, and where strings are immutable objects, present a similar behavior, Java being the most famous example. (Java offers the structure StringBuffer to ameliorate the problem.)
+
+Before we continue, we should remark that, despite all I said, that situation is not a common problem. For small strings, the above loop is OK. To read a whole file, we use the "*all" option, which reads it at once. However, sometimes there are no simple solutions. Then, the only solution is a more efficient algorithm. Here we show one.
+
+Our original loop took a linear approach to the problem, concatenating small strings one by one into the accumulator. This new algorithm avoids this, using a binary approach instead. It concatenates several small strings among them and, occasionally, it concatenates the resulting large strings into larger ones. The heart of the algorithm is a stack that keeps the large strings already created in its bottom, while small strings enter through the top. The main invariant of this stack is similar to that of the popular (among programmers, at least) Tower of Hanoi: A string in the stack can never sit over a shorter string. Whenever a new string is pushed over a shorter one, then (and only then) the algorithm concatenates both. This concatenation creates a larger string, which now may be larger than its neighbor in the previous floor. If that happens, they are joined too. Those concatenations go down the stack until the loop reaches a larger string or the stack bottom.
+
+    function newStack ()
+      return {""}   -- starts with an empty string
+    end
+    
+    function addString (stack, s)
+      table.insert(stack, s)    -- push 's' into the the stack
+      for i=table.getn(stack)-1, 1, -1 do
+        if string.len(stack[i]) > string.len(stack[i+1]) then
+          break
+        end
+        stack[i] = stack[i] .. table.remove(stack)
+      end
+    end
+
+To get the final contents of the buffer, we just need to concatenate all strings down to the bottom. The table.concat function does exactly that: It concatenates all strings of a list.
+Using this new data structure, we can rewrite our program as follows:
+
+    local s = newStack()
+    for line in io.lines() do
+      addString(s, line .. "\n")
+    end
+    s = toString(s)
+
+This new program reduces our original time to read a 350 KB file from 40 seconds to 0.5 seconds. The call io.read("*all") is still faster, finishing the job in 0.02 seconds.
+Actually, when we call io.read("*all"), io.read uses exactly the data structure that we presented here, but implemented in C. Several other functions in the Lua libraries also use this C implementation. One of these functions is table.concat. With concat, we can simply collect all strings in a table and then concatenate all of them at once. Because concat uses the C implementation, it is efficient even for huge strings.
+
+The concat function accepts an optional second argument, which is a separator to be inserted between the strings. Using this separator, we do not need to insert a newline after each line:
+
+    local t = {}
+    for line in io.lines() do
+      table.insert(t, line)
+    end
+    s = table.concat(t, "\n") .. "\n"
+
+(The io.lines iterator returns each line without the newline.) concat inserts the separator between the strings, but not after the last one, so we have to add the last newline. This last concatenation duplicates the resulting string, which can be quite big. There is no option to make concat insert this extra separator, but we can deceive it, inserting an extra empty string in t:
+
+    table.insert(t, "")
+    s = table.concat(t, "\n")
+
+The extra newline that concat adds before this empty string is at the end of the resulting string, as we wanted.
+
+
+# 12 – Data Files and Persistence
+
+When dealing with data files, it is usually much easier to write the data than to read them back. When we write a file, we have full control of what is going on. When we read a file, on the other hand, we do not know what to expect. Besides all kinds of data that a correct file may contain, a robust program should also handle bad files gracefully. Because of that, coding robust input routines is always difficult.
+
+As we saw in the example of [Section 10.1](https://www.lua.org/pil/10.1.html#DataDesc), table constructors provide an interesting alternative for file formats. With a little extra work when writing data, reading becomes trivial. The technique is to write our data file as Lua code that, when runs, builds the data into the program. With table constructors, these chunks can look remarkably like a plain data file.
+
+As usual, let us see an example to make things clear. If our data file is in a predefined format, such as CSV (Comma-Separated Values), we have little choice. (In [Chapter 20](https://www.lua.org/pil/20.html#StringLib), we will see how to read CSV in Lua.) However, if we are going to create the file for later use, we can use Lua constructors as our format, instead of CSV. In this format, we represent each data record as a Lua constructor. Instead of writing something like
+
+    Donald E. Knuth,Literate Programming,CSLI,1992
+    Jon Bentley,More Programming Pearls,Addison-Wesley,1990
+in our data file, we write
+    Entry{"Donald E. Knuth",
+          "Literate Programming",
+          "CSLI",
+          1992}
+    
+    Entry{"Jon Bentley",
+          "More Programming Pearls",
+          "Addison-Wesley",
+          1990}
+
+Remember that Entry{...} is the same as Entry({...}), that is, a call to function Entry with a table as its single argument. Therefore, this previous piece of data is a Lua program. To read this file, we only need to run it, with a sensible definition for Entry. For instance, the following program counts the number of entries in a data file:
+    local count = 0
+    function Entry (b) count = count + 1 end
+    dofile("data")
+    print("number of entries: " .. count)
+
+The next program collects in a set the names of all authors found in the file, and then prints them. (The author's name is the first field in each
+ entry; so, if b is an entry value, b[1] is the author.)
+    local authors = {}      -- a set to collect authors
+    function Entry (b) authors[b[1]] = true end
+    dofile("data")
+
+    for name in pairs(authors) do print(name) end
+Notice the event-driven approach in these program fragments: The Entry function acts as a callback function, which is called during the dofile for each entry in the data file.
+When file size is not a big concern, we can use name-value pairs for our representation:
+
+    Entry{
+      author = "Donald E. Knuth",
+      title = "Literate Programming",
+      publisher = "CSLI",
+      year = 1992
+    }
+    
+    Entry{
+      author = "Jon Bentley",
+      title = "More Programming Pearls",
+      publisher = "Addison-Wesley",
+      year = 1990
+    }
+
+(If this format reminds you of BibTeX, it is not a coincidence. BibTeX was one of the inspirations for the constructor syntax in Lua.) This format is what we call a self-describing data format, because each piece of data has attached to it a short description of its meaning. Self-describing data are more readable (by humans, at least) than CSV or other compact notations; they are easy to edit by hand, when necessary; and they allow us to make small modifications without having to change the data file. For instance, if we add a new field we need only a small change in the reading program, so that it supplies a default value when the field is absent.
+With the name-value format, our program to collect authors becomes
+
+    local authors = {}      -- a set to collect authors
+    function Entry (b) authors[b.author] = true end
+    dofile("data")
+    for name in pairs(authors) do print(name) end
+
+Now the order of fields is irrelevant. Even if some entries do not have an author, we only have to change Entry:
+
+    function Entry (b)
+      if b.author then authors[b.author] = true end
+    end
+
+Lua not only runs fast, but it also compiles fast. For instance, the above program for listing authors runs in less than one second for 2 MB of data. Again, this is not by chance. Data description has been one of the main applications of Lua since its creation and we took great care to make its compiler fast for large chunks.
+
+## -12.1 – Serialization
+Frequently we need to serialize some data, that is, to convert the data into a stream of bytes or characters, so that we can save it into a file or send it through a network connection. We can represent serialized data as Lua code, in such a way that, when we run the code, it reconstructs the saved values into the reading program.
+
+Usually, if we want to restore the value of a global variable, our chunk will be something like varname = <exp>, where <exp> is the Lua code to create the value. The varname is the easy part, so let us see how to write the code that creates a value. For a numeric value, the task is easy:
+
+    function serialize (o)
+      if type(o) == "number" then
+        io.write(o)
+      else ...
+    end
+
+For a string value, a naive approach would be something like
+
+    if type(o) == "string" then
+      io.write("'", o, "'")
+
+However, if the string contains special characters (such as quotes or newlines) the resulting code will not be a valid Lua program. Here, you may be tempted to solve this problem changing quotes:
+
+    if type(o) == "string" then
+      io.write("[[", o, "]]")
+
+Do not do that! Double square brackets are intended for hand-written strings, not for automatically generated ones. If a malicious user manages to direct your program to save something like " ]]..os.execute('rm *')..[[ " (for instance, she can supply that string as her address), your final chunk will be
+
+    varname = [[ ]]..os.execute('rm *')..[[ ]]
+
+You will have a bad surprise trying to load this "data".
+To quote an arbitrary string in a secure way, the format function, from the standard string library, offers the option "%q". It surrounds the string with double quotes and properly escapes double quotes, newlines, and some other characters inside the string. Using this feature, our serialize function now looks like this:
+
+    function serialize (o)
+      if type(o) == "number" then
+        io.write(o)
+      elseif type(o) == "string" then
+        io.write(string.format("%q", o))
+      else ...
+    end
+
+
+## 12.1.1 – Saving Tables without Cycles
+
+Our next (and harder) task is to save tables. There are several ways to do that, according to what restrictions we assume about the table structure. No single algorithm is appropriate for all cases. Simple tables not only need simpler algorithms, but the resulting files can be more aesthetic, too.
+
+Our first attempt is as follows:
+
+    function serialize (o)
+      if type(o) == "number" then
+        io.write(o)
+      elseif type(o) == "string" then
+        io.write(string.format("%q", o))
+      elseif type(o) == "table" then
+        io.write("{\n")
+        for k,v in pairs(o) do
+          io.write("  ", k, " = ")
+          serialize(v)
+          io.write(",\n")
+        end
+        io.write("}\n")
+      else
+        error("cannot serialize a " .. type(o))
+      end
+    end
+
+Despite its simplicity, that function does a reasonable job. It even handles nested tables (that is, tables within other tables), as long as the table structure is a tree (that is, there are no shared sub-tables and no cycles). A small aesthetic improvement would be to indent occasional nested tables; you can try it as an exercise. (Hint: Add an extra parameter to serialize with the indentation string.)
+The previous function assumes that all keys in a table are valid identifiers. If a table has numeric keys, or string keys which are not syntactic valid Lua identifiers, we are in trouble. A simple way to solve this difficulty is to change the line
+
+          io.write("  ", k, " = ")
+to
+          io.write("  [")
+          serialize(k)
+          io.write("] = ")
+
+With this change, we improve the robustness of our function, at the cost of the aesthetics of the resulting file. Compare:
+
+    -- result of serialize{a=12, b='Lua', key='another "one"'}
+    -- first version
+    {
+      a = 12,
+      b = "Lua",
+      key = "another \"one\"",
+    }
+    
+    -- second version
+    {
+      ["a"] = 12,
+      ["b"] = "Lua",
+      ["key"] = "another \"one\"",
+    }
+
+We can improve this result by testing for each case whether it needs the square brackets; again, we will leave this improvement as an exercise.
+
+
+## 12.1.2 – Saving Tables with Cycles
+
+To handle tables with generic topology (i.e., with cycles and shared sub-tables) we need a different approach. Constructors cannot represent such tables, so we will not use them. To represent cycles we need names, so our next function will get as arguments the value to be saved plus its name. Moreover, we must keep track of the names of the tables already saved, to reuse them when we detect a cycle. We will use an extra table for this tracking. This table will have tables as indices and their names as the associated values.
+
+We will keep the restriction that the tables we want to save have only strings or numbers as keys. The following function serializes these basic types, returning the result:
+
+    function basicSerialize (o)
+      if type(o) == "number" then
+        return tostring(o)
+      else   -- assume it is a string
+        return string.format("%q", o)
+      end
+    end
+
+The next function does the hard work. The saved parameter is the table that keeps track of tables already saved:
+
+    function save (name, value, saved)
+      saved = saved or {}       -- initial value
+      io.write(name, " = ")
+      if type(value) == "number" or type(value) == "string" then
+        io.write(basicSerialize(value), "\n")
+      elseif type(value) == "table" then
+        if saved[value] then    -- value already saved?
+          io.write(saved[value], "\n")  -- use its previous name
+        else
+          saved[value] = name   -- save name for next time
+          io.write("{}\n")     -- create a new table
+          for k,v in pairs(value) do      -- save its fields
+            local fieldname = string.format("%s[%s]", name,
+                                            basicSerialize(k))
+            save(fieldname, v, saved)
+          end
+        end
+      else
+        error("cannot save a " .. type(value))
+      end
+    end
+
+As an example, if we build a table like
+
+    a = {x=1, y=2; {3,4,5}}
+    a[2] = a    -- cycle
+    a.z = a[1]  -- shared sub-table
+
+then the call save('a', a) will save it as follows:
+
+    a = {}
+    a[1] = {}
+    a[1][1] = 3
+    a[1][2] = 4
+    a[1][3] = 5
+    
+    a[2] = a
+    a["y"] = 2
+    a["x"] = 1
+    a["z"] = a[1]
+
+(The actual order of these assignments may vary, as it depends on a table traversal. Nevertheless, the algorithm ensures that any previous node needed in a new definition is already defined.)
+If we want to save several values with shared parts, we can make the calls to save using the same saved table. For instance, if we create the following two tables,
+
+    a = {{"one", "two"}, 3}
+    b = {k = a[1]}
+and save them as follows,
+    save('a', a)
+    save('b', b)
+
+the result will not have common parts:
+
+    a = {}
+    a[1] = {}
+    a[1][1] = "one"
+    a[1][2] = "two"
+    a[2] = 3
+    b = {}
+    b["k"] = {}
+    b["k"][1] = "one"
+    b["k"][2] = "two"
+
+However, if we use the same saved table for each call to save,
+
+    local t = {}
+    save('a', a, t)
+    save('b', b, t)
+
+then the result will share common parts:
+
+    a = {}
+    a[1] = {}
+    a[1][1] = "one"
+    a[1][2] = "two"
+    a[2] = 3
+    b = {}
+    b["k"] = a[1]
+
+As is usual in Lua, there are several other alternatives. Among them, we can save a value without giving it a global name (instead, the chunk builds a local value and returns it); we can handle functions (by building a table that associates each function to its name) etc. Lua gives you the power; you build the mechanisms.
+
+# 13 – Metatables and Metamethods
+
+Usually, tables in Lua have a quite predictable set of operations. We can add key-value pairs, we can check the value associated with a key, we can traverse all key-value pairs, and that is all. We cannot add tables, we cannot compare tables, and we cannot call a table.
+
+Metatables allow us to change the behavior of a table. For instance, using metatables, we can define how Lua computes the expression a+b, where a and b are tables. Whenever Lua tries to add two tables, it checks whether either of them has a metatable and whether that metatable has an __add field. If Lua finds this field, it calls the corresponding value (the so-called metamethod, which should be a function) to compute the sum.
+
+Each table in Lua may have its own metatable. (As we will see later, userdata also can have metatables.) Lua always create new tables without metatables:
+
+    t = {}
+    print(getmetatable(t))   --> nil
+
+We can use setmetatable to set or change the metatable of any table:
+
+    t1 = {}
+    setmetatable(t, t1)
+    assert(getmetatable(t) == t1)
+
+Any table can be the metatable of any other table; a group of related tables may share a common metatable (which describes their common behavior); a table can be its own metatable (so that it describes its own individual behavior). Any configuration is valid.
+
