@@ -6295,3 +6295,902 @@ As a more complete example, the following code implements the map function: It a
 
 This example introduces three new functions. The luaL_checktype function (from lauxlib.h) ensures that a given argument has a given type; otherwise, it raises an error. The luaL_getn function gets the size of the array at the given index (table.getn calls luaL_getn to do its job). The lua_call function does an unprotected call. It is similar to lua_pcall, but in case of errors it throws the error, instead of returning an error code. When you are writing the main code in an application, you should not use lua_call, because you want to catch any errors. When you are writing functions, however, it is usually a good idea to use lua_call; if there is an error, just leave it to someone that cares about it.
 
+## 27.2 – String Manipulation
+
+When a C function receives a string argument from Lua, there are only two rules that it must observe: Not to pop the string from the stack while accessing it and never to modify the string.
+
+Things get more demanding when a C function needs to create a string to return to Lua. Now, it is up to the C code to take care of buffer allocation/deallocation, buffer overflow, and the like. Nevertheless, the Lua API provides some functions to help with those tasks.
+
+The standard API provides support for two of the most basic string operations: substring extraction and string concatenation. To extract a substring, remember that the basic operation lua_pushlstring gets the string length as an extra argument. Therefore, if you want to pass to Lua a substring of a string s ranging from position i to j (inclusive), all you have to do is
+
+    lua_pushlstring(L, s+i, j-i+1);
+As an example, suppose you want a function that splits a string according to a given separator (a single character) and returns a table with the substrings. For instance, the call
+    split("hi,,there", ",")
+should return the table {"hi", "", "there"}. We could write a simple implementation as follows. It needs no extra buffers and puts no constraints on the size of the strings it can handle.
+
+    static int l_split (lua_State *L) {
+      const char *s = luaL_checkstring(L, 1);
+      const char *sep = luaL_checkstring(L, 2);
+      const char *e;
+      int i = 1;
+    
+      lua_newtable(L);  /* result */
+    
+      /* repeat for each separator */
+      while ((e = strchr(s, *sep)) != NULL) {
+        lua_pushlstring(L, s, e-s);  /* push substring */
+        lua_rawseti(L, -2, i++);
+        s = e + 1;  /* skip separator */
+      }
+    
+      /* push last substring */
+      lua_pushstring(L, s);
+      lua_rawseti(L, -2, i);
+    
+      return 1;  /* return the table */
+    }
+
+To concatenate strings, Lua provides a specific function in its API, called lua_concat. It is equivalent to the .. operator in Lua: It converts numbers to strings and triggers metamethods when necessary. Moreover, it can concatenate more than two strings at once. The call lua_concat(L, n) will concatenate (and pop) the n values at the top of the stack and leave the result on the top.
+
+Another helpful function is lua_pushfstring:
+
+    const char *lua_pushfstring (lua_State *L,
+                                 const char *fmt, ...);
+
+It is somewhat similar to the C function sprintf, in that it creates a string according to a format string and some extra arguments. Unlike sprintf, however, you do not need to provide a buffer. Lua dynamically creates the string for you, as large as it needs to be. There are no worries about buffer overflow and the like. The function pushes the resulting string on the stack and returns a pointer to it. Currently, this function accepts only the directives %% (for the character `%´), %s (for strings), %d (for integers), %f (for Lua numbers, that is, doubles), and %c (accepts an integer and formats it as a character). It does not accept any options (such as width or precision).
+Both lua_concat and lua_pushfstring are useful when we want to concatenate only a few strings. However, if we need to concatenate many strings (or characters) together, a one-by-one approach can be quite inefficient, as we saw in [Section 11.6](https://www.lua.org/pil/11.6.html#StringBuffer). Instead, we can use the buffer facilities provided by the auxiliary library. Auxlib implements these buffers in two levels. The first level is similar to buffers in I/O operations: It collects small strings (or individual characters) in a local buffer and passes them to Lua (with lua_pushlstring) when the buffer fills up. The second level uses lua_concat and a variant of the stack algorithm that we saw in [Section 11.6](https://www.lua.org/pil/11.6.html#StringBuffer) to concatenate the results of multiple buffer flushes.
+
+To describe the buffer facilities from auxlib in more detail, let us see a simple example of its use. The next code shows the implementation of string.upper, right from the file lstrlib.c:
+
+    static int str_upper (lua_State *L) {
+      size_t l;
+      size_t i;
+      luaL_Buffer b;
+      const char *s = luaL_checklstr(L, 1, &l);
+      luaL_buffinit(L, &b);
+      for (i=0; i<l; i++)
+        luaL_putchar(&b, toupper((unsigned char)(s[i])));
+      luaL_pushresult(&b);
+      return 1;
+    }
+
+The first step for using a buffer from auxlib is to declare a variable with type luaL_Buffer, and then to initialize it with a call to luaL_buffinit. After the initialization, the buffer keeps a copy of the state L, so we do not need to pass it when calling other functions that manipulate the buffer. The macro luaL_putchar puts a single character into the buffer. Auxlib also offers luaL_addlstring, to put a string with an explicit length into the buffer, and luaL_addstring, to put a zero-terminated string. Finally, luaL_pushresult flushes the buffer and leaves the final string on the top of the stack. The prototypes of those functions are as follows:
+
+    void luaL_buffinit (lua_State *L, luaL_Buffer *B);
+    void luaL_putchar (luaL_Buffer *B, char c);
+    void luaL_addlstring (luaL_Buffer *B, const char *s,
+                                          size_t l);
+    void luaL_addstring (luaL_Buffer *B, const char *s);
+    void luaL_pushresult (luaL_Buffer *B);
+
+Using these functions, we do not have to worry about buffer allocation, overflows, and other such details. As we saw, the concatenation algorithm is quite efficient. The str_upper function handles huge strings (more than 1 MB) without any problem.
+
+When you use the auxlib buffer, you have to worry about one detail. As you put things into the buffer, it keeps some intermediate results in the Lua stack. Therefore, you cannot assume that the stack top will remain where it was before you started using the buffer. Moreover, although you can use the stack for other tasks while using a buffer (even to build another buffer), the push/pop count for these uses must be balanced every time you access the buffer. There is one obvious situation where this restriction is too severe, namely when you want to put into the buffer a string returned from Lua. In such cases, you cannot pop the string before adding it to the buffer, because you should never use a string from Lua after popping it from the stack; but also you cannot add the string to the buffer before popping it, because then the stack would be in the wrong level. In other words, you cannot do something like this:
+
+    luaL_addstring(&b, lua_tostring(L, 1));   /* BAD CODE */
+
+Because this is a common situation, auxlib provides a special function to add the value on the top of the stack into the buffer:
+
+    void luaL_addvalue (luaL_Buffer *B);
+
+Of course, it is an error to call this function if the value on the top is not a string or a number.
+
+## 27.3 – Storing State in C Functions
+
+Frequently, C functions need to keep some non-local data, that is, data that outlive their invocation. In C, we typically use global or static variables for that need. When you are programming library functions for Lua, however, global and static variables are not a good approach. First, you cannot store a generic Lua value in a C variable. Second, a library that uses such variables cannot be used in multiple Lua states.
+
+An alternative approach is to store such values into Lua global variables. This approach solves the two previous problems. Lua global variables store any Lua value and each independent state has its own independent set of global variables. However, this is not always a satisfactory solution, because Lua code can tamper with those global variables and therefore compromise the integrity of C data. To avoid this problem, Lua offers a separate table, called the registry, that C code can freely use, but Lua code cannot access.
+
+### 27.3.1 – The Registry
+
+The registry is always located at a pseudo-index, whose value is defined by LUA_REGISTRYINDEX. A pseudo-index is like an index into the stack, except that its associated value is not in the stack. Most functions in the Lua API that accept indices as arguments also accept pseudo-indices---the exceptions being those functions that manipulate the stack itself, such as lua_remove and lua_insert. For instance, to get a value stored with key "Key" in the registry, you can use the following code:
+
+    lua_pushstring(L, "Key");
+    lua_gettable(L, LUA_REGISTRYINDEX);
+
+The registry is a regular Lua table. As such, you can index it with any Lua value but nil. However, because all C libraries share the same registry, you must choose with care what values you use as keys, to avoid collisions. A bulletproof method is to use as key the address of a static variable in your code: The C link editor ensures that this key is unique among all libraries. To use this option, you need the function lua_pushlightuserdata, which pushes on the Lua stack a value representing a C pointer. The following code shows how to store and retrieve a number from the registry using this method:
+
+    /* variable with an unique address */
+    static const char Key = 'k';
+    
+    /* store a number */
+    lua_pushlightuserdata(L, (void *)&Key);  /* push address */
+    lua_pushnumber(L, myNumber);  /* push value */
+    /* registry[&Key] = myNumber */
+    lua_settable(L, LUA_REGISTRYINDEX);
+    
+    /* retrieve a number */
+    lua_pushlightuserdata(L, (void *)&Key);  /* push address */
+    lua_gettable(L, LUA_REGISTRYINDEX);  /* retrieve value */
+    myNumber = lua_tonumber(L, -1);  /* convert to number */
+
+We will discuss light userdata in more detail in [Section 28.5](https://www.lua.org/pil/28.5.html#lightudata).
+
+Of course, you can also use strings as keys into the registry, as long as you choose unique names. String keys are particularly useful when you want to allow other independent libraries to access your data, because all they need to know is the key name. For such keys, there is no bulletproof method of choosing names, but there are some good practices, such as avoiding common names and prefixing your names with the library name or something like it. Prefixes like lua or lualib are not good choices. Another option is to use a universal unique identifier (uuid), as most systems now have programs to generate such identifiers (e.g., uuidgen in Linux). An uuid is a 128-bit number (written in hexadecimal to form a string) that is generated by a combination of the host IP address, a time stamp, and a random component, so that it is assuredly different from any other uuid.
+
+### 27.3.2 – References
+
+You should never use numbers as keys in the registry, because such keys are reserved for the reference system. This system is composed by a couple of functions in the auxiliary library that allow you to store values in the registry without worrying about how to create unique names. (Actually, those functions can act on any table, but they are typically used with the registry.)
+
+The call
+
+    int r = luaL_ref(L, LUA_REGISTRYINDEX);
+
+pops a value from the stack, stores it into the registry with a fresh integer key, and returns that key. We call this key a reference.
+As the name implies, we use references mainly when we need to store a reference to a Lua value inside a C structure. As we have seen, we should never store pointers to Lua strings outside the C function that retrieved them. Moreover, Lua does not even offer pointers to other objects, such as tables or functions. So, we cannot refer to Lua objects through pointers. Instead, when we need such pointers, we create a reference and store it in C.
+
+To push the value associated with a reference r onto the stack, we simply write
+
+    lua_rawgeti(L, LUA_REGISTRYINDEX, r);
+
+Finally, to release both the value and the reference, we call
+
+    luaL_unref(L, LUA_REGISTRYINDEX, r);
+
+After this call, luaL_ref may return the value in r again as a new reference.
+The reference system treats nil as a special case. Whenever you call luaL_ref for a nil value, it does not create a new reference, but instead returns the constant reference LUA_REFNIL. The call
+
+    luaL_unref(L, LUA_REGISTRYINDEX, LUA_REFNIL);
+
+has no effect, whereas
+
+    lua_rawgeti(L, LUA_REGISTRYINDEX, LUA_REFNIL);
+
+pushes a nil, as expected.
+
+The reference system also defines the constant LUA_NOREF, which is an integer different from any valid reference. It is useful to mark references as invalid. As with LUA_REFNIL, any attempt to retrieve LUA_NOREF returns nil and any attempt to release it has no effect.
+
+### 27.3.3 – Upvalues
+
+While the registry implements global values, the upvalue mechanism implements an equivalent of C static variables, which are visible only inside a particular function. Every time you create a new C function in Lua, you can associate with it any number of upvalues; each upvalue can hold a single Lua value. Later, when the function is called, it has free access to any of its upvalues, using pseudo-indices.
+
+We call this association of a C function with its upvalues a closure. Remember that, in Lua code, a closure is a function that uses local variables from an outer function. A C closure is a C approximation to a Lua closure. One interesting fact about closures is that you can create different closures using the same function code, but with different upvalues.
+
+To see a simple example, let us create a newCounter function in C. (We already defined this same function in Lua, in [Section 6.1](https://www.lua.org/pil/6.1.html#closures).) This function is a factory function: It returns a new counter function each time it is called. Although all counters share the same C code, each one keeps its own independent counter. The factory function is like this:
+
+    /* forward declaration */
+    static int counter (lua_State *L);
+    
+    int newCounter (lua_State *L) {
+      lua_pushnumber(L, 0);
+      lua_pushcclosure(L, &counter, 1);
+      return 1;
+    }
+
+The key function here is lua_pushcclosure, which creates a new closure. Its second argument is the base function (counter, in the example) and the third is the number of upvalues (1, in the example). Before creating a new closure, we must push on the stack the initial values for its upvalues. In our example, we push the number 0 as the initial value for the single upvalue. As expected, lua_pushcclosure leaves the new closure on the stack, so the closure is ready to be returned as the result of newCounter.
+Now, let us see the definition of counter:
+
+    static int counter (lua_State *L) {
+      double val = lua_tonumber(L, lua_upvalueindex(1));
+      lua_pushnumber(L, ++val);  /* new value */
+      lua_pushvalue(L, -1);  /* duplicate it */
+      lua_replace(L, lua_upvalueindex(1));  /* update upvalue */
+      return 1;  /* return new value */
+    }
+
+Here, the key function is lua_upvalueindex (which is actually a macro), which produces the pseudo-index of an upvalue. Again, this pseudo-index is like any stack index, except that it does not live in the stack. The expression lua_upvalueindex(1) refers to the index of the first upvalue of the function. So, the lua_tonumber in function counter retrieves the current value of the first (and only) upvalue as a number. Then, function counter pushes the new value ++val, makes a copy of it, and uses one of the copies to replace the upvalue with the new value. Finally, it returns the other copy as its return value.
+
+Unlike Lua closures, C closures cannot share upvalues: Each closure has its own independent set. However, we can set the upvalues of different functions to refer to a common table, so that this table becomes a common place where those functions can share data.
+
+# 28 – User-Defined Types in C
+
+In the previous chapter, we saw how to extend Lua with new functions written in C. Now, we will see how to extend Lua with new types written in C. We will start with a small example that we will extend through the chapter with metamethods and other goodies.
+
+Our example is a quite simple type: numeric arrays. The main motivation for this example is that it does not involve complex algorithms, so we can concentrate on API issues. Despite its simplicity, this type is useful for some applications. Usually, we do not need external arrays in Lua; hash tables do the job quite well. But hash tables can be memory-hungry for huge arrays, as for each entry they must store a generic value, a link address, plus some extra space to grow. A straight implementation in C, where we store the numeric values without any extra space, uses less than 50% of the memory used by a hash table.
+
+We will represent our arrays with the following structure:
+
+    typedef struct NumArray {
+      int size;
+      double values[1];  /* variable part */
+    } NumArray;
+
+We declare the array values with size 1 only as a placeholder, because C does not allow an array with size 0; we will define the actual size by the space we allocate for the array. For an array with n elements, we need sizeof(NumArray) + (n-1)*sizeof(double) bytes. (We subtract one from n because the original structure already includes space for one element.)
+
+## 28.1 – Userdata
+Our first concern is how to represent array values in Lua. Lua provides a basic type specifically for this: userdata. A userdatum offers a raw memory area with no predefined operations in Lua.
+
+The Lua API offers the following function to create a userdatum:
+
+    void *lua_newuserdata (lua_State *L, size_t size);
+The lua_newuserdata function allocates a block of memory with the given size, pushes the corresponding userdatum on the stack, and returns the block address. If for some reason you need to allocate memory by other means, it is very easy to create a userdatum with the size of a pointer and to store there a pointer to the real memory block. We will see examples of this technique in the next chapter.
+Using lua_newuserdata, the function that creates new arrays is as follows:
+
+    static int newarray (lua_State *L) {
+      int n = luaL_checkint(L, 1);
+      size_t nbytes = sizeof(NumArray) + (n - 1)*sizeof(double);
+      NumArray *a = (NumArray *)lua_newuserdata(L, nbytes);
+      a->size = n;
+      return 1;  /* new userdatum is already on the stack */
+    }
+
+(The luaL_checkint function is a variant of luaL_checknumber for integers.) Once newarray is registered in Lua, you can create new arrays with a 
+statement like a = array.new(1000).
+
+To store an entry, we will use a call like array.set(array, index, value). Later we will see how to use metatables to support the more conventional syntax array[index] = value. For both notations, the underlying function is the same. It assumes that indices start at 1, as is usual in Lua.
+
+    static int setarray (lua_State *L) {
+      NumArray *a = (NumArray *)lua_touserdata(L, 1);
+      int index = luaL_checkint(L, 2);
+      double value = luaL_checknumber(L, 3);
+    
+      luaL_argcheck(L, a != NULL, 1, "`array' expected");
+    
+      luaL_argcheck(L, 1 <= index && index <= a->size, 2,
+                       "index out of range");
+    
+      a->values[index-1] = value;
+      return 0;
+    }
+
+The luaL_argcheck function checks a given condition, raising an error if necessary. So, if we call setarray with a bad argument, we get an elucidative error message:
+
+    array.set(a, 11, 0)
+    --> stdin:1: bad argument #1 to `set' (`array' expected)
+
+The next function retrieves an entry:
+
+    static int getarray (lua_State *L) {
+      NumArray *a = (NumArray *)lua_touserdata(L, 1);
+      int index = luaL_checkint(L, 2);
+    
+      luaL_argcheck(L, a != NULL, 1, "`array' expected");
+    
+      luaL_argcheck(L, 1 <= index && index <= a->size, 2,
+                       "index out of range");
+    
+      lua_pushnumber(L, a->values[index-1]);
+      return 1;
+    }
+
+We define another function to retrieve the size of an array:
+
+    static int getsize (lua_State *L) {
+      NumArray *a = (NumArray *)lua_touserdata(L, 1);
+      luaL_argcheck(L, a != NULL, 1, "`array' expected");
+      lua_pushnumber(L, a->size);
+      return 1;
+    }
+
+Finally, we need some extra code to initialize our library:
+
+    static const struct luaL_reg arraylib [] = {
+      {"new", newarray},
+      {"set", setarray},
+      {"get", getarray},
+      {"size", getsize},
+      {NULL, NULL}
+    };
+    
+    int luaopen_array (lua_State *L) {
+      luaL_openlib(L, "array", arraylib, 0);
+      return 1;
+    }
+
+Again, we use luaL_openlib, from the auxiliary library. It creates a table with the given name ("array", in our example) and fills it with the pairs name-function specified by the array arraylib.
+After opening the library, we are ready to use our new type in Lua:
+
+    a = array.new(1000)
+    print(a)               --> userdata: 0x8064d48
+    print(array.size(a))   --> 1000
+    for i=1,1000 do
+      array.set(a, i, 1/i)
+    end
+    print(array.get(a, 10))  --> 0.1
+
+Running this implementation on a Pentium/Linux, an array with 100K elements takes 800 KB of memory, as expected; an equivalent Lua table needs more than 1.5 MB.
+
+## 28.2 – Metatables
+
+Our current implementation has a major security hole. Suppose the user writes something like array.set(io.stdin, 1, 0). The value in io.stdin is a userdatum with a pointer to a stream (FILE*). Because it is a userdatum, array.set will gladly accept it as a valid argument; the probable result will be a memory corruption (with luck you can get an index-out-of-range error instead). Such behavior is unacceptable for any Lua library. No matter how you use a C library, it should not corrupt C data or produce a core dump from Lua.
+
+To distinguish arrays from other userdata, we create a unique metatable for it. (Remember that userdata can also have metatables.) Then, every time we create an array, we mark it with this metatable; and every time we get an array, we check whether it has the right metatable. Because Lua code cannot change the metatable of a userdatum, it cannot fake our code.
+
+We also need a place to store this new metatable, so that we can access it to create new arrays and to check whether a given userdatum is an array. As we saw earlier, there are two common options for storing the metatable: in the registry, or as an upvalue for the functions in the library. It is customary, in Lua, to register any new C type into the registry, using a type name as the index and the metatable as the value. As with any other registry index, we must choose a type name with care, to avoid clashes. We will call this new type "LuaBook.array".
+
+As usual, the auxiliary library offers some functions to help us here. The new auxiliary functions we will use are
+
+    int   luaL_newmetatable (lua_State *L, const char *tname);
+    void  luaL_getmetatable (lua_State *L, const char *tname);
+    void *luaL_checkudata (lua_State *L, int index,
+                                         const char *tname);
+
+The luaL_newmetatable function creates a new table (to be used as a metatable), leaves the new table in the top of the stack, and associates the table and the given name in the registry. It does a dual association: It uses the name as a key to the table and the table as a key to the name. (This dual association allows faster implementations for the other two functions.) The luaL_getmetatable function retrieves the metatable associated with tname from the registry. Finally, luaL_checkudata checks whether the object at the given stack position is a userdatum with a metatable that matches the given name. It returns NULL if the object does not have the correct metatable (or if it is not a userdata); otherwise, it returns the userdata address.
+Now we can start our implementation. The first step it to change the function that opens the library. The new version must create a table to be used as the metatable for arrays:
+
+    int luaopen_array (lua_State *L) {
+      luaL_newmetatable(L, "LuaBook.array");
+      luaL_openlib(L, "array", arraylib, 0);
+      return 1;
+    }
+
+The next step is to change newarray so that it sets this metatable in all arrays that it creates:
+
+    static int newarray (lua_State *L) {
+      int n = luaL_checkint(L, 1);
+      size_t nbytes = sizeof(NumArray) + (n - 1)*sizeof(double);
+      NumArray *a = (NumArray *)lua_newuserdata(L, nbytes);
+    
+      luaL_getmetatable(L, "LuaBook.array");
+      lua_setmetatable(L, -2);
+    
+      a->size = n;
+      return 1;  /* new userdatum is already on the stack */
+    }
+
+The lua_setmetatable function pops a table from the stack and sets it as the metatable of the object at the given index. In our case, this object is the new userdatum.
+Finally, setarray, getarray, and getsize have to check whether they got a valid array as their first argument. Because we want to raise an error in case of wrong arguments, we define the following auxiliary function:
+
+    static NumArray *checkarray (lua_State *L) {
+      void *ud = luaL_checkudata(L, 1, "LuaBook.array");
+      luaL_argcheck(L, ud != NULL, 1, "`array' expected");
+      return (NumArray *)ud;
+    }
+
+Using checkarray, the new definition for getsize is straightforward:
+
+    static int getsize (lua_State *L) {
+      NumArray *a = checkarray(L);
+      lua_pushnumber(L, a->size);
+      return 1;
+    }
+
+Because setarray and getarray also share code to check the index as their second argument, we factor out their common parts in the following function:
+
+    static double *getelem (lua_State *L) {
+      NumArray *a = checkarray(L);
+      int index = luaL_checkint(L, 2);
+    
+      luaL_argcheck(L, 1 <= index && index <= a->size, 2,
+                       "index out of range");
+    
+      /* return element address */
+      return &a->values[index - 1];
+    }
+
+After the definition of getelem, setarray and getarray are straightforward:
+
+    static int setarray (lua_State *L) {
+      double newvalue = luaL_checknumber(L, 3);
+      *getelem(L) = newvalue;
+      return 0;
+    }
+    
+    static int getarray (lua_State *L) {
+      lua_pushnumber(L, *getelem(L));
+      return 1;
+    }
+
+Now, if you try something like array.get(io.stdin, 10), you will get a proper error message:
+
+    error: bad argument #1 to `getarray' (`array' expected)
+
+## 28.3 – Object-Oriented Access
+
+Our next step is to transform our new type into an object, so that we can operate on its instances using the usual object-oriented syntax, such as
+
+    a = array.new(1000)
+    print(a:size())     --> 1000
+    a:set(10, 3.4)
+    print(a:get(10))    --> 3.4
+
+Remember that a:size() is equivalent to a.size(a). Therefore, we have to arrange for the expression a.size to return our getsize function. The key mechanism here is the __index metamethod. For tables, this metamethod is called whenever Lua cannot find a value for a given key. For userdata, it is called in every access, because userdata have no keys at all.
+
+Assume that we run the following code:
+
+    local metaarray = getmetatable(array.new(1))
+    metaarray.__index = metaarray
+    metaarray.set = array.set
+    metaarray.get = array.get
+    metaarray.size = array.size
+
+In the first line, we create an array only to get its metatable, which we assign to metaarray. (We cannot set the metatable of a userdata from Lua, but we can get its metatable without restrictions.) Then we set metaarray.__index to metaarray. When we evaluate a.size, Lua cannot find the key "size" in object a, because the object is a userdatum. Therefore, Lua will try to get this value from the field __index of the metatable of a, which happens to be metaarray itself. But metaarray.size is array.size, so a.size(a) results in array.size(a), as we wanted.
+Of course, we can write the same thing in C. We can do even better: Now that arrays are objects, with their own operations, we do not need to have those operations in the table array anymore. The only function that our library still has to export is new, to create new arrays. All other operations come only as methods. The C code can register them directly as such.
+
+The operations getsize, getarray, and setarray do not change from our previous approach. What will change is how we register them. That is, we have to change the function that opens the library. First, we need two separate function lists, one for regular functions and one for methods:
+
+    static const struct luaL_reg arraylib_f [] = {
+      {"new", newarray},
+      {NULL, NULL}
+    };
+    
+    static const struct luaL_reg arraylib_m [] = {
+      {"set", setarray},
+      {"get", getarray},
+      {"size", getsize},
+      {NULL, NULL}
+    };
+
+The new version of luaopen_array, the function that opens the library, has to create the metatable, to assign it to its own __index field, to register all methods there, and to create and fill the array table:
+
+    int luaopen_array (lua_State *L) {
+      luaL_newmetatable(L, "LuaBook.array");
+    
+      lua_pushstring(L, "__index");
+      lua_pushvalue(L, -2);  /* pushes the metatable */
+      lua_settable(L, -3);  /* metatable.__index = metatable */
+    
+      luaL_openlib(L, NULL, arraylib_m, 0);
+    
+      luaL_openlib(L, "array", arraylib_f, 0);
+      return 1;
+    }
+
+Here we use another feature from luaL_openlib. In the first call, when we pass NULL as the library name, luaL_openlib does not create any table to pack the functions; instead, it assumes that the package table is on the stack, below any occasional upvalues. In this example, the package table is the metatable itself, which is where luaL_openlib will put the methods. The next call to luaL_openlib works regularly: It creates a new table with the given name (array) and registers the given functions there (only new, in this case).
+As a final touch, we will add a __tostring method to our new type, so that print(a) prints array plus the size of the array inside parentheses (for instance, array(1000)). The function itself is here:
+
+    int array2string (lua_State *L) {
+      NumArray *a = checkarray(L);
+      lua_pushfstring(L, "array(%d)", a->size);
+      return 1;
+    }
+
+The lua_pushfstring function formats the string and leaves it on the stack top. We also have to add array2string to the list arraylib_m, to include it in the metatable of array objects:
+    static const struct luaL_reg arraylib_m [] = {
+      {"__tostring", array2string},
+      {"set", setarray},
+      ...
+    };
+
+## 28.4 – Array Access
+
+An alternative to the object-oriented notation is to use a regular array notation to access our arrays. Instead of writing a:get(i), we could simply write a[i]. For our example, this is easy to do, because our functions setarray and getarray already receive their arguments in the order that they are given to the respective metamethods. A quick solution is to define those metamethods right into our Lua code:
+
+    local metaarray = getmetatable(newarray(1))
+    metaarray.__index = array.get
+    metaarray.__newindex = array.set
+
+(We must run that code on the original implementation for arrays, without the modifications for object-oriented access.) That is all we need to use the usual syntax:
+
+    a = array.new(1000)
+    a[10] = 3.4         -- setarray
+    print(a[10])        -- getarray   --> 3.4
+
+If we prefer, we can register those metamethods in our C code. For that, we change again our initialization function:
+
+    int luaopen_array (lua_State *L) {
+      luaL_newmetatable(L, "LuaBook.array");
+      luaL_openlib(L, "array", arraylib, 0);
+    
+      /* now the stack has the metatable at index 1 and
+         `array' at index 2 */
+      lua_pushstring(L, "__index");
+      lua_pushstring(L, "get");
+      lua_gettable(L, 2);  /* get array.get */
+      lua_settable(L, 1);  /* metatable.__index = array.get */
+    
+      lua_pushstring(L, "__newindex");
+      lua_pushstring(L, "set");
+      lua_gettable(L, 2); /* get array.set */
+      lua_settable(L, 1); /* metatable.__newindex = array.set */
+    
+      return 0;
+    }
+
+## 28.5 – Light Userdata
+
+The userdata that we have been using until now is called full userdata. Lua offers another kind of userdata, called light userdata.
+
+A light userdatum is a value that represents a C pointer (that is, a void * value). Because it is a value, we do not create them (in the same way that we do not create numbers). To put a light userdatum into the stack, we use lua_pushlightuserdata:
+
+    void lua_pushlightuserdata (lua_State *L, void *p);
+
+Despite their common name, light userdata are quite different from full userdata. Light userdata are not buffers, but single pointers. They have no metatables. Like numbers, light userdata do not need to be managed by the garbage collector (and are not).
+
+Some people use light userdata as a cheap alternative to full userdata. This is not a typical use, however. First, with light userdata you have to manage memory by yourself, because they are not subject to garbage collection. Second, despite the name, full userdata are inexpensive, too. They add little overhead compared to a malloc for the given memory size.
+
+The real use of light userdata comes from equality. As a full userdata is an object, it is only equal to itself. A light userdata, on the other hand, represents a C pointer value. As such, it is equal to any userdata that represents the same pointer. Therefore, we can use light userdata to find C objects inside Lua.
+
+As a typical example, suppose we are implementing a binding between Lua and a Window system. In this binding, we use full userdata to represent windows. (Each userdatum may contain the whole window structure or only a pointer to a window created by the system.) When there is an event inside a window (e.g., a mouse click), the system calls a specific callback, identifying the window by its address. To pass the callback to Lua, we must find the userdata that represents the given window. To find this userdata, we can keep a table where the indices are light userdata with the window addresses and the values are the full userdata that represent the windows in Lua. Once we have a window address, we push it into the API stack as a light userdata and use the userdata as an index into that table. (Note that the table should have weak values. Otherwise, those full userdata would never be collected.)
+
+
+# 29 – Managing Resources
+In our implementation of arrays in the previous chapter, we did not need to worry about managing resources. They need only memory. Each userdatum representing an array has its own memory, which is managed by Lua. When an array becomes garbage (that is, inaccessible by the program), Lua eventually collects it and frees its memory.
+
+Life is not always that easy. Sometimes, an object needs other resources besides raw memory, such as file descriptors, window handles, and the like. (Often these resources are just memory too, but managed by some other part of the system). In such cases, when the object becomes garbage and is collected, somehow those other resources must be released too. Several OO languages provide a specific mechanism (called finalizer or destructor) for that need. Lua provides finalizers in the form of the __gc metamethod. This metamethod only works for userdata values. When a userdatum is about to be collected and its metatable has a __gc field, Lua calls the value of this field (which should be a function), passing as an argument the userdatum itself. This function can then release any resource associated with that userdatum.
+
+To illustrate the use of this metamethod and of the API as a whole, in this chapter we will develop two bindings from Lua to external facilities. The first example is another implementation for a function to traverse a directory. The second (and more substantial) example is a binding to Expat, an open source XML parser.
+
+## 29.1 – A Directory Iterator
+
+Previously, we implemented a dir function that returned a table with all files from a given directory. Our new implementation will return an iterator that returns a new entry each time it is called. With this new implementation, we will be able to traverse a directory with a loop like this one:
+
+    for fname in dir(".") do  print(fname)  end
+To iterate over a directory, in C, we need a DIR structure. Instances of DIR are created by opendir and must be explicitly released by a call to closedir. Our previous implementation of dir kept its DIR instance as a local variable and closed that instance after retrieving the last file name. Our new implementation cannot keep this DIR instance in a local variable, because it must query this value over several calls. Moreover, it cannot close the directory only after retrieving the last name; if the program breaks the loop, the iterator will never retrieve this last name. Therefore, to make sure that the DIR instance is always released, we store its address in a userdatum and use the __gc metamethod of this userdatum to release the directory structure.
+
+Despite its central role in our implementation, this userdatum representing a directory does not need to be visible from Lua. The dir function returns an iterator function; this is what Lua sees. The directory may be an upvalue of the iterator function. As such, the iterator function has direct access to this structure, but Lua code has not (and does not need to).
+
+In all, we need three C functions. First, we need the dir function, a factory that Lua calls to create iterators; it must open a DIR structure and put it as an upvalue of the iterator function. Second, we need the iterator function. Third, we need the __gc metamethod, which closes a DIR structure. As usual, we also need an extra function to make initial arrangements, such as to create a metatable for directories and to initialize this metatable.
+
+Let us start our code with the dir function:
+
+    #include <dirent.h>
+    #include <errno.h>
+    
+    /* forward declaration for the iterator function */
+    static int dir_iter (lua_State *L);
+    
+    static int l_dir (lua_State *L) {
+      const char *path = luaL_checkstring(L, 1);
+    
+      /* create a userdatum to store a DIR address */
+      DIR **d = (DIR **)lua_newuserdata(L, sizeof(DIR *));
+    
+      /* set its metatable */
+      luaL_getmetatable(L, "LuaBook.dir");
+      lua_setmetatable(L, -2);
+    
+      /* try to open the given directory */
+      *d = opendir(path);
+      if (*d == NULL)  /* error opening the directory? */
+        luaL_error(L, "cannot open %s: %s", path,
+                                            strerror(errno));
+    
+      /* creates and returns the iterator function
+         (its sole upvalue, the directory userdatum,
+         is already on the stack top */
+      lua_pushcclosure(L, dir_iter, 1);
+      return 1;
+    }
+
+A subtle point here is that we must create the userdatum before opening the directory. If we first open the directory, and then the call to lua_newuserdata raises an error, we lose the DIR structure. With the correct order, the DIR structure, once created, is immediately associated with the userdatum; whatever happens after that, the __gc metamethod will eventually release the structure.
+The next function is the iterator itself:
+
+    static int dir_iter (lua_State *L) {
+      DIR *d = *(DIR **)lua_touserdata(L, lua_upvalueindex(1));
+      struct dirent *entry;
+      if ((entry = readdir(d)) != NULL) {
+        lua_pushstring(L, entry->d_name);
+        return 1;
+      }
+      else return 0;  /* no more values to return */
+    }
+
+The __gc metamethod closes a directory, but it must take one precaution: Because we create the userdatum before opening the directory, this userdatum will be collected whatever the result of opendir. If opendir fails, there will be nothing to close.
+
+    static int dir_gc (lua_State *L) {
+      DIR *d = *(DIR **)lua_touserdata(L, 1);
+      if (d) closedir(d);
+      return 0;
+    }
+
+Finally, there is the function that opens this one-function library:
+
+    int luaopen_dir (lua_State *L) {
+      luaL_newmetatable(L, "LuaBook.dir");
+    
+      /* set its __gc field */
+      lua_pushstring(L, "__gc");
+      lua_pushcfunction(L, dir_gc);
+      lua_settable(L, -3);
+    
+      /* register the `dir' function */
+      lua_pushcfunction(L, l_dir);
+      lua_setglobal(L, "dir");
+    
+      return 0;
+    }
+
+This whole example has an interesting subtlety. At first, it may seem that dir_gc should check whether its argument is a directory. Otherwise, a malicious user could call it with another kind of userdata (a file, for instance), with disastrous consequences. However, there is no way for a Lua program to access this function: It is stored only in the metatable of directories and Lua programs never access those directories.
+
+## 29.2 – An XML Parser
+
+Now we will look at a simplified implementation of lxp, a binding between Lua and Expat. Expat is an open source XML 1.0 parser written in C. It implements SAX, the Simple API for XML. SAX is an event-based API. That means that a SAX parser reads an XML document and, as it goes, reports to the application what it finds, through callbacks. For instance, if we instruct Expat to parse a string like
+
+    <tag cap="5">hi</tag>
+it will generate three events: a start-element event, when it reads the substring "<tag cap="5">"; a text event (also called a character data event), when it reads "hi"; and an end-element event, when it reads "</tag>". Each of these events calls an appropriate callback handler in the application.
+Here we will not cover the entire Expat library. We will concentrate only on those parts that illustrate new techniques for interacting with Lua. It is easy to add bells and whistles later, after we have implemented this core functionality. Although Expat handles more than a dozen different events, we will consider only the three events that we saw in the previous example (start elements, end elements, and text). The part of the Expat API that we need for this example is small. First, we need functions to create and destroy an Expat parser:
+
+    #include <xmlparse.h>
+    
+    XML_Parser XML_ParserCreate (const char *encoding);
+    void XML_ParserFree (XML_Parser p);
+
+The argument encoding is optional; we will use NULL in our binding.
+After we have a parser, we must register its callback handlers:
+
+    XML_SetElementHandler(XML_Parser p,
+                          XML_StartElementHandler start,
+                          XML_EndElementHandler end);
+    
+    XML_SetCharacterDataHandler(XML_Parser p,
+                                XML_CharacterDataHandler hndl);
+
+The first function registers handlers for start and end elements. The second function registers handlers for text (character data, in XML parlance).
+All callback handlers receive some user data as their first parameter. The start-element handler receives also the tag name and its attributes:
+
+    typedef void (*XML_StartElementHandler)(void *uData,
+                                            const char *name,
+                                            const char **atts);
+
+The attributes come as a NULL-terminated array of strings, where each pair of consecutive strings holds an attribute name and its value. The end-element handler has only one extra parameter, the tag name:
+
+    typedef void (*XML_EndElementHandler)(void *uData,
+                                          const char *name);
+
+Finally, a text handler receives only the text as an extra parameter. This text string is not null-terminated; instead, it has an explicit length:
+
+    typedef void
+    (*XML_CharacterDataHandler)(void *uData,
+                                const char *s,
+                                int len);
+
+To feed text to Expat, we use the following function:
+
+    int XML_Parse (XML_Parser p,
+                   const char *s, int len, int isFinal);
+
+Expat receives the document to be parsed in pieces, through successive calls to XML_Parse. The last argument to XML_Parse, isFinal, informs Expat whether that piece is the last one of a document. Notice that each piece of text does not need to be zero terminated; instead, we supply an explicit length. The XML_Parse function returns zero if it detects a parse error. (Expat provides auxiliary functions to retrieve error information, but we will ignore them here, for the sake of simplicity.)
+The last function we need from Expat allows us to set the user data that will be passed to the handlers:
+
+    void XML_SetUserData (XML_Parser p, void *uData);
+
+Now let us have a look at how we can use this library in Lua. A first approach is a direct approach: Simply export all those functions to Lua. A better approach is to adapt the functionality to Lua. For instance, because Lua is untyped, we do not need different functions to set each kind of callback. Better yet, we can avoid the callback registering functions altogether. Instead, when we create a parser, we give a callback table that contains all callback handlers, each with an appropriate key. For instance, if we only want to print a layout of a document, we could use the following callback table:
+
+    local count = 0
+    
+    callbacks = {
+      StartElement = function (parser, tagname)
+        io.write("+ ", string.rep("  ", count), tagname, "\n")
+        count = count + 1
+      end,
+    
+      EndElement = function (parser, tagname)
+        count = count - 1
+        io.write("- ", string.rep("  ", count), tagname, "\n")
+      end,
+    }
+
+Fed with the input "<to> <yes/> </to>", those handlers would print
+
+    + to
+    +   yes
+    -   yes
+    - to
+
+With this API, we do not need functions to manipulate callbacks. We manipulate them directly in the callback table. Thus, the whole API needs only three functions: one to create parsers, one to parse a piece of text, and one to close a parser. (Actually, we will implement the last two functions as methods of parser objects.) A typical use of the API could be like this:
+
+    p = lxp.new(callbacks)     -- create new parser
+    for l in io.lines() do     -- iterate over input lines
+      assert(p:parse(l))               -- parse the line
+      assert(p:parse("\n"))            -- add a newline
+    end
+    assert(p:parse())        -- finish document
+    p:close()
+
+Now let us turn our attention to the implementation. The first decision is how to represent a parser in Lua. It is quite natural to use a userdatum, but what do we need to put inside it? At least, we must keep the actual Expat parser and the callback table. We cannot store a Lua table inside a userdatum (or inside any C structure); however, we can create a reference to the table and store the reference inside the userdatum. (Remember from [Section 27.3.2](https://www.lua.org/pil/27.3.2.html#references) that a reference is a Lua-generated integer key in the registry.) Finally, we must be able to store a Lua state into a parser object, because these parser objects is all that an Expat callback receives from our program, and the callbacks need to call Lua. Therefore, the definition for a parser object is as follows:
+
+    #include <xmlparse.h>
+    
+    typedef struct lxp_userdata {
+      lua_State *L;
+      XML_Parser *parser;          /* associated expat parser */
+      int tableref;   /* table with callbacks for this parser */
+    } lxp_userdata;
+
+The next step is the function that creates parser objects. Here it is:
+
+    static int lxp_make_parser (lua_State *L) {
+      XML_Parser p;
+      lxp_userdata *xpu;
+    
+      /* (1) create a parser object */
+      xpu = (lxp_userdata *)lua_newuserdata(L,
+                                       sizeof(lxp_userdata));
+    
+      /* pre-initialize it, in case of errors */
+      xpu->tableref = LUA_REFNIL;
+      xpu->parser = NULL;
+    
+      /* set its metatable */
+      luaL_getmetatable(L, "Expat");
+      lua_setmetatable(L, -2);
+    
+      /* (2) create the Expat parser */
+      p = xpu->parser = XML_ParserCreate(NULL);
+      if (!p)
+        luaL_error(L, "XML_ParserCreate failed");
+    
+      /* (3) create and store reference to callback table */
+      luaL_checktype(L, 1, LUA_TTABLE);
+      lua_pushvalue(L, 1);  /* put table on the stack top */
+      xpu->tableref = luaL_ref(L, LUA_REGISTRYINDEX);
+    
+      /* (4) configure Expat parser */
+      XML_SetUserData(p, xpu);
+      XML_SetElementHandler(p, f_StartElement, f_EndElement);
+      XML_SetCharacterDataHandler(p, f_CharData);
+      return 1;
+    }
+
+The lxp_make_parser function has four main steps:
+
+* Its first step follows a common pattern: It first creates a userdatum; then it pre-initializes the userdatum with consistent values; and finally sets its metatable. The reason for the pre-initialization is subtle: If there is any error during the initialization, we must make sure that the finalizer (the __gc metamethod) will find the userdata in a consistent state.
+* In step 2, the function creates an Expat parser, stores it in the userdatum, and checks for errors.
+* Step 3 ensures that the first argument to the function is actually a table (the callback table), creates a reference to it, and stores the reference into the new userdatum.
+* The last step initializes the Expat parser. It sets the userdatum as the object to be passed to callback functions and it sets the callback functions. Notice that these callback functions are the same for all parsers; after all, it is impossible to dynamically create new functions in C. Instead, these fixed C functions will use the callback table to decide which Lua functions they should call each time.
+
+The next step is the parse method, which parses a piece of XML data. It gets two arguments: The parser object (the self of the method) and an optional piece of XML data. When called without any data, it informs Expat that the document has no more parts:
+
+    static int lxp_parse (lua_State *L) {
+      int status;
+      size_t len;
+      const char *s;
+      lxp_userdata *xpu;
+    
+      /* get and check first argument (should be a parser) */
+      xpu = (lxp_userdata *)luaL_checkudata(L, 1, "Expat");
+      luaL_argcheck(L, xpu, 1, "expat parser expected");
+    
+      /* get second argument (a string) */
+      s = luaL_optlstring(L, 2, NULL, &len);
+    
+      /* prepare environment for handlers: */
+      /* put callback table at stack index 3 */
+      lua_settop(L, 2);
+      lua_getref(L, xpu->tableref);
+      xpu->L = L;  /* set Lua state */
+    
+      /* call Expat to parse string */
+      status = XML_Parse(xpu->parser, s, (int)len, s == NULL);
+    
+      /* return error code */
+      lua_pushboolean(L, status);
+      return 1;
+    }
+
+When lxp_parse calls XML_Parse, the latter function will call the handlers for each relevant element that it finds in the given piece of document. Therefore, lxp_parse first prepares an environment for these handlers. There is one more detail in the call to XML_Parse: Remember that the last argument to this function tells Expat whether the given piece of text is the last one. When we call parse without an argument s will be NULL, so this last argument will be true.
+Now let us turn our attention to the callback functions f_StartElement, f_EndElement, and f_CharData. All those three functions have a similar structure: Each checks whether the callback table defines a Lua handler for its specific event and, if so, prepares the arguments and then calls that Lua handler.
+
+Let us first see the f_CharData handler. Its code is quite simple. It calls its corresponding handler in Lua (when present) with only two arguments: the parser and the character data (a string):
+
+    static void f_CharData (void *ud, const char *s, int len) {
+      lxp_userdata *xpu = (lxp_userdata *)ud;
+      lua_State *L = xpu->L;
+    
+      /* get handler */
+      lua_pushstring(L, "CharacterData");
+      lua_gettable(L, 3);
+      if (lua_isnil(L, -1)) {  /* no handler? */
+        lua_pop(L, 1);
+        return;
+      }
+    
+      lua_pushvalue(L, 1);  /* push the parser (`self') */
+      lua_pushlstring(L, s, len);  /* push Char data */
+      lua_call(L, 2, 0);  /* call the handler */
+    }
+
+Notice that all these C handlers receive a lxp_userdata structure as their first argument, due to our call to XML_SetUserData when we create the parser. Also notice how it uses the environment set by lxp_parse. First, it assumes that the callback table is at stack index 3. Second, it assumes that the parser itself is at stack index 1 (it must be there, because it should be the first argument to lxp_parse).
+The f_EndElement handler is also simple and quite similar to f_CharData. It also calls its corresponding Lua handler with two arguments: the parser and the tag name (again a string, but now null-terminated):
+
+    static void f_EndElement (void *ud, const char *name) {
+      lxp_userdata *xpu = (lxp_userdata *)ud;
+      lua_State *L = xpu->L;
+    
+      lua_pushstring(L, "EndElement");
+      lua_gettable(L, 3);
+      if (lua_isnil(L, -1)) {  /* no handler? */
+        lua_pop(L, 1);
+        return;
+      }
+    
+      lua_pushvalue(L, 1);  /* push the parser (`self') */
+      lua_pushstring(L, name);  /* push tag name */
+      lua_call(L, 2, 0);  /* call the handler */
+    }
+
+The last handler, f_StartElement, calls Lua with three arguments: the parser, the tag name, and a list of attributes. This handler is a little more complex than the others, because it needs to translate the tag's list of attributes into Lua. We will use a quite natural translation. For instance, a start tag like
+
+    <to method="post" priority="high">
+
+generates the following table of attributes:
+
+    { method = "post", priority = "high" }
+
+The implementation of f_StartElement follows:
+
+    static void f_StartElement (void *ud,
+                                const char *name,
+                                const char **atts) {
+      lxp_userdata *xpu = (lxp_userdata *)ud;
+      lua_State *L = xpu->L;
+    
+      lua_pushstring(L, "StartElement");
+      lua_gettable(L, 3);
+      if (lua_isnil(L, -1)) {  /* no handler? */
+        lua_pop(L, 1);
+        return;
+      }
+    
+      lua_pushvalue(L, 1);  /* push the parser (`self') */
+      lua_pushstring(L, name);  /* push tag name */
+    
+      /* create and fill the attribute table */
+      lua_newtable(L);
+      while (*atts) {
+        lua_pushstring(L, *atts++);
+        lua_pushstring(L, *atts++);
+        lua_settable(L, -3);
+      }
+    
+      lua_call(L, 3, 0);  /* call the handler */
+    }
+
+The last method for parsers is close. When we close a parser, we have to free all its resources, namely the Expat structure and the callback table. Remember that, due to occasional errors during its creation, a parser may not have these resources:
+
+    static int lxp_close (lua_State *L) {
+      lxp_userdata *xpu;
+    
+      xpu = (lxp_userdata *)luaL_checkudata(L, 1, "Expat");
+      luaL_argcheck(L, xpu, 1, "expat parser expected");
+    
+      /* free (unref) callback table */
+      luaL_unref(L, LUA_REGISTRYINDEX, xpu->tableref);
+      xpu->tableref = LUA_REFNIL;
+    
+      /* free Expat parser (if there is one) */
+      if (xpu->parser)
+        XML_ParserFree(xpu->parser);
+      xpu->parser = NULL;
+      return 0;
+    }
+
+Notice how we keep the parser in a consistent state as we close it, so there is no problem if we try to close it again or when the garbage collector finalizes it. Actually, we will use exactly this function as the finalizer. That ensures that every parser eventually frees its resources, even if the programmer does not close it.
+The final step is to open the library, putting all those parts together. We will use here the same scheme that we used in the object-oriented array example ([Section 28.3](https://www.lua.org/pil/28.3.html#oo-array)): We will create a metatable, put all methods inside it, and make its __index field point to itself. For that, we need a list with the parser methods:
+
+    static const struct luaL_reg lxp_meths[] = {
+      {"parse", lxp_parse},
+      {"close", lxp_close},
+      {"__gc", lxp_close},
+      {NULL, NULL}
+    };
+We also need a list with the functions of this library. As is common with OO libraries, this library has a single function, which creates new parsers:
+
+    static const struct luaL_reg lxp_funcs[] = {
+      {"new", lxp_make_parser},
+      {NULL, NULL}
+    };
+
+Finally, the open function must create the metatable, make it point to itself (through __index), and register methods and functions:
+
+    int luaopen_lxp (lua_State *L) {
+      /* create metatable */
+      luaL_newmetatable(L, "Expat");
+    
+      /* metatable.__index = metatable */
+      lua_pushliteral(L, "__index");
+      lua_pushvalue(L, -2);
+      lua_rawset(L, -3);
+    
+      /* register methods */
+      luaL_openlib (L, NULL, lxp_meths, 0);
+    
+      /* register functions (only lxp.new) */
+      luaL_openlib (L, "lxp", lxp_funcs, 0);
+      return 1;
+    }
+
+
+that all for this lesson
+
+here is the book
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/77fddce2-7193-484d-84c0-d73041ee03e5)
+
+<html>
+<body>
+<!--StartFragment-->
+Programming in Luaby Roberto IerusalimschyLua.org, December 2003ISBN 8590379817
+--
+
+
+<!--EndFragment-->
+</body>
+</html>
+
+[Programming in Lua](https://www.amazon.com/exec/obidos/ASIN/8590379817/lua-pilcontents-20)
+by Roberto Ierusalimschy
+Lua.org, December 2003
+ISBN 8590379817
+
