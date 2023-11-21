@@ -3072,3 +3072,68 @@ The reference contains descriptions and examples of all string properties and me
 
 # JavaScript String Methods
 
+<html>
+<body>
+<!--StartFragment-->
+String lengthString slice()String substring()String substr()String replace()String replaceAll()String toUpperCase()String toLowerCase()String concat() | String trim()String trimStart()String trimEnd()String padStart()String padEnd()String charAt()String charCodeAt()String split()
+-- | --
+
+
+<!--EndFragment-->
+</body>
+</html>
+
+Note
+String search methods are covered in the next chapter.
+
+## JavaScript String Length
+
+The length property returns the length of a string:
+
+Example
+let text = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+let length = text.length;
+Extracting String Parts
+
+There are 3 methods for extracting a part of a string:
+
+* slice(start, end)
+* substring(start, end)
+* substr(start, length)
+
+## JavaScript String slice()
+
+slice() extracts a part of a string and returns the extracted part in a new string.
+
+The method takes 2 parameters: start position, and end position (end not included).
+
+Example
+
+Slice out a portion of a string from position 7 to position 13:
+
+let text = "Apple, Banana, Kiwi";
+let part = text.slice(7, 13);
+
+Note
+JavaScript counts positions from zero.
+
+First position is 0.
+
+Second position is 1.
+
+Examples
+
+If you omit the second parameter, the method will slice out the rest of the string:
+
+let text = "Apple, Banana, Kiwi";
+let part = text.slice(7);
+
+If a parameter is negative, the position is counted from the end of the string:
+
+let text = "Apple, Banana, Kiwi";
+let part = text.slice(-12);
+
+This example slices out a portion of a string from position -12 to position -6:
+
+let text = "Apple, Banana, Kiwi";
+let part = text.slice(-12, -6);
