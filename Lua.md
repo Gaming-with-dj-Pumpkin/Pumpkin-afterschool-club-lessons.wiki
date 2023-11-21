@@ -1442,3 +1442,189 @@ For this simple game, you may find that a data-driven program, where you describ
 
 In this chapter, we cover how to write iterators for the generic for. We start with simple iterators, then we learn how to use all the power of the generic for to write more efficient iterators.
 
+## 7.1 – Iterators and Closures
+
+An iterator is any construction that allows you to iterate over the elements of a collection. In Lua, we typically represent iterators by functions: Each time we call that function, it returns a "next" element from the collection.
+
+Any iterator needs to keep some state between successive calls, so that it knows where it is and how to proceed from there. Closures provide an excellent mechanism for that task. Remember that a closure is a function that accesses one or more local variables from its enclosing function. Those variables keep their values across successive calls to the closure, allowing the closure to remember where it is along a traversal. Of course, to create a new closure we must also create its external local variables. Therefore, a closure construction typically involves two functions: the closure itself; and a factory, the function that creates the closure.
+
+As a simple example, let us write a simple iterator for a list. Unlike ipairs, this iterator does not return the index of each element, only the value:
+
+    function list_iter (t)
+      local i = 0
+      local n = table.getn(t)
+      return function ()
+               i = i + 1
+               if i <= n then return t[i] end
+             end
+    end
+
+In this example, list_iter is the factory. Each time we call it, it creates a new closure (the iterator itself). That closure keeps its state in its external variables (t, i, and n) so that, each time we call it, it returns a next value from the list t. When there are no more values in the list, the iterator returns nil.
+We can use such iterator with a while:
+
+    t = {10, 20, 30}
+    iter = list_iter(t)    -- creates the iterator
+    while true do
+      local element = iter()   -- calls the iterator
+      if element == nil then break end
+      print(element)
+    end
+
+However, it is easier to use the generic for. After all, it was designed for that kind of iteration:
+   
+ t = {10, 20, 30}
+    for element in list_iter(t) do
+      print(element)
+    end
+
+The generic for does all the bookkeeping from an iteration loop: It calls the iterator factory; keeps the iterator function internally, so we do not need the iter variable; calls the iterator at each new iteration; and stops the loop when the iterator returns nil. (Later we will see that the generic for actually does more than that.)
+As a more advanced example, we will write an iterator to traverse all the words from the current input file. To do this traversal, we need to keep two values: the current line and where we are in that line. With this data, we can always generate the next word. To keep it, we use two external local variables, line and pos:
+
+    function allwords ()
+      local line = io.read()  -- current line
+      local pos = 1           -- current position in the line
+      return function ()      -- iterator function
+        while line do         -- repeat while there are lines
+          local s, e = string.find(line, "%w+", pos)
+          if s then           -- found a word?
+            pos = e + 1       -- next position is after this word
+            return string.sub(line, s, e)     -- return the word
+          else
+            line = io.read()  -- word not found; try next line
+            pos = 1           -- restart from first position
+          end
+        end
+        return nil            -- no more lines: end of traversal
+      end
+    end
+
+The main part of the iterator function is the call to string.find. This call searches for a word in the current line, starting at the current position. It describes a "word" using the pattern '%w+', which matches one or more alphanumeric characters. If it finds the word, the function updates the current position to the first character after the word and returns that word. (The string.sub call extracts a substring from line between the given positions). Otherwise, the iterator reads a new line and repeats the search. If there are no more lines, it returns nil to signal the end of the iteration.
+Despite its complexity, the use of allwords is straightforward:
+
+    for word in allwords() do
+      print(word)
+    end
+
+This is a common situation with iterators: They may be difficult to write, but are easy to use. This is not a big problem; more often than not, end users programming in Lua do not define iterators, but only use those provided by the application.
+
+## 7.2 – The Semantics of the Generic for
+
+One drawback of those previous iterators is that we need to create a new closure for each new loop. For most situations, this is not a real problem. For instance, in the allwords iterator, the cost of creating one single closure is negligible compared to the cost of reading a whole file. However, in a few situations this overhead can be undesirable. In such cases, we can use the generic for itself to keep the iteration state.
+
+We saw that the generic for keeps the iterator function internally, during the loop. Actually, it keeps three values: The iterator function, an invariant state, and a control variable. Let us see the details now.
+
+The syntax for the generic for is as follows:
+
+    for <var-list> in <exp-list> do
+      <body>
+    end
+
+where <var-list> is a list of one or more variable names, separated by commas, and <exp-list> is a list of one or more expressions, also separated by commas. More often than not, the expression list has only one element, a call to an iterator factory. For instance, in the code
+
+    for k, v in pairs(t) do
+      print(k, v)
+    end
+the list of variables is k, v; the list of expressions has the single element pairs(t). Often the list of variables has only one variable too, as in
+    for line in io.lines() do
+      io.write(line, '\n')
+    end
+
+We call the first variable in the list the control variable. Its value is never nil during the loop, because when it becomes nil the loop ends.
+The first thing the for does is to evaluate the expressions after the in. These expressions should result in the three values kept by the for: the iterator function, the invariant state, and the initial value for the control variable. Like in a multiple assignment, only the last (or the only) element of the list can result in more than one value; and the number of values is adjusted to three, extra values being discarded or nils added as needed. (When we use simple iterators, the factory returns only the iterator function, so the invariant state and the control variable get nil.)
+
+After this initialization step, the for calls the iterator function with two arguments: the invariant state and the control variable. (Notice that, for the for structure, the invariant state has no meaning at all. It only gets this value from the initialization step and passes it when it calls the iterator function.) Then the for assigns the values returned by the iterator function to variables declared by its variable list. If the first value returned (the one assigned to the control variable) is nil, the loop terminates. Otherwise, the for executes its body and calls the iteration function again, repeating the process.
+
+More precisely, a construction like
+
+    for var_1, ..., var_n in explist do block end
+
+is equivalent to the following code:
+
+    do
+      local _f, _s, _var = explist
+      while true do
+        local var_1, ... , var_n = _f(_s, _var)
+        _var = var_1
+        if _var == nil then break end
+        block
+      end
+    end
+
+So, if our iterator function is f, the invariant state is s, and the initial value for the control variable is a0, the control variable will loop over the values a1 = f(s, a0), a2 = f(s, a1), and so on, until ai is nil. If the for has other variables, they simply get the extra values returned by each call to f.
+
+## 7.3 – Stateless Iterators
+
+As the name implies, a stateless iterator is an iterator that does not keep any state by itself. Therefore, we may use the same stateless iterator in multiple loops, avoiding the cost of creating new closures.
+
+On each iteration, the for loop calls its iterator function with two arguments: the invariant state and the control variable. A stateless iterator generates the next element for the iteration using only these two arguments. A typical example of this kind of iterator is ipairs, which iterates over all elements in an array, as illustrated next:
+
+    a = {"one", "two", "three"}
+    for i, v in ipairs(a) do
+      print(i, v)
+    end
+
+The state of the iteration is the table being traversed (the invariant state, which does not change during the loop), plus the current index (the control variable). Both ipairs and the iterator it returns are quite simple; we could write them in Lua as follows:
+
+    function iter (a, i)
+      i = i + 1
+      local v = a[i]
+      if v then
+        return i, v
+      end
+    end
+    
+    function ipairs (a)
+      return iter, a, 0
+    end
+
+When Lua calls ipairs(a) in a for loop, it gets three values: the iter function as the iterator, a as the invariant state, and zero as the initial value for the control variable. Then, Lua calls iter(a, 0), which results in 1, a[1] (unless a[1] is already nil). In the second iteration, it calls iter(a, 1), which results in 2, a[2], and so on, until the first nil element.
+The pairs function, which iterates over all elements in a table, is similar, except that the iterator function is the next function, which is a primitive function in Lua:
+
+    function pairs (t)
+      return next, t, nil
+    end
+
+The call next(t, k), where k is a key of the table t, returns a next key in the table, in an arbitrary order. (It returns also the value associated with that key, as a second return value.) The call next(t, nil) returns a first pair. When there are no more pairs, next returns nil.
+Some people prefer to use next directly, without calling pairs:
+
+    for k, v in next, t do
+      ...
+    end
+
+Remember that the expression list of the for loop is adjusted to three results, so Lua gets next, t, and nil, exactly what it gets when it calls pairs(t).
+
+## 7.4 – Iterators with Complex State
+
+Frequently, an iterator needs to keep more state than fits into a single invariant state and a control variable. The simplest solution is to use closures. An alternative solution is to pack all it needs into a table and use this table as the invariant state for the iteration. Using a table, an iterator can keep as much data as it needs along the loop. Moreover, it can change that data as it goes. Although the state is always the same table (and therefore invariant), the table contents change along the loop. Because such iterators have all their data in the state, they typically discard the second argument provided by the generic for (the iterator variable).
+
+As an example of this technique, we will rewrite the iterator allwords, which traverses all the words from the current input file. This time, we will keep its state using a table with two fields, line and pos.
+
+The function that starts the iteration is simple. It must return the iterator function and the initial state:
+
+    local iterator   -- to be defined later
+    
+    function allwords ()
+      local state = {line = io.read(), pos = 1}
+      return iterator, state
+    end
+
+The iterator function does the real work:
+
+    function iterator (state)
+      while state.line do        -- repeat while there are lines
+        -- search for next word
+        local s, e = string.find(state.line, "%w+", state.pos)
+        if s then                -- found a word?
+          -- update next position (after this word)
+          state.pos = e + 1
+          return string.sub(state.line, s, e)
+        else    -- word not found
+          state.line = io.read() -- try next line...
+          state.pos = 1          -- ... from first position
+        end
+      end
+      return nil                 -- no more lines: end loop
+    end
+
+Whenever it is possible, you should try to write stateless iterators, those that keep all their state in the for variables. With them, you do not create new objects when you start a loop. If you cannot fit your iteration into that model, then you should try closures. Besides being more elegant, typically a closure is more efficient than an iterator using tables: First, it is cheaper to create a closure than a table; second, access to upvalues is faster than access to table fields. Later we will see yet another way to write iterators, with coroutines. This is the most powerful solution, but a little more expensive.
+
