@@ -3834,3 +3834,48 @@ Example
 
 `let total = `Total: ${(price * (1 + VAT)).toFixed(2)}`;`
 
+Automatic replacing of expressions with real values is called string interpolation.
+
+## HTML Templates
+
+Example
+
+`let header = "Templates Literals";`
+`let tags = ["template literals", "javascript", "es6"];`
+
+`let html = `<h2>${header}</h2><ul>`;`
+`for (const x of tags) {`
+  `html += `<li>${x}</li>`;`
+`}`
+
+`html += `</ul>`;`
+
+## Browser Support
+
+Template Literals is an [ES6 feature](https://www.w3schools.com/js/js_es6.asp) (JavaScript 2015).
+
+It is supported in all modern browsers:
+
+<html>
+<body>
+<!--StartFragment-->
+Chrome | Edge | Firefox | Safari | Opera
+-- | -- | -- | -- | --
+Yes | Yes | Yes | Yes | Yes
+
+<!--EndFragment-->
+</body>
+</html>
+
+Template Literals is not supported in Internet Explorer.
+
+### Complete String Reference
+
+For a complete String reference, go to our:
+
+[Complete JavaScript String Reference](https://www.w3schools.com/jsref/jsref_obj_string.asp).
+
+The reference contains descriptions and examples of all string properties and methods.
+
+## JavaScript Numbers
+
