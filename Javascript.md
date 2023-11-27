@@ -6799,3 +6799,611 @@ const d = new Date("JANUARY, 25, 2015");
 
 ## Date Input - Parsing Dates
 
+If you have a valid date string, you can use the Date.parse() method to convert it to milliseconds.
+
+Date.parse() returns the number of milliseconds between the date and January 1, 1970:
+
+Example
+let msec = Date.parse("March 21, 2012");
+You can then use the number of milliseconds to convert it to a date object:
+
+Example
+let msec = Date.parse("March 21, 2012");
+const d = new Date(msec);
+
+### Complete JavaScript Date Reference
+
+For a complete Date reference, go to our:
+
+[Complete JavaScript Date Reference](https://www.w3schools.com/jsref/jsref_obj_date.asp).
+
+The reference contains descriptions and examples of all Date properties and methods.
+
+# JavaScript Get Date Methods
+
+## The new Date() Constructor
+
+In JavaScript, date objects are created with new Date().
+
+new Date() returns a date object with the current date and time.
+
+Get the Current Time
+
+const date = new Date();
+
+## Date Get Methods
+
+<html>
+<body>
+<!--StartFragment-->
+Method | Description
+-- | --
+getFullYear() | Get year as a four digit number (yyyy)
+getMonth() | Get month as a number (0-11)
+getDate() | Get day as a number (1-31)
+getDay() | Get weekday as a number (0-6)
+getHours() | Get hour (0-23)
+getMinutes() | Get minute (0-59)
+getSeconds() | Get second (0-59)
+getMilliseconds() | Get millisecond (0-999)
+getTime() | Get time (milliseconds since January 1, 1970)
+
+<!--EndFragment-->
+</body>
+</html>
+
+### Note 1
+
+The get methods above return Local time.
+
+Universal time (UTC) is documented at the bottom of this page.
+
+### Note 2
+
+The get methods return information from existing date objects.
+
+In a date object, the time is static. The "clock" is not "running".
+
+The time in a date object is NOT the same as current time.
+
+## The getFullYear() Method
+
+The getFullYear() method returns the year of a date as a four digit number:
+
+Examples
+
+const d = new Date("2021-03-25");
+d.getFullYear();
+const d = new Date();
+d.getFullYear();
+
+### Warning !
+
+Old JavaScript code might use the non-standard method getYear().
+
+getYear() is supposed to return a 2-digit year.
+
+getYear() is deprecated. Do not use it!
+
+## The getMonth() Method
+
+The getMonth() method returns the month of a date as a number (0-11)
+
+### Note
+
+In JavaScript, January is month number 0, February is number 1, ...
+
+Finally, December is month number 11.
+
+Examples
+
+const d = new Date("2021-03-25");
+d.getMonth();
+const d = new Date();
+d.getMonth();
+
+### Note
+
+You can use an array of names to return the month as a name:
+
+Examples
+
+const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+const d = new Date("2021-03-25");
+let month = months[d.getMonth()];
+const months = ["January", "February", "March", "April", "May", "June", "July", "August", "September", "October", "November", "December"];
+
+const d = new Date();
+let month = months[d.getMonth()];
+
+## The getDate() Method
+
+The getDate() method returns the day of a date as a number (1-31):
+
+Examples
+
+const d = new Date("2021-03-25");
+d.getDate();
+
+const d = new Date();
+d.getDate();
+
+## The getHours() Method
+
+The getHours() method returns the hours of a date as a number (0-23):
+
+Examples
+
+const d = new Date("2021-03-25");
+d.getHours();
+
+const d = new Date();
+d.getHours();
+
+## The getMinutes() Method
+
+The getMinutes() method returns the minutes of a date as a number (0-59):
+
+Examples
+
+const d = new Date("2021-03-25");
+d.getMinutes();
+
+const d = new Date();
+d.getMinutes();
+
+## The getSeconds() Method
+
+The getSeconds() method returns the seconds of a date as a number (0-59):
+
+Examples
+
+const d = new Date("2021-03-25");
+d.getSeconds();
+
+const d = new Date();
+d.getSeconds();
+
+## The getMilliseconds() Method
+
+The getMilliseconds() method returns the milliseconds of a date as a number (0-999):
+
+Examples
+
+const d = new Date("2021-03-25");
+d.getMilliseconds();
+
+const d = new Date();
+d.getMilliseconds();
+
+## The getDay() Method
+
+The getDay() method returns the weekday of a date as a number (0-6).
+
+### Note
+
+In JavaScript, the first day of the week (day 0) is Sunday.
+
+Some countries in the world consider the first day of the week to be Monday.
+
+Examples
+
+const d = new Date("2021-03-25");
+d.getDay();
+
+const d = new Date();
+d.getDay();
+
+### Note
+
+You can use an array of names, and getDay() to return weekday as a name:
+
+Examples
+
+const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+
+const d = new Date("2021-03-25");
+let day = days[d.getDay()];
+
+const days = ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"];
+
+const d = new Date();
+let day = days[d.getDay()];
+
+## The getTime() Method
+
+The getTime() method returns the number of milliseconds since January 1, 1970:
+
+Examples
+
+const d = new Date("1970-01-01");
+d.getTime();
+
+const d = new Date("2021-03-25");
+d.getTime();
+
+const d = new Date();
+d.getTime();
+
+## The Date.now() Method
+
+Date.now() returns the number of milliseconds since January 1, 1970.
+
+Examples
+
+let ms = Date.now();
+Calculate the number of years since 1970/01/01:
+
+const minute = 1000 * 60;
+const hour = minute * 60;
+const day = hour * 24;
+const year = day * 365;
+
+let years = Math.round(Date.now() / year);
+
+`Date.now()` is a static method of the Date object.
+
+You cannot use it on a date object like `myDate.now()`.
+
+The syntax is always `Date.now()`.
+
+## UTC Date Get Methods
+
+<html>
+<body>
+<!--StartFragment-->
+Method | Same As | Description
+-- | -- | --
+getUTCDate() | getDate() | Returns the UTC date
+getUTCFullYear() | getFullYear() | Returns the UTC year
+getUTCMonth() | getMonth() | Returns the UTC month
+getUTCDay() | getDay() | Returns the UTC day
+getUTCHours() | getHours() | Returns the UTC hour
+getUTCMinutes() | getMinutes() | Returns the UTC minutes
+getUTCSeconds() | getSeconds() | Returns the UTC seconds
+getUTCMilliseconds() | getMilliseconds() | Returns the UTC milliseconds
+
+<!--EndFragment-->
+</body>
+</html>
+
+UTC methods use UTC time (Coordinated Universal Time).
+
+UTC time is the same as GMT (Greenwich Mean Time).
+
+The difference between Local time and UTC time can be up to 24 hours.
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/2155975b-5981-4fb0-8e1b-ee50aa07341d)
+
+
+## The getTimezoneOffset() Method
+
+The `getTimezoneOffset()` method returns the difference (in minutes) between local time an UTC time:
+
+Example
+
+let diff = d.getTimezoneOffset();
+
+### Complete JavaScript Date Reference
+
+For a complete Date reference, go to our:
+
+[Complete JavaScript Date Reference](https://www.w3schools.com/jsref/jsref_obj_date.asp).
+
+The reference contains descriptions and examples of all Date properties and methods.
+
+# JavaScript Set Date Methods
+
+Set Date methods let you set date values (years, months, days, hours, minutes, seconds, milliseconds) for a Date Object.
+
+## Set Date Methods
+
+Set Date methods are used for setting a part of a date:
+
+<html>
+<body>
+<!--StartFragment-->
+Method | Description
+-- | --
+setDate() | Set the day as a number (1-31)
+setFullYear() | Set the year (optionally month and day)
+setHours() | Set the hour (0-23)
+setMilliseconds() | Set the milliseconds (0-999)
+setMinutes() | Set the minutes (0-59)
+setMonth() | Set the month (0-11)
+setSeconds() | Set the seconds (0-59)
+setTime() | Set the time (milliseconds since January 1, 1970)
+
+<!--EndFragment-->
+</body>
+</html>
+
+## The setFullYear() Method
+
+The setFullYear() method sets the year of a date object. In this example to 2020:
+
+Example
+
+const d = new Date();
+d.setFullYear(2020);
+
+The `setFullYear()` method can **optionally **set month and day:
+
+Example
+
+const d = new Date();
+d.setFullYear(2020, 11, 3);
+
+## The setMonth() Method
+
+The `setMonth()` method sets the month of a date object (0-11):
+
+Example
+
+const d = new Date();
+d.setMonth(11);
+
+## The setDate() Method
+
+The `setDate()` method sets the day of a date object (1-31):
+
+Example
+
+const d = new Date();
+d.setDate(15);
+
+The `setDate()` method can also be used to **add days** to a date:
+
+Example
+
+const d = new Date();
+d.setDate(d.getDate() + 50);
+
+If adding days shifts the month or year, the changes are handled automatically by the Date object.
+
+## The setHours() Method
+
+The `setHours()` method sets the hours of a date object (0-23):
+
+Example
+
+const d = new Date();
+d.setHours(22);
+
+## The setMinutes() Method
+
+The `setMinutes()` method sets the minutes of a date object (0-59):
+
+Example
+
+const d = new Date();
+d.setMinutes(30);
+
+## The setSeconds() Method
+
+The `setSeconds()` method sets the seconds of a date object (0-59):
+
+Example
+
+const d = new Date();
+d.setSeconds(30);
+
+## Compare Dates
+
+Dates can easily be compared.
+
+The following example compares today's date with January 14, 2100:
+
+Example
+
+let text = "";
+const today = new Date();
+const someday = new Date();
+someday.setFullYear(2100, 0, 14);
+
+if (someday > today) {
+  text = "Today is before January 14, 2100.";
+} else {
+  text = "Today is after January 14, 2100.";
+}
+
+JavaScript counts months from 0 to 11. January is 0. December is 11.
+
+### Complete JavaScript Date Reference
+
+For a complete Date reference, go to our:
+
+[Complete JavaScript Date Reference](https://www.w3schools.com/jsref/jsref_obj_date.asp).
+
+The reference contains descriptions and examples of all Date properties and methods.
+
+# JavaScript Math Object
+
+The JavaScript Math object allows you to perform mathematical tasks on numbers.
+
+Example
+
+Math.PI;
+
+## The Math Object
+
+Unlike other objects, the Math object has no constructor.
+
+The Math object is static.
+
+All methods and properties can be used without creating a Math object first.
+
+## Math Properties (Constants)
+
+The syntax for any Math property is : _`Math.property.`_
+
+JavaScript provides 8 mathematical constants that can be accessed as Math properties:
+
+Example
+
+Math.E        // returns Euler's number
+Math.PI       // returns PI
+Math.SQRT2    // returns the square root of 2
+Math.SQRT1_2  // returns the square root of 1/2
+Math.LN2      // returns the natural logarithm of 2
+Math.LN10     // returns the natural logarithm of 10
+Math.LOG2E    // returns base 2 logarithm of E
+Math.LOG10E   // returns base 10 logarithm of E
+
+## Math Methods
+
+The syntax for Math any methods is : `_Math.method(number)_`
+
+## Number to Integer
+
+There are 4 common methods to round a number to an integer:
+
+<html>
+<body>
+<!--StartFragment-->
+Math.round(x) | Returns x rounded to its nearest integer
+-- | --
+
+Math.ceil(x) | Returns x rounded up to its nearest integer
+
+Math.floor(x) | Returns x rounded down to its nearest integer
+
+Math.trunc(x) | Returns the integer part of x (new in ES6)
+
+<!--EndFragment-->
+</body>
+</html>Math.round(x)	Returns x rounded to its nearest integer
+Math.ceil(x)	Returns x rounded up to its nearest integer
+Math.floor(x)	Returns x rounded down to its nearest integer
+Math.trunc(x)	Returns the integer part of x ([new in ES6](https://www.w3schools.com/js/js_es6.asp))
+
+## Math.round()
+
+`Math.round(x)` returns the nearest integer:
+
+Examples
+
+Math.round(4.6);
+Math.round(4.5);
+Math.round(4.4);
+
+## Math.ceil()
+`Math.ceil(x)` returns the value of x rounded **up** to its nearest integer:
+
+Example
+
+Math.ceil(4.9);
+Math.ceil(4.7);
+Math.ceil(4.4);
+Math.ceil(4.2);
+Math.ceil(-4.2);
+
+## Math.floor()
+
+`Math.floor(x)` returns the value of x rounded **down** to its nearest integer:
+
+Example
+
+Math.floor(4.9);
+Math.floor(4.7);
+Math.floor(4.4);
+Math.floor(4.2);
+Math.floor(-4.2);
+
+## Math.trunc()
+
+`Math.trunc(x)` returns the integer part of x:
+
+Example
+
+Math.trunc(4.9);
+Math.trunc(4.7);
+Math.trunc(4.4);
+Math.trunc(4.2);
+Math.trunc(-4.2);
+
+
+## Math.sign()
+
+`Math.sign(x)` returns if x is negative, null or positive:
+
+Example
+
+Math.sign(-4);
+Math.sign(0);
+Math.sign(4);
+
+Math.trunc() and Math.sign() were added to [JavaScript 2015 - ES6](https://www.w3schools.com/js/js_es6.asp).
+
+## Math.pow()
+
+`Math.pow(x, y)` returns the value of x to the power of y:
+
+Example
+
+Math.pow(8, 2);
+
+## Math.sqrt()
+
+`Math.sqrt(x)` returns the square root of x:
+
+Example
+
+Math.sqrt(64);
+
+## Math.abs()
+
+`Math.abs(x)` returns the absolute (positive) value of x:
+
+Example
+Math.abs(-4.7);
+
+## Math.sin()
+
+`Math.sin(x)` returns the sine (a value between -1 and 1) of the angle x (given in radians).
+
+If you want to use degrees instead of radians, you have to convert degrees to radians:
+
+Angle in radians = Angle in degrees x PI / 180.
+
+Example
+
+Math.sin(90 * Math.PI / 180);     // returns 1 (the sine of 90 degrees)
+
+## Math.cos()
+
+`Math.cos(x)` returns the cosine (a value between -1 and 1) of the angle x (given in radians).
+
+If you want to use degrees instead of radians, you have to convert degrees to radians:
+
+Angle in radians = Angle in degrees x PI / 180.
+
+Example
+
+Math.cos(0 * Math.PI / 180);     // returns 1 (the cos of 0 degrees)
+
+## Math.min() and Math.max()
+
+Math.min() and Math.max() can be used to find the lowest or highest value in a list of arguments:
+
+Example
+
+Math.min(0, 150, 30, 20, -8, -200);
+
+Example
+
+Math.max(0, 150, 30, 20, -8, -200);
+
+## Math.random()
+
+`Math.random()` returns a random number between 0 (inclusive), and 1 (exclusive):
+
+Example
+
+Math.random();
+
+You will learn more about Math.random() in the next chapter of this tutorial.
+
+## The Math.log() Method
+
