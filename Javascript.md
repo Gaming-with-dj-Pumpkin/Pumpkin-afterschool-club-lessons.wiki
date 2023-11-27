@@ -5911,3 +5911,891 @@ function myFunction(value) {
   return value > 18;
 }
 
+## JavaScript Array some()
+
+The some() method checks if some array values pass a test.
+
+This example checks if some array values are larger than 18:
+
+Example
+
+const numbers = [45, 4, 9, 16, 25];
+let someOver18 = numbers.some(myFunction);
+
+function myFunction(value, index, array) {
+  return value > 18;
+}
+
+Note that the function takes 3 arguments:
+
+* The item value
+* The item index
+* The array itself
+
+## JavaScript Array indexOf()
+
+The indexOf() method searches an array for an element value and returns its position.
+
+Note: The first item has position 0, the second item has position 1, and so on.
+
+Example
+
+Search an array for the item "Apple":
+
+const fruits = ["Apple", "Orange", "Apple", "Mango"];
+let position = fruits.indexOf("Apple") + 1;
+
+Syntax
+
+`array.indexOf(item, start)`
+
+
+<html>
+<body>
+<!--StartFragment-->
+item | Required. The item to search for.
+-- | --
+start | Optional. Where to start the search. Negative values will start at the given position counting from the end, and search to the end.
+
+<!--EndFragment-->
+</body>
+</html>
+
+Array.indexOf() returns -1 if the item is not found.
+
+If the item is present more than once, it returns the position of the first occurrence.
+
+## JavaScript Array lastIndexOf()
+
+Array.lastIndexOf() is the same as Array.indexOf(), but returns the position of the last occurrence of the specified element.
+
+Example
+
+Search an array for the item "Apple":
+
+const fruits = ["Apple", "Orange", "Apple", "Mango"];
+let position = fruits.lastIndexOf("Apple") + 1;
+
+Syntax
+
+`array.lastIndexOf(item, start)`
+
+<html>
+<body>
+<!--StartFragment-->
+item | Required. The item to search for
+-- | --
+start | Optional. Where to start the search. Negative values will start at the given position counting from the end, and search to the beginning
+
+<!--EndFragment-->
+</body>
+</html>
+
+## JavaScript Array find()
+
+The find() method returns the value of the first array element that passes a test function.
+
+This example finds (returns the value of) the first element that is larger than 18:
+
+Example
+
+const numbers = [4, 9, 16, 25, 29];
+let first = numbers.find(myFunction);
+
+function myFunction(value, index, array) {
+  return value > 18;
+}
+
+Note that the function takes 3 arguments:
+
+* The item value
+* The item index
+* The array itself
+
+## Browser Support
+
+`find()` is an [ES6 feature](https://www.w3schools.com/js/js_es6.asp) (JavaScript 2015).
+
+It is supported in all modern browsers:
+
+<html>
+<body>
+<!--StartFragment-->
+Chrome | Edge | Firefox | Safari | Opera
+-- | -- | -- | -- | --
+Yes | Yes | Yes | Yes | Yes
+
+<!--EndFragment-->
+</body>
+</html>
+
+find() is not supported in Internet Explorer.
+
+## JavaScript Array findIndex()
+
+The `findIndex()` method returns the index of the first array element that passes a test function.
+
+This example finds the index of the first element that is larger than 18:
+
+Example
+
+const numbers = [4, 9, 16, 25, 29];
+let first = numbers.findIndex(myFunction);
+
+function myFunction(value, index, array) {
+  return value > 18;
+}
+
+Note that the function takes 3 arguments:
+
+* The item value
+* The item index
+* The array itself
+
+## Browser Support
+
+`findIndex()` is an [ES6 feature](https://www.w3schools.com/js/js_es6.asp) (JavaScript 2015).
+
+It is supported in all modern browsers:
+
+<html>
+<body>
+<!--StartFragment-->
+Chrome | Edge | Firefox | Safari | Opera
+-- | -- | -- | -- | --
+Yes | Yes | Yes | Yes | Yes
+
+<!--EndFragment-->
+</body>
+</html>
+
+`findIndex()` is not supported in Internet Explorer.
+
+## JavaScript Array.from()
+
+The Array.from() method returns an Array object from any object with a length property or any iterable object.
+
+Example
+
+Create an Array from a String:
+
+Array.from("ABCDEFG");
+
+## Browser Support
+
+from() is an [ES6 feature](https://www.w3schools.com/js/js_es6.asp) (JavaScript 2015).
+
+It is supported in all modern browsers:
+
+<html>
+<body>
+<!--StartFragment-->
+Chrome | Edge | Firefox | Safari | Opera
+-- | -- | -- | -- | --
+Yes | Yes | Yes | Yes | Yes
+
+<!--EndFragment-->
+</body>
+</html>
+
+`from() `is not supported in Internet Explorer.
+
+## JavaScript Array Keys()
+
+The `Array.keys()` method returns an Array Iterator object with the keys of an array.
+
+Example
+
+Create an Array Iterator object, containing the keys of the array:
+
+const fruits = ["Banana", "Orange", "Apple", "Mango"];
+const keys = fruits.keys();
+
+for (let x of keys) {
+  text += x + "<br>";
+}
+
+## Browser Support
+
+`keys()` is an [ES6 feature](https://www.w3schools.com/js/js_es6.asp) (JavaScript 2015).
+
+It is supported in all modern browsers:
+
+<html>
+<body>
+<!--StartFragment--><div class="w3-responsive" style="box-sizing: inherit; display: block; overflow-x: auto; color: rgb(0, 0, 0); font-family: Verdana, sans-serif; font-size: 15px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">
+Chrome | Edge | Firefox | Safari | Opera
+-- | -- | -- | -- | --
+Yes | Yes | Yes | Yes | Yes
+
+</div><br class="Apple-interchange-newline"><!--EndFragment-->
+</body>
+</html>
+
+`keys() `is not supported in Internet Explorer.
+
+## JavaScript Array entries()
+
+Example
+
+Create an Array Iterator, and then iterate over the key/value pairs:
+
+const fruits = ["Banana", "Orange", "Apple", "Mango"];
+const f = fruits.entries();
+
+for (let x of f) {
+  document.getElementById("demo").innerHTML += x;
+}
+
+
+The entries() method returns an Array Iterator object with key/value pairs:
+
+[0, "Banana"]
+[1, "Orange"]
+[2, "Apple"]
+[3, "Mango"]
+
+The entries() method does not change the original array.
+
+## Browser Support
+
+entries() is an [ES6 feature](https://www.w3schools.com/js/js_es6.asp) (JavaScript 2015).
+
+It is supported in all modern browsers:
+
+<html>
+<body>
+<!--StartFragment-->
+Chrome | Edge | Firefox | Safari | Opera
+-- | -- | -- | -- | --
+Yes | Yes | Yes | Yes | Yes
+
+<!--EndFragment-->
+</body>
+</html>
+
+entries() is not supported in Internet Explorer.
+
+## JavaScript Array includes()
+
+ECMAScript 2016 introduced `Array.includes()` to arrays. This allows us to check if an element is present in an array (including NaN, unlike indexOf).
+
+Example
+const fruits = ["Banana", "Orange", "Apple", "Mango"];
+
+fruits.includes("Mango"); // is true
+
+Syntax
+
+`_array.includes(search-item)_`
+
+Array.includes() allows to check for NaN values. Unlike Array.indexOf().
+
+## Browser Support
+
+includes() is an [ECMAScript 2016](https://www.w3schools.com/js/js_2016.asp) feature.
+
+It is supported in all modern browsers:
+
+<html>
+<body>
+<!--StartFragment-->
+Chrome | Edge | Firefox | Safari | Opera
+-- | -- | -- | -- | --
+Yes | Yes | Yes | Yes | Yes
+
+<!--EndFragment-->
+</body>
+</html>
+
+includes() is not supported in Internet Explorer.
+
+## JavaScript Array Spread (...)
+
+The ... operator expands an iterable (like an array) into more elements:
+
+Example
+const q1 = ["Jan", "Feb", "Mar"];
+const q2 = ["Apr", "May", "Jun"];
+const q3 = ["Jul", "Aug", "Sep"];
+const q4 = ["Oct", "Nov", "May"];
+
+const year = [...q1, ...q2, ...q3, ...q4];
+
+## Browser Support
+
+... is an [ES6 feature](https://www.w3schools.com/js/js_es6.asp) (JavaScript 2015).
+
+It is supported in all modern browsers:
+
+<html>
+<body>
+<!--StartFragment-->
+Chrome | Edge | Firefox | Safari | Opera
+-- | -- | -- | -- | --
+Yes | Yes | Yes | Yes | Yes
+
+<!--EndFragment-->
+</body>
+</html>
+
+... is not supported in Internet Explorer.
+
+### Complete Array Reference
+
+For a complete Array reference, go to our:
+
+[Complete JavaScript Array Reference](https://www.w3schools.com/jsref/jsref_obj_array.asp).
+
+The reference contains descriptions and examples of all Array properties and methods.
+
+# JavaScript Array Const
+
+## ECMAScript 2015 (ES6)
+
+In 2015, JavaScript introduced an important new keyword: `const.`
+
+It has become a common practice to declare arrays using `const:`
+
+Example
+
+_`const cars = ["Saab", "Volvo", "BMW"];`_
+
+## Cannot be Reassigned
+
+An array declared with const cannot be reassigned:
+
+Example
+
+const cars = ["Saab", "Volvo", "BMW"];
+cars = ["Toyota", "Volvo", "Audi"];    // ERROR
+
+## Arrays are Not Constants
+
+The keyword const is a little misleading.
+
+It does NOT define a constant array. It defines a constant reference to an array.
+
+Because of this, we can still change the elements of a constant array.
+
+## Elements Can be Reassigned
+
+You can change the elements of a constant array:
+
+Example
+
+// You can create a constant array:
+const cars = ["Saab", "Volvo", "BMW"];
+
+// You can change an element:
+cars[0] = "Toyota";
+
+// You can add an element:
+cars.push("Audi");
+
+## Browser Support
+
+The const keyword is not supported in Internet Explorer 10 or earlier.
+
+The following table defines the first browser versions with full support for the const keyword:
+
+<html>
+<body>
+<!--StartFragment-->
+Chrome 49 | IE 11 / Edge | Firefox 36 | Safari 10 | Opera 36
+-- | -- | -- | -- | --
+Mar, 2016 | Oct, 2013 | Feb, 2015 | Sep, 2016 | Mar, 2016
+
+<!--EndFragment-->
+</body>
+</html>
+
+## Assigned when Declared
+
+JavaScript const variables must be assigned a value when they are declared:
+
+Meaning: An array declared with const must be initialized when it is declared.
+
+Using const without initializing the array is a syntax error:
+
+Example
+
+This will not work:
+
+const cars;
+cars = ["Saab", "Volvo", "BMW"];
+
+Arrays declared with var can be initialized at any time.
+
+You can even use the array before it is declared:
+
+Example
+This is OK:
+
+cars = ["Saab", "Volvo", "BMW"];
+var cars;
+
+## Const Block Scope
+
+An array declared with const has Block Scope.
+
+An array declared in a block is not the same as an array declared outside the block:
+
+Example
+
+const cars = ["Saab", "Volvo", "BMW"];
+// Here cars[0] is "Saab"
+{
+  const cars = ["Toyota", "Volvo", "BMW"];
+  // Here cars[0] is "Toyota"
+}
+// Here cars[0] is "Saab"
+An array declared with var does not have block scope:
+
+Example
+
+var cars = ["Saab", "Volvo", "BMW"];
+// Here cars[0] is "Saab"
+{
+  var cars = ["Toyota", "Volvo", "BMW"];
+  // Here cars[0] is "Toyota"
+}
+// Here cars[0] is "Toyota"
+
+You can learn more about Block Scope in the chapter: [JavaScript Scope](https://www.w3schools.com/js/js_scope.asp).
+
+## Redeclaring Arrays
+
+Redeclaring an array declared with var is allowed anywhere in a program:
+
+Example
+
+var cars = ["Volvo", "BMW"];   // Allowed
+var cars = ["Toyota", "BMW"];  // Allowed
+cars = ["Volvo", "Saab"];      // Allowed
+
+Redeclaring or reassigning an array to `const`, in the same scope, or in the same block, is not allowed:
+
+Example
+
+var cars = ["Volvo", "BMW"];     // Allowed
+const cars = ["Volvo", "BMW"];   // Not allowed
+{
+  var cars = ["Volvo", "BMW"];   // Allowed
+  const cars = ["Volvo", "BMW"]; // Not allowed
+}
+
+Redeclaring or reassigning an existing const array, in the same scope, or in the same block, is not allowed:
+
+Example
+
+const cars = ["Volvo", "BMW"];   // Allowed
+const cars = ["Volvo", "BMW"];   // Not allowed
+var cars = ["Volvo", "BMW"];     // Not allowed
+cars = ["Volvo", "BMW"];         // Not allowed
+
+{
+  const cars = ["Volvo", "BMW"]; // Allowed
+  const cars = ["Volvo", "BMW"]; // Not allowed
+  var cars = ["Volvo", "BMW"];   // Not allowed
+  cars = ["Volvo", "BMW"];       // Not allowed
+}
+
+Redeclaring an array with const, in another scope, or in another block, is allowed:
+
+Example
+
+const cars = ["Volvo", "BMW"];   // Allowed
+{
+  const cars = ["Volvo", "BMW"]; // Allowed
+}
+{
+  const cars = ["Volvo", "BMW"]; // Allowed
+}
+
+### Complete Array Reference
+
+For a complete Array reference, go to our:
+
+[Complete JavaScript Array Reference](https://www.w3schools.com/jsref/jsref_obj_array.asp).
+
+The reference contains descriptions and examples of all Array properties and methods.
+
+## JavaScript Date Objects
+
+JavaScript Date Objects let us work with dates:
+
+**Mon Nov 27 2023 11:02:01 GMT-0500 (Eastern Standard Time)**
+
+[Year 2023](https://www.w3schools.com/js/tryit.asp?filename=tryjs_date_getfullyear)
+
+[month 27](https://www.w3schools.com/js/tryit.asp?filename=tryjs_date_getmonth)
+
+[day 27](https://www.w3schools.com/js/tryit.asp?filename=tryjs_date_getdate)
+
+[Hour 11](https://www.w3schools.com/js/tryit.asp?filename=tryjs_date_gethours)
+
+[minute 2](https://www.w3schools.com/js/tryit.asp?filename=tryjs_date_getminutes)
+
+[second 1](https://www.w3schools.com/js/tryit.asp?filename=tryjs_date_getseconds)
+
+Examples
+
+const d = new Date();
+const d = new Date("2022-03-25");
+
+### Note
+
+Date objects are static. The "clock" is not "running".
+
+The computer clock is ticking, date objects are not.
+
+## JavaScript Date Output
+
+By default, JavaScript will use the browser's time zone and display a date as a full text string:
+
+**Mon Nov 27 2023 11:02:01 GMT-0500 (Eastern Standard Time)**
+
+You will learn much more about how to display dates, later in this tutorial.
+
+## Creating Date Objects
+
+Date objects are created with the new Date() constructor.
+
+There are 9 ways to create a new date object:
+
+`new Date()`
+`new Date(date string)`
+
+`new Date(year,month)`
+`new Date(year,month,day)`
+`new Date(year,month,day,hours)`
+`new Date(year,month,day,hours,minutes)`
+`new Date(year,month,day,hours,minutes,seconds)`
+`new Date(year,month,day,hours,minutes,seconds,ms)`
+
+`new Date(milliseconds)`
+
+## JavaScript new Date()
+
+new Date() creates a date object with the current date and time:
+
+Example
+
+const d = new Date();
+
+## new Date(date string)
+
+new Date(date string) creates a date object from a date string:
+
+Examples
+
+const d = new Date("October 13, 2014 11:13:00");
+
+const d = new Date("2022-03-25");
+
+Date string formats are described in the next chapter.
+
+## new Date(year, month, ...)
+
+new Date(year, month, ...) creates a date object with a specified date and time.
+
+7 numbers specify year, month, day, hour, minute, second, and millisecond (in that order):
+
+Example
+
+const d = new Date(2018, 11, 24, 10, 33, 30, 0);
+
+### Note
+
+JavaScript counts months from 0 to 11:
+
+**January = 0.**
+
+**December = 11.**
+
+Specifying a month higher than 11, will not result in an error but add the overflow to the next year:
+
+Specifying:
+
+const d = new Date(2018, 15, 24, 10, 33, 30);
+Is the same as:
+
+const d = new Date(2019, 3, 24, 10, 33, 30);
+Specifying a day higher than max, will not result in an error but add the overflow to the next month:
+
+Specifying:
+
+const d = new Date(2018, 5, 35, 10, 33, 30);
+Is the same as:
+
+const d = new Date(2018, 6, 5, 10, 33, 30);
+
+## Using 6, 4, 3, or 2 Numbers
+
+6 numbers specify year, month, day, hour, minute, second:
+
+Example
+
+const d = new Date(2018, 11, 24, 10, 33, 30);
+5 numbers specify year, month, day, hour, and minute:
+
+Example
+
+const d = new Date(2018, 11, 24, 10, 33);
+4 numbers specify year, month, day, and hour:
+
+Example
+
+const d = new Date(2018, 11, 24, 10);
+3 numbers specify year, month, and day:
+
+Example
+
+const d = new Date(2018, 11, 24);
+2 numbers specify year and month:
+
+Example
+
+const d = new Date(2018, 11);
+
+You cannot omit month. If you supply only one parameter it will be treated as milliseconds.
+
+Example
+
+const d = new Date(2018);
+
+## Previous Century
+
+One and two digit years will be interpreted as 19xx:
+
+Example
+
+const d = new Date(99, 11, 24);
+
+Example
+
+const d = new Date(9, 11, 24);
+
+### JavaScript Stores Dates as Milliseconds
+
+JavaScript stores dates as number of milliseconds since January 01, 1970.
+
+Zero time is January 01, 1970 00:00:00 UTC.
+
+One day (24 hours) is 86 400 000 milliseconds.
+
+Now the time is: 1701100921284 milliseconds past January 01, 1970
+
+## new Date(milliseconds)
+
+new Date(milliseconds) creates a new date object as milliseconds plus zero time:
+
+Examples
+01 January 1970 plus 100 000 000 000 milliseconds is:
+
+const d = new Date(100000000000);
+January 01 1970 minus 100 000 000 000 milliseconds is:
+
+const d = new Date(-100000000000);
+January 01 1970 plus 24 hours is:
+
+const d = new Date(24 * 60 * 60 * 1000);
+// or
+const d = new Date(86400000);
+01 January 1970 plus 0 milliseconds is:
+
+const d = new Date(0);
+
+## Date Methods
+
+When a date object is created, a number of methods allow you to operate on it.
+
+Date methods allow you to get and set the year, month, day, hour, minute, second, and millisecond of date objects, using either local time or UTC (universal, or GMT) time.
+
+Date methods and time zones are covered in the next chapters.
+
+## Displaying Dates
+
+JavaScript will (by default) output dates using the toString() method. This is a string representation of the date, including the time zone. The format is specified in the ECMAScript specification:
+
+Example
+Mon Nov 27 2023 11:02:01 GMT-0500 (Eastern Standard Time)
+When you display a date object in HTML, it is automatically converted to a string, with the toString() method.
+
+Example
+const d = new Date();
+d.toString();
+The toDateString() method converts a date to a more readable format:
+
+Example
+const d = new Date();
+d.toDateString();
+The toUTCString() method converts a date to a string using the UTC standard:
+
+Example
+const d = new Date();
+d.toUTCString();
+The toISOString() method converts a date to a string using the ISO standard:
+
+Example
+const d = new Date();
+d.toISOString();
+
+
+### Complete JavaScript Date Reference
+
+For a complete Date reference, go to our:
+
+[Complete JavaScript Date Reference](https://www.w3schools.com/jsref/jsref_obj_date.asp).
+
+The reference contains descriptions and examples of all Date properties and methods.
+
+# JavaScript Date Formats
+
+## JavaScript Date Input
+
+There are generally 3 types of JavaScript date input formats:
+
+<html>
+<body>
+<!--StartFragment-->
+Type | Example
+-- | --
+ISO Date | "2015-03-25" (The International Standard)
+Short Date | "03/25/2015"
+Long Date | "Mar 25 2015" or "25 Mar 2015"
+
+<!--EndFragment-->
+</body>
+</html>
+
+The ISO format follows a strict standard in JavaScript.
+
+The other formats are not so well defined and might be browser specific.
+
+## JavaScript Date Output
+
+Independent of input format, JavaScript will (by default) output dates in full text string format:
+
+Mon Nov 27 2023 11:11:46 GMT-0500 (Eastern Standard Time)
+
+## JavaScript ISO Dates
+
+ISO 8601 is the international standard for the representation of dates and times.
+
+The ISO 8601 syntax (YYYY-MM-DD) is also the preferred JavaScript date format:
+
+Example (Complete date)
+
+const d = new Date("2015-03-25");
+
+The computed date will be relative to your time zone.
+
+Depending on your time zone, the result above will vary between March 24 and March 25.
+
+## ISO Dates (Year and Month)
+
+ISO dates can be written without specifying the day (YYYY-MM):
+
+Example
+
+const d = new Date("2015-03");
+
+Time zones will vary the result above between February 28 and March 01.
+
+## ISO Dates (Only Year)
+
+ISO dates can be written without month and day (YYYY):
+
+Example
+
+const d = new Date("2015");
+
+Time zones will vary the result above between December 31 2014 and January 01 2015.
+
+## ISO Dates (Date-Time)
+
+ISO dates can be written with added hours, minutes, and seconds (YYYY-MM-DDTHH:MM:SSZ):
+
+Example
+
+const d = new Date("2015-03-25T12:00:00Z");
+
+Date and time is separated with a capital T.
+
+UTC time is defined with a capital letter Z.
+
+If you want to modify the time relative to UTC, remove the Z and add +HH:MM or -HH:MM instead:
+
+Example
+
+const d = new Date("2015-03-25T12:00:00-06:30");
+UTC (Universal Time Coordinated) is the same as GMT (Greenwich Mean Time).
+
+Omitting T or Z in a date-time string can give different results in different browsers.
+
+## Time Zones
+
+When setting a date, without specifying the time zone, JavaScript will use the browser's time zone.
+
+When getting a date, without specifying the time zone, the result is converted to the browser's time zone.
+
+In other words: If a date/time is created in GMT (Greenwich Mean Time), the date/time will be converted to CDT (Central US Daylight Time) if a user browses from central US.
+
+## JavaScript Short Dates.
+
+Short dates are written with an "MM/DD/YYYY" syntax like this:
+
+Example
+
+const d = new Date("03/25/2015");
+
+## WARNINGS !
+
+In some browsers, months or days with no leading zeroes may produce an error:
+
+const d = new Date("2015-3-25");
+
+The behavior of "YYYY/MM/DD" is undefined.
+Some browsers will try to guess the format. Some will return NaN.
+
+const d = new Date("2015/03/25");
+
+The behavior of  "DD-MM-YYYY" is also undefined.
+Some browsers will try to guess the format. Some will return NaN.
+
+const d = new Date("25-03-2015");
+
+## JavaScript Long Dates.
+
+Long dates are most often written with a "MMM DD YYYY" syntax like this:
+
+Example
+
+const d = new Date("Mar 25 2015");
+
+Month and day can be in any order:
+
+Example
+
+const d = new Date("25 Mar 2015");
+
+And, month can be written in full (January), or abbreviated (Jan):
+
+Example
+
+const d = new Date("January 25 2015");
+
+Example
+
+const d = new Date("Jan 25 2015");
+
+Commas are ignored. Names are case insensitive:
+
+Example
+
+const d = new Date("JANUARY, 25, 2015");
+
+## Date Input - Parsing Dates
+
