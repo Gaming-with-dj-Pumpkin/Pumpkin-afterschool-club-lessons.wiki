@@ -185,3 +185,155 @@ fun main() {
 
 You can also print numbers, and perform mathematical calculations:
 
+Example
+
+fun main() {
+  println(3 + 3)
+}
+
+## The print() function
+
+There is also a print() function, which is similar to println(). The only difference is that it does not insert a new line at the end of the output:
+
+Example
+
+fun main() {
+  print("Hello World! ")
+  print("I am learning Kotlin. ")
+  print("It is awesome!")
+}
+
+Note that we have added a space character to create a space between the sentences.
+
+# Kotlin Comments
+
+
+## Kotlin Comments
+
+Comments can be used to explain Kotlin code, and to make it more readable. It can also be used to prevent execution when testing alternative code.
+
+## Single-line Comments
+
+Single-line comments starts with two forward slashes `(//)`.
+
+Any text between `//` and the end of the line is ignored by Kotlin (will not be executed).
+
+This example uses a single-line comment before a line of code:
+
+Example
+
+// This is a comment
+println("Hello World") 
+
+This example uses a single-line comment at the end of a line of code:
+
+Example
+
+println("Hello World")  // This is a comment
+
+## Multi-line Comments
+
+Multi-line comments start with `/*` and ends with `*/`.
+
+Any text between `/*` and `*/` will be ignored by Kotlin.
+
+
+This example uses a multi-line comment (a comment block) to explain the code:
+
+Example
+
+/* The code below will print the words Hello World
+to the screen, and it is amazing */
+println("Hello World")  
+
+# Kotlin Variables
+
+## Kotlin Variables
+
+Variables are containers for storing data values.
+
+To create a variable, use `var `or `val`, and assign a value to it with the equal sign `(=)`:
+
+Syntax
+
+`var variableName = value`
+`val variableName = value`
+
+Example
+
+var name = "John"
+val birthyear = 1975
+
+println(name)          // Print the value of name
+println(birthyear)     // Print the value of birthyear
+
+
+The difference between var and val is that variables declared with the var keyword can be changed/modified, while val variables cannot.
+
+## Variable Type
+
+Unlike many other programming languages, variables in Kotlin do not need to be declared with a specified type (like "String" for text or "Int" for numbers, if you are familiar with those).
+
+To create a variable in Kotlin that should store text and another that should store a number, look at the following example:
+
+
+Example
+
+var name = "John"      // String (text)
+val birthyear = 1975   // Int (number)
+
+println(name)          // Print the value of name
+println(birthyear)     // Print the value of birthyear
+
+Kotlin is smart enough to understand that "John" is a String (text), and that 1975 is an Int (number) variable.
+
+However, it is possible to specify the type if you insist:
+
+Example
+
+var name: String = "John" // String
+val birthyear: Int = 1975 // Int
+
+println(name)
+println(birthyear)
+
+You can also declare a variable without assigning the value, and assign the value later. However, this is only possible when you specify the type:
+
+Example
+
+This works fine:
+
+var name: String
+name = "John"
+println(name)
+
+Example
+
+This will generate an error:
+
+var name
+name = "John"
+println(name)
+
+Note: You will learn more about [Data Types in the next chapter](https://www.w3schools.com/kotlin/kotlin_data_types.php).
+
+## Notes on val
+
+When you create a variable with the val keyword, the value cannot be changed/reassigned.
+
+The following example will generate an error:
+
+Example
+
+val name = "John"
+name = "Robert"  // Error (Val cannot be reassigned)
+println(name)
+
+When using var, you can change the value whenever you want:
+
+Example
+
+var name = "John"
+name = "Robert"
+println(name)
+
