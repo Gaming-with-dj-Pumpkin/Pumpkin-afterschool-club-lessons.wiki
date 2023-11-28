@@ -7877,3 +7877,133 @@ Feb 2020 | Feb 2020 | Jan 2020 | Mar 2020 | Mar 2020
 </body>
 </html>
 
+## The Optional Chaining Operator (?.)
+
+The ?. operator returns undefined if an object is undefined or null (instead of throwing an error).
+
+Example
+
+// Create an object:
+const car = {type:"Fiat", model:"500", color:"white"};
+// Ask for car name:
+document.getElementById("demo").innerHTML = car?.name;
+
+The optional chaining operator is supported in all browsers since March 2020:
+
+<html>
+<body>
+<!--StartFragment--><div class="w3-responsive" style="box-sizing: inherit; display: block; overflow-x: auto; color: rgb(0, 0, 0); font-family: Verdana, sans-serif; font-size: 15px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">
+Chrome 80 | Edge 80 | Firefox 72 | Safari 13.1 | Opera 67
+-- | -- | -- | -- | --
+Feb 2020 | Feb 2020 | Jan 2020 | Mar 2020 | Mar 2020
+
+</div><br class="Apple-interchange-newline"><!--EndFragment-->
+</body>
+</html>
+
+# JavaScript if, else, and else if
+
+Conditional statements are used to perform different actions based on different conditions.
+
+## Conditional Statements
+
+Very often when you write code, you want to perform different actions for different decisions.
+
+You can use conditional statements in your code to do this.
+
+In JavaScript we have the following conditional statements:
+
+* Use if to specify a block of code to be executed, if a specified condition is true
+* Use else to specify a block of code to be executed, if the same condition is false
+* Use else if to specify a new condition to test, if the first condition is false
+* Use switch to specify many alternative blocks of code to be executed
+
+The switch statement is described in the next chapter.
+
+## The if Statement
+
+Use the if statement to specify a block of JavaScript code to be executed if a condition is true.
+
+Syntax
+
+`if (condition) {`
+  `//  block of code to be executed if the condition is true`
+`}`
+
+Note that if is in lowercase letters. Uppercase letters (If or IF) will generate a JavaScript error.
+
+Example
+
+Make a "Good day" greeting if the hour is less than 18:00:
+
+if (hour < 18) {
+  greeting = "Good day";
+}
+
+The result of greeting will be:
+
+`Good day`
+
+## The else Statement
+
+Use the else statement to specify a block of code to be executed if the condition is false.
+
+if (condition) {
+  //  block of code to be executed if the condition is true
+} else {
+  //  block of code to be executed if the condition is false
+}
+
+Example
+
+If the hour is less than 18, create a "Good day" greeting, otherwise "Good evening":
+
+if (hour < 18) {
+  greeting = "Good day";
+} else {
+  greeting = "Good evening";
+}
+
+The result of greeting will be:
+
+Good day
+
+## The else if Statement
+
+Use the else if statement to specify a new condition if the first condition is false.
+
+Syntax
+
+`if (condition1) {`
+  `//  block of code to be executed if condition1 is true`
+`} else if (condition2) {`
+  `//  block of code to be executed if the condition1 is false and condition2 is true`
+`} else {`
+  `//  block of code to be executed if the condition1 is false and condition2 is false`
+`}`
+
+
+Example
+
+If time is less than 10:00, create a "Good morning" greeting, if not, but time is less than 20:00, create a "Good day" greeting, otherwise a "Good evening":
+
+if (time < 10) {
+  greeting = "Good morning";
+} else if (time < 20) {
+  greeting = "Good day";
+} else {
+  greeting = "Good evening";
+}
+
+The result of greeting will be:
+
+Good morning
+
+### More Examples
+
+[Random link](https://www.w3schools.com/js/tryit.asp?filename=tryjs_randomlink)
+
+This example will write a link to either W3Schools or to the World Wildlife Foundation (WWF). By using a random number, there is a 50% chance for each of the links.
+
+# JavaScript Switch Statement
+
