@@ -337,3 +337,45 @@ var name = "John"
 name = "Robert"
 println(name)
 
+## So When To Use val?
+
+The val keyword is useful when you want a variable to always store the same value, like PI (3.14159...):
+
+Example
+
+val pi = 3.14159265359
+println(pi)
+
+## Display Variables
+
+Like you have seen with the examples above, the println() method is often used to display variables.
+
+To combine both text and a variable, use the + character:
+
+Example
+
+val name = "John"
+println("Hello " + name)
+You can also use the + character to add a variable to another variable:
+
+Example
+
+val firstName = "John "
+val lastName = "Doe"
+val fullName = firstName + lastName
+println(fullName)
+
+For numeric values, the + character works as a mathematical operator:
+
+Example
+
+val x = 5
+val y = 6
+println(x + y) // Print the value of x + y 
+
+From the example above, you can expect:
+
+* x stores the value 5
+* y stores the value 6
+* Then we use the `println()` method to display the value of x + y, which is 11
+
