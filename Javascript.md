@@ -7407,3 +7407,473 @@ You will learn more about Math.random() in the next chapter of this tutorial.
 
 ## The Math.log() Method
 
+Math.log(x) returns the natural logarithm of x.
+
+The natural logarithm returns the time needed to reach a certain level of growth:
+
+Examples
+
+Math.log(1);
+
+Math.log(2);
+
+Math.log(3);
+
+Math.E and Math.log() are twins.
+
+How many times must we multiply Math.E to get 10?
+
+Math.log(10);
+
+## The Math.log2() Method
+
+`Math.log2(x)` returns the base 2 logarithm of x.
+
+How many times must we multiply 2 to get 8?
+
+Math.log2(8);
+
+## The Math.log10() Method
+
+`Math.log10(x)` returns the base 10 logarithm of x.
+
+How many times must we multiply 10 to get 1000?
+
+Math.log10(1000);
+
+## JavaScript Math Methods
+
+<html>
+<body>
+<!--StartFragment-->
+Method | Description
+-- | --
+abs(x) | Returns the absolute value of x
+acos(x) | Returns the arccosine of x, in radians
+acosh(x) | Returns the hyperbolic arccosine of x
+asin(x) | Returns the arcsine of x, in radians
+asinh(x) | Returns the hyperbolic arcsine of x
+atan(x) | Returns the arctangent of x as a numeric value between -PI/2 and PI/2 radians
+atan2(y, x) | Returns the arctangent of the quotient of its arguments
+atanh(x) | Returns the hyperbolic arctangent of x
+cbrt(x) | Returns the cubic root of x
+ceil(x) | Returns x, rounded upwards to the nearest integer
+cos(x) | Returns the cosine of x (x is in radians)
+cosh(x) | Returns the hyperbolic cosine of x
+exp(x) | Returns the value of Ex
+floor(x) | Returns x, rounded downwards to the nearest integer
+log(x) | Returns the natural logarithm (base E) of x
+max(x, y, z, ..., n) | Returns the number with the highest value
+min(x, y, z, ..., n) | Returns the number with the lowest value
+pow(x, y) | Returns the value of x to the power of y
+random() | Returns a random number between 0 and 1
+round(x) | Rounds x to the nearest integer
+sign(x) | Returns if x is negative, null or positive (-1, 0, 1)
+sin(x) | Returns the sine of x (x is in radians)
+sinh(x) | Returns the hyperbolic sine of x
+sqrt(x) | Returns the square root of x
+tan(x) | Returns the tangent of an angle
+tanh(x) | Returns the hyperbolic tangent of a number
+trunc(x) | Returns the integer part of a number (x)
+
+<!--EndFragment-->
+</body>
+</html>Method	Description
+[abs(x)](https://www.w3schools.com/jsref/jsref_abs.asp)	Returns the absolute value of x
+[acos(x)](https://www.w3schools.com/jsref/jsref_acos.asp)	Returns the arccosine of x, in radians
+[acosh(x)](https://www.w3schools.com/jsref/jsref_acosh.asp)	Returns the hyperbolic arccosine of x
+[asin(x)](https://www.w3schools.com/jsref/jsref_asin.asp)	Returns the arcsine of x, in radians
+[asinh(x)](https://www.w3schools.com/jsref/jsref_asinh.asp)	Returns the hyperbolic arcsine of x
+[atan(x)](https://www.w3schools.com/jsref/jsref_atan.asp)	Returns the arctangent of x as a numeric value between -PI/2 and PI/2 radians
+[atan2(y, x)](https://www.w3schools.com/jsref/jsref_atan2.asp)	Returns the arctangent of the quotient of its arguments
+[atanh(x)](https://www.w3schools.com/jsref/jsref_atanh.asp)	Returns the hyperbolic arctangent of x
+[cbrt(x)](https://www.w3schools.com/jsref/jsref_cbrt.asp)	Returns the cubic root of x
+[ceil(x)](https://www.w3schools.com/jsref/jsref_ceil.asp)	Returns x, rounded upwards to the nearest integer
+[cos(x)](https://www.w3schools.com/jsref/jsref_cos.asp)	Returns the cosine of x (x is in radians)
+[cosh(x)](https://www.w3schools.com/jsref/jsref_cosh.asp)	Returns the hyperbolic cosine of x
+[exp(x)](https://www.w3schools.com/jsref/jsref_exp.asp)	Returns the value of Ex
+[floor(x)](https://www.w3schools.com/jsref/jsref_floor.asp)	Returns x, rounded downwards to the nearest integer
+[log(x)](https://www.w3schools.com/jsref/jsref_log.asp)	Returns the natural logarithm (base E) of x
+[max(x, y, z, ..., n)](https://www.w3schools.com/jsref/jsref_max.asp)	Returns the number with the highest value
+[min(x, y, z, ..., n)](https://www.w3schools.com/jsref/jsref_min.asp)	Returns the number with the lowest value
+[pow(x, y)](https://www.w3schools.com/jsref/jsref_pow.asp)	Returns the value of x to the power of y
+[random()](https://www.w3schools.com/jsref/jsref_random.asp)	Returns a random number between 0 and 1
+[round(x)](https://www.w3schools.com/jsref/jsref_round.asp)	Rounds x to the nearest integer
+[sign(x)](https://www.w3schools.com/jsref/jsref_sign.asp)	Returns if x is negative, null or positive (-1, 0, 1)
+[sin(x)](https://www.w3schools.com/jsref/jsref_sin.asp)	Returns the sine of x (x is in radians)
+[sinh(x)](https://www.w3schools.com/jsref/jsref_sinh.asp)	Returns the hyperbolic sine of x
+[sqrt(x)](https://www.w3schools.com/jsref/jsref_sqrt.asp)	Returns the square root of x
+[tan(x)](https://www.w3schools.com/jsref/jsref_tan.asp)	Returns the tangent of an angle
+[tanh(x)](https://www.w3schools.com/jsref/jsref_tanh.asp)	Returns the hyperbolic tangent of a number
+[trunc(x)](https://www.w3schools.com/jsref/jsref_trunc.asp)	Returns the integer part of a number (x)
+
+### Complete Math Reference
+
+For a complete reference, go to our [Complete Math Object Reference](https://www.w3schools.com/jsref/jsref_obj_math.asp).
+
+The reference contains descriptions and examples of all Math properties and methods.
+
+# JavaScript Random
+
+## Math.random()
+
+`Math.random()` returns a random number between 0 (inclusive),  and 1 (exclusive):
+
+Example
+
+// Returns a random number:
+Math.random();
+
+`Math.random()` always returns a number lower than 1.
+
+## JavaScript Random Integers
+
+`Math.random()` used with `Math.floor()` can be used to return random integers.
+
+There is no such thing as JavaScript integers.
+
+We are talking about numbers with no decimals here.
+
+Example
+
+// Returns a random integer from 0 to 9:
+Math.floor(Math.random() * 10);
+
+Example
+
+// Returns a random integer from 0 to 10:
+Math.floor(Math.random() * 11);
+
+Example
+
+// Returns a random integer from 0 to 99:
+Math.floor(Math.random() * 100);
+
+Example
+
+// Returns a random integer from 0 to 100:
+Math.floor(Math.random() * 101);
+
+Example
+
+// Returns a random integer from 1 to 10:
+Math.floor(Math.random() * 10) + 1;
+
+Example
+
+// Returns a random integer from 1 to 100:
+Math.floor(Math.random() * 100) + 1;
+
+## A Proper Random Function
+
+As you can see from the examples above, it might be a good idea to create a proper random function to use for all random integer purposes.
+
+This JavaScript function always returns a random number between min (included) and max (excluded):
+
+Example
+
+function getRndInteger(min, max) {
+  return Math.floor(Math.random() * (max - min) ) + min;
+}
+
+This JavaScript function always returns a random number between min and max (both included):
+
+Example
+function getRndInteger(min, max) {
+  return Math.floor(Math.random() * (max - min + 1) ) + min;
+}
+
+# JavaScript Booleans
+
+A JavaScript Boolean represents one of two values: true or false.
+
+## Boolean Values
+
+Very often, in programming, you will need a data type that can only have one of two values, like
+
+* YES / NO
+* ON / OFF
+* TRUE / FALSE
+
+For this, JavaScript has a **Boolean** data type. It can only take the values true or false.
+
+## The Boolean() Function
+
+You can use the `Boolean()` function to find out if an expression (or a variable) is true:
+
+Example
+
+Boolean(10 > 9)
+
+Or even easier:
+
+Example
+
+(10 > 9)
+10 > 9
+
+## Comparisons and Conditions
+
+The chapter JS Comparisons gives a full overview of comparison operators.
+
+The chapter JS Conditions gives a full overview of conditional statements.
+
+Here are some examples:
+
+<html>
+<body>
+<!--StartFragment-->
+Operator | Description | Example
+-- | -- | --
+== | equal to | if (day == "Monday")
+> | greater than | if (salary > 9000)
+< | less than | if (age < 18)
+
+<!--EndFragment-->
+</body>
+</html>
+
+The Boolean value of an expression is the basis for all JavaScript comparisons and conditions.
+
+## Everything With a "Value" is True
+
+Examples
+
+100
+
+3.14
+
+-15
+
+"Hello"
+
+"false"
+
+7 + 1 + 3.14
+
+
+## Everything Without a "Value" is False
+
+The Boolean value of 0 (zero) is false:
+
+let x = 0;
+Boolean(x);
+
+The Boolean value of -0 (minus zero) is false:
+
+let x = -0;
+Boolean(x);
+
+The Boolean value of "" (empty string) is false:
+
+let x = "";
+Boolean(x);
+
+The Boolean value of undefined is false:
+
+let x;
+Boolean(x);
+
+The Boolean value of null is false:
+
+let x = null;
+Boolean(x);
+
+The Boolean value of false is (you guessed it) false:
+
+let x = false;
+Boolean(x);
+
+The Boolean value of **NaN** is **false**:
+
+let x = 10 / "Hallo";
+Boolean(x);
+
+## JavaScript Booleans as Objects
+
+Normally JavaScript booleans are primitive values created from literals:
+
+`let x = false;`
+
+But booleans can also be defined as objects with the keyword `new`:
+
+`let y = new Boolean(false);`
+
+Example
+
+let x = false;
+let y = new Boolean(false);
+
+// typeof x returns boolean
+// typeof y returns object
+
+Do not create Boolean objects.
+
+The new keyword complicates the code and slows down execution speed.
+
+Boolean objects can produce unexpected results:
+
+When using the == operator, x and y are equal:
+
+let x = false;
+let y = new Boolean(false);
+
+When using the === operator, x and y are not equal:
+
+let x = false;
+let y = new Boolean(false);
+
+Note the difference between (x==y) and (x===y).
+
+(x == y) true or false?
+
+let x = new Boolean(false);
+let y = new Boolean(false);
+
+(x === y) true or false?
+
+let x = new Boolean(false);
+let y = new Boolean(false);
+
+Comparing two JavaScript objects always return false.
+
+### Complete Boolean Reference
+
+For a complete reference, go to our [Complete JavaScript Boolean Reference](https://www.w3schools.com/jsref/jsref_obj_boolean.asp).
+
+The reference contains descriptions and examples of all Boolean properties and methods.
+
+# JavaScript Comparison and Logical Operators
+
+Comparison and Logical operators are used to test for `true` or `false`.
+
+## Comparison Operators
+
+Comparison operators are used in logical statements to determine equality or difference between variables or values.
+
+Given that `x = 5`, the table below explains the comparison operators:
+
+<html>
+<body>
+<!--StartFragment-->
+Operator | Description | Comparing | Returns | Try it
+-- | -- | -- | -- | --
+== | equal to | x == 8 | false | Try it »
+x == 5 | true | Try it »
+x == "5" | true | Try it »
+=== | equal value and equal type | x === 5 | true | Try it »
+x === "5" | false | Try it »
+!= | not equal | x != 8 | true | Try it »
+!== | not equal value or not equal type | x !== 5 | false | Try it »
+x !== "5" | true | Try it »
+x !== 8 | true | Try it »
+> | greater than | x > 8 | false | Try it »
+< | less than | x < 8 | true | Try it »
+>= | greater than or equal to | x >= 8 | false | Try it »
+<= | less than or equal to | x <= 8 | true
+
+<!--EndFragment-->
+</body>
+</html>
+
+## How Can it be Used
+
+Comparison operators can be used in conditional statements to compare values and take action depending on the result:
+
+if (age < 18) text = "Too young to buy foods";
+
+You will learn more about the use of conditional statements in the next chapter of this tutorial.
+
+## Logical Operators
+
+Logical operators are used to determine the logic between variables or values.
+
+Given that `x = 6` and `y = 3`, the table below explains the logical operators:
+
+<html>
+<body>
+<!--StartFragment-->
+Operator | Description | Example | Try it
+-- | -- | -- | --
+&& | and | (x < 10 && y > 1) is true | Try it »
+\|\| | or | (x == 5 \|\| y == 5) is false | Try it »
+! | not | !(x == y) is true
+
+<!--EndFragment-->
+</body>
+</html>
+
+## Conditional (Ternary) Operator
+
+JavaScript also contains a conditional operator that assigns a value to a variable based on some condition.
+
+Syntax
+
+`variablename = (condition) ? value1:value2 `
+
+Example
+
+let voteable = (age < 18) ? "Too young":"Old enough";
+
+If the variable age is a value below 18, the value of the variable voteable will be "Too young", otherwise the value of voteable will be "Old enough".
+
+## Comparing Different Types
+
+Comparing data of different types may give unexpected results.
+
+When comparing a string with a number, JavaScript will convert the string to a number when doing the comparison. An empty string converts to 0. A non-numeric string converts to `NaN` which is always `false`.
+
+<html>
+<body>
+<!--StartFragment-->
+Case | Value | Try
+-- | -- | --
+2 < 12 | true | Try it »
+2 < "12" | true | Try it »
+2 < "John" | false | Try it »
+2 > "John" | false | Try it »
+2 == "John" | false | Try it »
+"2" < "12" | false | Try it »
+"2" > "12" | true | Try it »
+"2" == "12" | false
+
+<!--EndFragment-->
+</body>
+</html>
+
+When comparing two strings, "2" will be greater than "12", because (alphabetically) 1 is less than 2.
+
+To secure a proper result, variables should be converted to the proper type before comparison:
+
+age = Number(age);
+if (isNaN(age)) {
+  voteable = "Input is not a number";
+} else {
+  voteable = (age < 18) ? "Too young" : "Old enough";
+}
+
+## The Nullish Coalescing Operator (??)
+
+The `??` operator returns the first argument if it is not **nullish** (`null` or `undefined`).
+
+Otherwise it returns the second argument.
+
+Example
+
+let name = null;
+let text = "missing";
+let result = name ?? text;
+
+The nullish operator is supported in all browsers since March 2020:
+
+<html>
+<body>
+<!--StartFragment-->
+Chrome 80 | Edge 80 | Firefox 72 | Safari 13.1 | Opera 67
+-- | -- | -- | -- | --
+Feb 2020 | Feb 2020 | Jan 2020 | Mar 2020 | Mar 2020
+
+<!--EndFragment-->
+</body>
+</html>
+
