@@ -8995,3 +8995,401 @@ Chrome | Edge | Firefox | Safari | Opera
 
  # JavaScript typeof
 
+In JavaScript there are 5 different data types that can contain values:
+
+* string
+* number
+* boolean
+* object
+* function
+
+There are 6 types of objects:
+
+* Object
+* Date
+* Array
+* String
+* Number
+* Boolean
+
+And 2 data types that cannot contain values:
+
+* null
+* undefined
+
+## The typeof Operator
+
+You can use the typeof operator to find the data type of a JavaScript variable.
+
+Example
+
+typeof "John"                 // Returns "string"
+typeof 3.14                   // Returns "number"
+typeof NaN                    // Returns "number"
+typeof false                  // Returns "boolean"
+typeof [1,2,3,4]              // Returns "object"
+typeof {name:'John', age:34}  // Returns "object"
+typeof new Date()             // Returns "object"
+typeof function () {}         // Returns "function"
+typeof myCar                  // Returns "undefined" *
+typeof null                   // Returns "object"
+
+Please observe:
+
+* The data type of NaN is number
+* The data type of an array is object
+* The data type of a date is object
+* The data type of null is object
+* The data type of an undefined variable is undefined *
+* The data type of a variable that has not been assigned a value is also undefined *
+
+You cannot use typeof to determine if a JavaScript object is an array (or a date).
+
+## Primitive Data
+
+A primitive data value is a single simple data value with no additional properties and methods.
+
+The typeof operator can return one of these primitive types:
+
+* string
+* number
+* boolean
+* undefined
+
+Example
+
+typeof "John"              // Returns "string"
+typeof 3.14                // Returns "number"
+typeof true                // Returns "boolean"
+typeof false               // Returns "boolean"
+typeof x                   // Returns "undefined" (if x has no value)
+
+## Complex Data
+
+The typeof operator can return one of two complex types:
+
+* function
+* object
+
+The typeof operator returns "object" for objects, arrays, and null.
+
+The typeof operator does not return "object" for functions.
+
+Example
+
+typeof {name:'John', age:34} // Returns "object"
+typeof [1,2,3,4]             // Returns "object" (not "array", see note below)
+typeof null                  // Returns "object"
+typeof function myFunc(){}   // Returns "function"
+
+The typeof operator returns "object" for arrays because in JavaScript arrays are objects.
+
+## The Data Type of typeof
+
+The typeofoperator is not a variable. It is an operator. Operators ( + - * / ) do not have any data type.
+
+But, the typeof operator always returns a string (containing the type of the operand).
+
+## The constructor Property
+
+The constructor property returns the constructor function for all JavaScript variables.
+
+Example
+
+function isArray(myArray) {
+  return myArray.constructor.toString().indexOf("Array") > -1;
+}
+
+Or even simpler, you can check if the object is an Array function:
+
+Example
+
+function isArray(myArray) {
+  return myArray.constructor === Array;
+}
+
+You can check the constructor property to find out if an object is a Date (contains the word "Date"):
+
+Example
+
+function isDate(myDate) {
+  return myDate.constructor.toString().indexOf("Date") > -1;
+}
+
+Or even simpler, you can check if the object is a Date function:
+
+Example
+
+function isDate(myDate) {
+  return myDate.constructor === Date;
+}
+
+## Undefined
+
+In JavaScript, a variable without a value, has the value undefined. The type is also undefined.
+
+Example
+
+let car;    // Value is undefined, type is undefined
+Any variable can be emptied, by setting the value to undefined. The type will also be undefined.
+
+Example
+
+car = undefined;    // Value is undefined, type is undefined
+
+## Empty Values
+
+An empty value has nothing to do with undefined.
+
+An empty string has both a legal value and a type.
+
+Example
+
+let car = "";    // The value is "", the typeof is "string"
+
+## Null
+
+In JavaScript null is "nothing". It is supposed to be something that doesn't exist.
+
+Unfortunately, in JavaScript, the data type of null is an object.
+
+You can consider it a bug in JavaScript that typeof null is an object. It should be null.
+
+You can empty an object by setting it to null:
+
+Example
+
+let person = {firstName:"John", lastName:"Doe", age:50, eyeColor:"blue"};
+person = null;    // Now value is null, but type is still an object
+You can also empty an object by setting it to undefined:
+
+Example
+
+let person = {firstName:"John", lastName:"Doe", age:50, eyeColor:"blue"};
+person = undefined;   // Now both value and type is undefined
+
+## Difference Between Undefined and Null
+
+undefined and null are equal in value but different in type:
+
+typeof undefined           // undefined
+typeof null                // object
+
+null === undefined         // false
+null == undefined          // true
+
+## The instanceof Operator
+
+The instanceof operator returns true if an object is an instance of the specified object:
+
+Example
+
+const cars = ["Saab", "Volvo", "BMW"];
+
+(cars instanceof Array);
+(cars instanceof Object);
+(cars instanceof String);
+(cars instanceof Number);
+
+## The void Operator
+
+The void operator evaluates an expression and returns undefined. This operator is often used to obtain the undefined primitive value, using "void(0)" (useful when evaluating an expression without using the return value).
+
+Example
+`<a href="javascript:void(0);">`
+  `Useless link`
+`</a>`
+
+`<a href="javascript:void(document.body.style.backgroundColor='red');">`
+  `Click me to change the background color of body to red`
+`</a>`
+
+
+# JavaScript Type Conversion
+
+* Converting Strings to Numbers
+* Converting Numbers to Strings
+* Converting Dates to Numbers
+* Converting Numbers to Dates
+* Converting Booleans to Numbers
+* Converting Numbers to Booleans
+
+## JavaScript Type Conversion
+
+JavaScript variables can be converted to a new variable and another data type:
+
+* By the use of a JavaScript function
+* Automatically by JavaScript itself
+
+## Converting Strings to Numbers
+
+The global method Number() converts a variable (or a value) into a number.
+
+A numeric string (like "3.14") converts to a number (like 3.14).
+
+An empty string (like "") converts to 0.
+
+A non numeric string (like "John") converts to NaN (Not a Number).
+
+Examples
+
+These will convert:
+
+Number("3.14")
+Number(Math.PI)
+Number(" ")
+Number("")
+
+These will not convert:
+
+Number("99 88")
+Number("John")
+
+## Number Methods
+
+In the chapter [Number Methods](https://www.w3schools.com/js/js_number_methods.asp), you will find more methods that can be used to convert strings to numbers:
+
+<html>
+<body>
+<!--StartFragment-->
+Method | Description
+-- | --
+Number() | Returns a number, converted from its argument
+
+parseFloat() | Parses a string and returns a floating point number
+parseInt() | Parses a string and returns an integer
+
+<!--EndFragment-->
+</body>
+</html>
+
+## The Unary + Operator
+
+The unary + operator can be used to convert a variable to a number:
+
+Example
+
+let y = "5";      // y is a string
+let x = + y;      // x is a number
+
+
+If the variable cannot be converted, it will still become a number, but with the value NaN (Not a Number):
+
+Example
+
+let y = "John";   // y is a string
+let x = + y;      // x is a number (NaN)
+
+## Converting Numbers to Strings
+
+The global method String() can convert numbers to strings.
+
+It can be used on any type of numbers, literals, variables, or expressions:
+
+Example
+
+String(x)         // returns a string from a number variable x
+String(123)       // returns a string from a number literal 123
+String(100 + 23)  // returns a string from a number from an expression
+
+The Number method toString() does the same.
+
+Example
+
+x.toString()
+(123).toString()
+(100 + 23).toString()
+
+## More Methods
+
+In the chapter [Number Methods](https://www.w3schools.com/js/js_number_methods.asp), you will find more methods that can be used to convert numbers to strings:
+
+<html>
+<body>
+<!--StartFragment-->
+Method | Description
+-- | --
+toExponential() | Returns a string, with a number rounded and written using exponential notation.
+toFixed() | Returns a string, with a number rounded and written with a specified number of decimals.
+toPrecision() | Returns a string, with a number written with a specified length
+
+<!--EndFragment-->
+</body>
+</html>
+
+## Converting Dates to Numbers
+
+The global method Number() can be used to convert dates to numbers.
+
+d = new Date();
+Number(d)          // returns 1404568027739
+The date method getTime() does the same.
+
+d = new Date();
+d.getTime()        // returns 1404568027739
+
+
+## Converting Dates to Strings
+
+The global method String() can convert dates to strings.
+
+String(Date())  // returns "Thu Jul 17 2014 15:38:19 GMT+0200 (W. Europe Daylight Time)"
+
+The Date method toString() does the same.
+
+Example
+
+Date().toString()  // returns "Thu Jul 17 2014 15:38:19 GMT+0200 (W. Europe Daylight Time)"
+
+In the chapter [Date Methods](https://www.w3schools.com/js/js_date_methods.asp), you will find more methods that can be used to convert dates to strings:
+
+<html>
+<body>
+<!--StartFragment-->
+Method | Description
+-- | --
+getDate() | Get the day as a number (1-31)
+getDay() | Get the weekday a number (0-6)
+getFullYear() | Get the four digit year (yyyy)
+getHours() | Get the hour (0-23)
+getMilliseconds() | Get the milliseconds (0-999)
+getMinutes() | Get the minutes (0-59)
+getMonth() | Get the month (0-11)
+getSeconds() | Get the seconds (0-59)
+getTime() | Get the time (milliseconds since January 1, 1970)
+
+<br class="Apple-interchange-newline"><!--EndFragment-->
+</body>
+</html>
+
+## Converting Booleans to Numbers
+
+The global method Number() can also convert booleans to numbers.
+
+Number(false)     // returns 0
+Number(true)      // returns 1
+
+## Converting Booleans to Strings
+
+The global method `String()` can convert booleans to strings.
+
+String(false)      // returns "false"
+String(true)       // returns "true"
+
+The Boolean method `toString()` does the same.
+
+false.toString()   // returns "false"
+true.toString()    // returns "true"
+
+## Automatic Type Conversion
+
+When JavaScript tries to operate on a "wrong" data type, it will try to convert the value to a "right" type.
+
+The result is not always what you expect:
+
+5 + null    // returns 5         because null is converted to 0
+"5" + null  // returns "5null"   because null is converted to "null"
+"5" + 2     // returns "52"      because 2 is converted to "2"
+"5" - 2     // returns 3         because "5" is converted to 5
+"5" * "2"   // returns 10        because "5" and "2" are converted to 5 and 2
+
