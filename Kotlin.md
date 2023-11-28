@@ -161,3 +161,27 @@ fun main(args : Array<String>) {
 Note: This is no longer required, and the program will run fine without it. However, it will not do any harm if you have been using it in the past, and will continue to use it.
 
 
+# Kotlin Output (Print Text)
+
+## Kotlin Output (Print)
+
+The `println()` function is used to output `values/print text:`
+
+Example
+
+fun main() {
+  println("Hello World")
+}
+
+You can add as many `println()` functions as you want. Note that it will add a new line for each function:
+
+Example
+
+fun main() {
+  println("Hello World!")
+  println("I am learning Kotlin.")
+  println("It is awesome!")
+}
+
+You can also print numbers, and perform mathematical calculations:
+
