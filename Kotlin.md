@@ -379,3 +379,507 @@ From the example above, you can expect:
 * y stores the value 6
 * Then we use the `println()` method to display the value of x + y, which is 11
 
+## Variable Names
+
+A variable can have a short name (like x and y) or more descriptive names (age, sum, totalVolume).
+
+The general rule for Kotlin variables are:
+
+* Names can contain letters, digits, underscores, and dollar signs
+* Names should start with a letter
+* Names can also begin with $ and _ (but we will not use it in this tutorial)
+* Names are case sensitive ("myVar" and "myvar" are different variables)
+* Names should start with a lowercase letter and it cannot contain whitespace
+* Reserved words (like Kotlin keywords, such as var or String) cannot be used as names
+
+## camelCase variables
+
+You might notice that we used firstName and lastName as variable names in the example above, instead of firstname and lastname. This is called "camelCase", and it is considered as good practice as it makes it easier to read when you have a variable name with different words in it, for example "myFavoriteFood", "rateActionMovies" etc.
+
+# Kotlin Data Types
+
+## Kotlin Data Types
+
+In Kotlin, the type of a variable is decided by its value:
+
+Example
+
+val myNum = 5             // Int
+val myDoubleNum = 5.99    // Double
+val myLetter = 'D'        // Char
+val myBoolean = true      // Boolean
+val myText = "Hello"      // String
+
+However, you learned from the previous chapter that it is possible to specify the type if you want:
+
+Example
+
+val myNum: Int = 5                // Int
+val myDoubleNum: Double = 5.99    // Double
+val myLetter: Char = 'D'          // Char
+val myBoolean: Boolean = true     // Boolean
+val myText: String = "Hello"      // String
+
+Sometimes you have to specify the type, and often you don't. Anyhow, it is good to know what the different types represent.
+
+You will learn more about when you need to specify the type later.
+
+Data types are divided into different groups:
+
+* Numbers
+* Characters
+* Booleans
+* Strings
+* Arrays
+
+## Numbers
+
+Number types are divided into two groups:
+
+Integer types store whole numbers, positive or negative (such as 123 or -456), without decimals. Valid types are Byte, Short, Int and Long.
+
+Floating point types represent numbers with a fractional part, containing one or more decimals. There are two types: Float and Double.
+
+If you don't specify the type for a numeric variable, it is most often returned as Int for whole numbers and Double for floating point numbers.
+
+## Integer Types
+
+### Byte
+
+The Byte data type can store whole numbers from -128 to 127. This can be used instead of Int or other integer types to save memory when you are certain that the value will be within -128 and 127:
+
+Example
+
+val myNum: Byte = 100
+println(myNum)
+
+## Short
+
+The Short data type can store whole numbers from -32768 to 32767:
+
+Example
+
+val myNum: Short = 5000
+println(myNum)
+
+## Int
+
+The Int data type can store whole numbers from -2147483648 to 2147483647:
+
+Example
+
+val myNum: Int = 100000
+println(myNum)
+
+## Long
+
+The Long data type can store whole numbers from -9223372036854775807 to 9223372036854775807. This is used when Int is not large enough to store the value. Optionally, you can end the value with an "L":
+
+Example
+
+val myNum: Long = 15000000000L
+println(myNum)
+
+## Difference Between Int and Long
+
+A whole number is an `Int` as long as it is up to 2147483647. If it goes beyond that, it is defined as `Long`:
+
+Example
+
+val myNum1 = 2147483647  // Int
+val myNum2 = 2147483648  // Long
+
+## Floating Point Types
+
+Floating point types represent numbers with a decimal, such as 9.99 or 3.14515.
+
+The Float and Double data types can store fractional numbers:
+
+Float Example
+
+val myNum: Float = 5.75F
+println(myNum)
+
+Double Example
+
+val myNum: Double = 19.99
+println(myNum)
+
+Use `Float` or `Double?`
+
+The precision of a floating point value indicates how many digits the value can have after the decimal point. The precision of Float is only six or seven decimal digits, while Double variables have a precision of about 15 digits. Therefore it is safer to use Double for most calculations.
+
+Also note that you should end the value of a Float type with an "F".
+
+## Scientific Numbers
+
+A floating point number can also be a scientific number with an "e" or "E" to indicate the power of 10:
+
+Example
+
+val myNum1: Float = 35E3F
+val myNum2: Double = 12E4
+println(myNum1)
+println(myNum2)
+
+## Booleans
+
+The Boolean data type and can only take the values true or false:
+
+Example
+
+val isKotlinFun: Boolean = true
+val isFishTasty: Boolean = false
+println(isKotlinFun)   // Outputs true
+println(isFishTasty)   // Outputs false 
+
+Boolean values are mostly used for conditional testing, which you will learn more about in a later chapter.
+
+## Characters
+
+The Char data type is used to store a single character. A char value must be surrounded by single quotes, like 'A' or 'c':
+
+Example
+
+val myGrade: Char = 'B'
+println(myGrade)
+
+Unlike Java, you cannot use ASCII values to display certain characters. The value 66 would output a "B" in Java, but will generate an error in Kotlin:
+
+Example
+
+val myLetter: Char = 66
+println(myLetter) // Error
+
+## Strings
+
+The String data type is used to store a sequence of characters (text). String values must be surrounded by double quotes:
+
+Example
+
+val myText: String = "Hello World"
+println(myText)
+
+You will learn more about strings in [the Strings chapter](https://www.w3schools.com/kotlin/kotlin_strings.php).
+
+## Arrays
+
+Arrays are used to store multiple values in a single variable, instead of declaring separate variables for each value.
+
+You will learn more about arrays in [the Arrays chapter](https://www.w3schools.com/kotlin/kotlin_arrays.php).
+
+## Type Conversion
+
+Type conversion is when you convert the value of one data type to another type.
+
+In Kotlin, numeric type conversion is different from [Java](https://www.w3schools.com/java/default.asp). For example, it is not possible to convert an Int type to a Long type with the following code:
+
+Example
+
+val x: Int = 5
+val y: Long = x
+println(y) // Error: Type mismatch 
+
+To convert a numeric data type to another type, you must use one of the following functions: `toByte(), toShort(), toInt(), toLong(), toFloat(), toDouble() or toChar():`
+
+Example
+
+val x: Int = 5
+val y: Long = x.toLong()
+println(y)
+
+# Kotlin Operators
+
+## Kotlin Operators
+
+Operators are used to perform operations on variables and values.
+
+The value is called an operand, while the operation (to be performed between the two operands) is defined by an operator:
+
+<html>
+<body>
+<!--StartFragment-->
+Operand | Operator | Operand
+-- | -- | --
+100 | + | 50
+
+<br class="Apple-interchange-newline"><!--EndFragment-->
+</body>
+</html>
+
+In the example below, the numbers 100 and 50 are operands, and the `+` sign is an operator:
+
+Example
+
+var x = 100 + 50
+
+Although the + operator is often used to add together two values, like in the example above, it can also be used to add together a variable and a value, or a variable and a variable:
+
+Example
+
+var sum1 = 100 + 50       // 150 (100 + 50)
+var sum2 = sum1 + 250     // 400 (150 + 250)
+var sum3 = sum2 + sum2    // 800 (400 + 400)
+
+Kotlin divides the operators into the following groups:
+
+* Arithmetic operators
+* Assignment operators
+* Comparison operators
+* Logical operators
+
+## Arithmetic Operators
+
+Arithmetic operators are used to perform common mathematical operations.
+
+<html>
+<body>
+<!--StartFragment--><div class="w3-responsive" style="box-sizing: inherit; display: block; overflow-x: auto; color: rgb(0, 0, 0); font-family: Verdana, sans-serif; font-size: 15px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">
+Operator | Name | Description | Example | Try it
+-- | -- | -- | -- | --
++ | Addition | Adds together two values | x + y | Try it »
+- | Subtraction | Subtracts one value from another | x - y | Try it »
+* | Multiplication | Multiplies two values | x * y | Try it »
+/ | Division | Divides one value from another | x / y | Try it »
+% | Modulus | Returns the division remainder | x % y | Try it »
+++ | Increment | Increases the value by 1 | ++x | Try it »
+-- | Decrement | Decreases the value by 1 | --x | Try it »
+
+</div><br class="Apple-interchange-newline"><!--EndFragment-->
+</body>
+</html>
+
+## Kotlin Assignment Operators
+
+Assignment operators are used to assign values to variables.
+
+In the example below, we use the assignment operator (=) to assign the value 10 to a variable called x:
+
+Example
+
+var x = 10
+
+The addition assignment operator (+=) adds a value to a variable:
+
+Example
+var x = 10
+x += 5
+
+A list of all assignment operators:
+
+<html>
+<body>
+<!--StartFragment-->
+Operator | Example | Same As | Try it
+-- | -- | -- | --
+= | x = 5 | x = 5 | Try it »
++= | x += 3 | x = x + 3 | Try it »
+-= | x -= 3 | x = x - 3 | Try it »
+*= | x *= 3 | x = x * 3 | Try it »
+/= | x /= 3 | x = x / 3 | Try it »
+%= | x %= 3 | x = x % 3 | Try it »
+
+<!--EndFragment-->
+</body>
+</html>
+
+## Kotlin Comparison Operators
+
+Comparison operators are used to compare two values, and returns a Boolean value: either true or false.
+
+<html>
+<body>
+<!--StartFragment-->
+Operator | Name | Example | Try it
+-- | -- | -- | --
+== | Equal to | x == y | Try it »
+!= | Not equal | x != y | Try it »
+> | Greater than | x > y | Try it »
+< | Less than | x < y | Try it »
+>= | Greater than or equal to | x >= y | Try it »
+<= | Less than or equal to | x <= y
+
+<!--EndFragment-->
+</body>
+</html>
+
+You will learn much more about Booleans in the [Boolean](https://www.w3schools.com/kotlin/kotlin_booleans.php) chapter and [Conditions](https://www.w3schools.com/kotlin/kotlin_conditions.php).
+
+## Kotlin Logical Operators
+
+Logical operators are used to determine the logic between variables or values:
+
+<html>
+<body>
+<!--StartFragment-->
+Operator | Name | Description | Example | Try it
+-- | -- | -- | -- | --
+&& | Logical and | Returns true if both statements are true | x < 5 &&  x < 10 | Try it »
+\|\| | Logical or | Returns true if one of the statements is true | x < 5 \|\| x < 4 | Try it »
+! | Logical not | Reverse the result, returns false if the result is true |   | Try it »
+
+<br class="Apple-interchange-newline"><!--EndFragment-->
+</body>
+</html>
+
+# Kotlin Strings
+
+## Kotlin Strings
+
+Strings are used for storing text.
+
+A string contains a collection of characters surrounded by double quotes:
+
+Example
+
+var greeting = "Hello"
+
+Unlike [Java](https://www.w3schools.com/java/default.asp), you do not have to specify that the variable should be a String. Kotlin is smart enough to understand that the greeting variable in the example above is a String because of the double quotes.
+
+However, just like with other data types, you can specify the type if you insist:
+
+Example
+
+var greeting: String = "Hello"
+
+Note: If you want to create a String without assigning the value (and assign the value later), you must specify the type while declaring the variable:
+
+Example                              |         Example
+
+This works fine:                     |           This will generate an error:
+
+var name: String
+name = "John"
+println(name)                                                  var name
+                                                  name = "John"
+                                                  println(name)
+
+## Access a String
+
+To access the characters (elements) of a string, you must refer to the index number inside square brackets.
+
+String indexes start with 0. In the example below, we access the first and third element in txt:
+
+Example
+
+var txt = "Hello World"
+println(txt[0]) // first element (H)
+println(txt[2]) // third element (l)
+
+[0] is the first element. [1] is the second element, [2] is the third element, etc.
+
+## String Length
+
+A String in Kotlin is an object, which contain properties and functions that can perform certain operations on strings, by writing a dot character (.) after the specific string variable. For example, the length of a string can be found with the length property:
+
+Example
+
+var txt = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+println("The length of the txt string is: " + txt.length)
+
+## String Length
+
+A String in Kotlin is an object, which contain properties and functions that can perform certain operations on strings, by writing a dot character (.) after the specific string variable. For example, the length of a string can be found with the length property:
+
+Example
+
+var txt = "ABCDEFGHIJKLMNOPQRSTUVWXYZ"
+println("The length of the txt string is: " + txt.length)
+
+## Comparing Strings
+
+The compareTo(string) function compares two strings and returns 0 if both are equal:
+
+Example
+
+var txt1 = "Hello World"
+var txt2 = "Hello World"
+println(txt1.compareTo(txt2))  // Outputs 0 (they are equal)
+
+## Finding a String in a String
+
+The indexOf() function returns the index (the position) of the first occurrence of a specified text in a string (including whitespace):
+
+Example
+
+var txt = "Please locate where 'locate' occurs!"
+println(txt.indexOf("locate"))  // Outputs 7
+
+Remember that Kotlin counts positions from zero.
+0 is the first position in a string, 1 is the second, 2 is the third ...
+
+## Quotes Inside a String
+
+To use quotes inside a string, use single quotes ('):
+
+Example
+
+var txt1 = "It's alright"
+var txt2 = "That's great"
+
+## String Concatenation
+
+The + operator can be used between strings to add them together to make a new string. This is called concatenation:
+
+Example
+
+var firstName = "John"
+var lastName = "Doe"
+println(firstName + " " + lastName)
+
+Note that we have added an empty text (" ") to create a space between firstName and lastName on print.
+
+You can also use the `plus()` function to concatenate two strings:
+
+Example
+
+var firstName = "John "
+var lastName = "Doe"
+println(firstName.plus(lastName))
+
+
+## String Templates/Interpolation
+
+Instead of concatenation, you can also use "string templates", which is an easy way to add variables and expressions inside a string.
+
+Just refer to the variable with the `$ ` symbol:
+
+Example
+var firstName = "John"
+var lastName = "Doe"
+println("My name is $firstName $lastName")
+
+"String Templates" is a popular feature of Kotlin, as it reduces the amount of code. For example, you do not have to specify a whitespace between firstName and lastName, like we did in the concatenation example.
+
+# Kotlin Booleans
+
+## Kotlin Booleans
+
+Very often, in programming, you will need a data type that can only have one of two values, like:
+
+* YES / NO
+* ON / OFF
+* TRUE / FALSE
+
+For this, Kotlin has a Boolean data type, which can take the values true or false.
+
+## Boolean Values
+
+A boolean type can be declared with the Boolean keyword and can only take the values true or false:
+
+Example
+
+val isKotlinFun: Boolean = true
+val isFishTasty: Boolean = false
+println(isKotlinFun)   // Outputs true
+println(isFishTasty)   // Outputs false 
+
+Just like you have learned with other data types in the previous chapters, the example above can also be written without specifying the type, as Kotlin is smart enough to understand that the variables are Booleans:
+
+Example
+
+val isKotlinFun = true
+val isFishTasty = false
+println(isKotlinFun)   // Outputs true
+println(isFishTasty)   // Outputs false 
+
