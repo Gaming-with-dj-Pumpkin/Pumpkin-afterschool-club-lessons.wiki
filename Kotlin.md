@@ -883,3 +883,38 @@ val isFishTasty = false
 println(isKotlinFun)   // Outputs true
 println(isFishTasty)   // Outputs false 
 
+## Boolean Expression
+
+A Boolean expression returns a Boolean value: `true `or `false`.
+
+You can use a comparison operator, such as the greater than (`>`) operator to find out if an expression (or a variable) is true:
+
+Example
+
+val x = 10
+val y = 9
+println(x > y) // Returns true, because 10 is greater than 9
+
+Or even easier:
+
+Example
+
+println(10 > 9) // Returns true, because 10 is greater than 9
+
+In the examples below, we use the equal to (`==`) operator to evaluate an expression:
+
+Example
+
+val x = 10;
+println(x == 10); // Returns true, because the value of x is equal to 10
+
+Example
+
+println(10 == 15); // Returns false, because 10 is not equal to 15
+
+The Boolean value of an expression is the basis for all Kotlin comparisons and conditions.
+
+You will learn more about conditions in the next chapter.
+
+# Kotlin If ... Else
+
