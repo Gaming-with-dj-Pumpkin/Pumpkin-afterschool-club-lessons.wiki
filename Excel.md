@@ -1728,3 +1728,144 @@ Function	Description
 
 here is a link to the W3school lessons: 
 [W3school exel](https://www.w3schools.com/excel/excel_formatting.php)
+
+# Excel Formatting
+
+## Formatting
+
+Excel has many ways to format and style a spreadsheet.
+
+Why format and style your spreadsheet?
+
+* Make it easier to read and understand
+* Make it more delicate
+
+Styling is about changing the looks of cells, such as changing colors, font, font sizes, borders, number formats, and so on.
+
+The most used styling functions are:
+
+* Colors
+* Fonts
+* Borders
+* Number formats
+* Grids
+
+There are two ways to access the styling commands in Excel:
+
+1. The Ribbon
+1. Formatting menu, by right clicking cells
+
+Read more about the Ribbon in the [Excel overview chapter.](https://www.w3schools.com/excel/excel_overview.php)
+
+## Styling Commands in Ribbon
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/41d41f0d-fbfb-4757-b15d-0ba1c316335d)
+
+
+The Ribbon can be expanded by clicking the arrow/caret-down icon on the right side. This gives access to more commands:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/b9cbcf34-570e-42a2-8517-d33eb77b79db)
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/52639459-6641-4025-9d17-0d02ed36e8af)
+
+
+## Styling Commands, Right Clicking Cells
+
+You can also right-click on any cell to style it:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/84a80e69-5d79-4737-a598-96110b5fc52c)
+
+Styling commands can be accessed from both views.
+
+## Chapter summary
+
+Formatting is used to make spreadsheets more readable. There are many ways to add styles. The most common ones are; Color, Font, Number format and Grids.
+
+# Excel Format Painter
+
+## Format Painter
+
+The format painter is a command which lets you copy formatting from one cell to another.
+
+It is a great tool, which saves you lots of time!
+
+The Format painter can be used to copy to single cells or ranges.
+
+Format Painter is used by clicking on its button in the Ribbon, found in the Clipboard group.
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/a955791f-eb98-46cf-ade1-7a6c7657777f)
+
+## How To Use the Format Painter
+
+1. Select the cell that you want to copy
+1. Click the Format Painter button
+1. Select a cell or range
+
+Let's try some examples and copy formats with Colors and font Characteristics, such as bold, italic and underline:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/f29f5e70-260a-4c9b-a523-20d354db0fed)
+
+Copy the red color from `A1` to `B1.`
+
+Step by step:
+
+1. Select `A1`
+1. Click the Format Painter button
+1. Select `B1`
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/dd8f4ba6-d1ea-4a53-ac91-402cd4f781b4)
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/603734ec-00c5-426c-befe-721b3391c39b)
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/dfbfea8b-a6d9-4092-b435-5e11cd7e0c72)
+
+Notice the dotted border around A1. This indicates that the format is copied and ready for pasting. Let's paste it to B1!
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/21912a07-7aa8-44cc-8e35-6d23ca7b78f2)
+
+**Great job!**
+
+## Copy and Paste Color to Multiple Cells
+
+Copy B2 to C2. That is right, let's try to paste to a range of two cells!
+
+1. Select A2
+1. Click the Format Painter button
+1. Select B2 and hold an drag to C2
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/b92a12b8-56b9-4fda-9ed6-041aca336c76)
+
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/9faf24ba-4af8-490e-89bd-fe5c829ba606)
+
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/52b67cc3-843f-4287-8a9b-e8034596d0fd)
+
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/8124a4fe-6683-49d8-b808-a08460a99506)
+
+
+That's the way! The format painter can be used for single cells and on ranges.
+
+## Copy Font Characteristics
+
+Last example. Copy the Font Characteristics from A4:A6 to B4:B6.
+
+Step by step:
+
+1. Mark A4:A6
+1. Click the Format Painter button
+1. Drag and mark B4:B6
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/ecc47c9d-148c-466d-8fa9-c41f3e4a5cd7)
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/7ca12246-732e-4743-96c8-0ed444d0d14e)
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/331f22a6-7f9c-4eb0-bebf-13b0f05261cb)
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/c7c50ee9-c2e7-4a30-ba39-91ae5ebade7d)
+
+**Good job!**
+
+# Excel Format Colors
+
