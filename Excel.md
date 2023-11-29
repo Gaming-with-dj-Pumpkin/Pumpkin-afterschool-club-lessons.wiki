@@ -2104,3 +2104,258 @@ Fonts can be changed in four different ways: color, font name, size and other ch
 
 # Excel Format Borders
 
+## Format Borders
+
+Borders can be added and removed. Colors and style can be changed.
+
+Why format borders?
+
+* Make the document more readable and understandable
+* Emphasizing key points
+
+The Borders menu is accessed in the Ribbon, in the Font group.
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/f9a13540-193c-46b5-bf2c-86b9bf540a3b)
+
+
+The button remembers the border you used last time.
+
+## Adding Borders
+
+Borders are added by clicking the Borders button.
+
+The default border is black underline.
+
+Changing the border type, style or color is a choice you make.
+
+The option button next to the Border command gives options for more types of borders.
+
+Clicking the option button gives an overview of the different border options.
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/1d60b3dd-fb4e-4b86-9533-462aba7ee5a8)
+
+
+**Example:**
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/4e066c53-8deb-46a4-8949-2322dc42654d)
+
+## Border Colors
+
+Colored borders are added by selecting a color before adding the border.
+
+The color can be changed in the Border Color menu:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/9c83cb94-1fe4-4292-83d9-a3005b1c279b)
+
+**Example:**
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/61dfc0f0-a611-41c0-ad00-fc7ffc874590)
+
+## Border Style
+
+Borders styles can be changed.
+
+The menu is accessed in the Border Style menu.
+
+Excel offers 6 different border styles:
+
+* Solid line
+* Dashed line
+* Dotted line
+* Medium line
+* Thick line
+* Double line
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/ed337dd2-9377-4a5b-a5a3-0a616a6e87b2)
+
+## Chapter Summary
+
+Borders can be added with different colors and styles. The border button remembers the border settings used the last time. The options are accessed from the border options button, next to the border button.
+
+In the next chapter you will learn about Number formats.
+
+# Excel Number Formats
+
+## Number Formats
+
+The default Number format is General.
+
+Why change number formats?
+
+* Make data explainable
+* Prepare data for functions, so that Excel understands what kind of data you are working with.
+
+Examples of number formats:
+
+* General
+* Number
+* Currency
+* Time
+
+Number formats can be changed by clicking the Number format dropdown, accessed in the Ribbon, found in the Numbers group.
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/01c63953-dd10-4f50-8099-17301630ee80)
+
+**Note:** You can switch the Ribbon view to access more Number format options.
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/399c8865-0c65-46eb-ab41-271e989bc99a)
+
+Example
+
+In the example we have cells that represent prices, which can be formatted as Currency.
+
+Let's try to change the format of the prices to the Currency Number format.
+
+Step by step:
+
+1. Mark the range `B2:C8`
+1. Click the Number format dropdown menu
+1. Click the Currency format
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/01f24d7c-0c18-4f9a-a042-9bb2d06d005c)
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/f567dda1-c430-4922-b16c-1310461532bd)
+
+
+That's it! The Number format was changed from General to Currency.
+
+Note: It will use your local currency by default.
+
+Now, do the same for `B10, B11 and B13:`
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/d983f7ca-8b03-4a61-b6df-84c5453924f2)
+
+
+Did you make it?
+
+**Note:** The currency can be changed. For example instead of using USD like in the example you can decide for $ or EUR. It is changed in the dropdrop menu, clicking the More Number Formats in the bottom of the menu. Then, clicking on Currency.
+
+Notice that the numbers look like a mess. Let's solve that by decreasing the decimals. This helps to make the presentation more neat.
+
+## Decimals
+
+The number of decimals can be increased and decreased.
+
+There are two commands:
+
+* Increase Decimal
+* Decrease Decimal
+
+Clicking them reduces or increases the number of decimals.
+
+The commands can be found next to the Number format dropdown menu.
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/a6d85b52-9d66-4cdb-8bdb-e2de03c9fe61)
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/2847f4dd-9e8c-4d58-9bd4-f8f1223b122d)
+
+Note: Decreasing Decimals can make Excel round up or down numbers as more decimals get removed. This may be confusing if you are working on advanced calculations which require accurate numbers.
+
+Let's clean this up, step by step:
+
+1. Mark the range `B2:C8`
+1. Click the **Decrease Decimal** button two times
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/713174d7-9ac9-402a-acb4-51b806981a99)
+
+
+Great!
+
+Do the same for `B10, B11 and B13:`
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/01d43f9c-2afa-4284-b45a-3be95afe3468)
+
+**That looks a lot better!**
+
+Pro tip: The arrow in the angle in the top left corner by row 1 and column A can be clicked to mark all cells in the sheet. This can be useful if you want to change the Number format or change Decimals for all cells.
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/1068e099-9063-4ea3-a215-e4410230ed19)
+
+
+### Chapter summary
+
+Number formats can be changed to make the spreadsheet more understandable or to prepare cells for functions. You can increase and decrease decimals to make the presentation neat.
+
+# Excel Format Grids
+
+## Grids
+
+By default, gridlines are displayed in Excel.
+
+However, grids can be removed.
+
+Why remove grids?
+
+* Make the spreadsheet more readable
+* Make the spreadsheet more delicate
+
+How to remove grids
+
+1. Click view in the Ribbon navigation bar
+1. Uncheck gridlines
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/44aa1db6-c964-45c9-801a-26c8d48828e2)
+
+**Example before removing gridlines:**
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/bead62b6-a696-4b2b-ad67-b14220e4b1e6)
+
+**Example after:**
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/e4f1a722-d8b3-4c13-ae03-e3562a82d47d)
+
+**Note:** Removing gridlines, removes gridlines for all cells in the spreadsheet.
+
+# Excel Regional Format Settings
+
+Regional Format Settings
+Excel provides regional formatting settings for different languages and styles of presenting information.
+
+Regional settings affects a number of things, like:
+
+* Calendar date formatting
+* Decimal numbers
+* Default currency formatting
+* Formula delimiters
+
+Formula delimiters are the symbols used to separate arguments in a function.
+
+The most common symbols are comma , and semicolon ;
+
+For example, the English regional language setting uses commas:
+
+**=AND([logical1], [logical2], ...)**
+
+While German regional language settings uses semicolons:
+
+**=AND([logical1]; [logical2]; ...)**
+
+## Example Regional Format Settings
+
+Here are the date, decimal number, and formula delimiters shown with English (US) settings:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/9ca56b7e-933b-4694-9635-f0f8a9d6d81f)
+
+Here are the date, decimal number, and formula delimiters shown with German settings:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/fcfc334a-5fae-4e0c-a2fa-879f1e6307c5)
+
+Notice that the English (US) formatting uses month/day/year and the German formatting uses day.month.year for calendar dates.
+
+The English (US) formatting also uses a period (.) for the decimal symbol and the German formatting uses a comma (,).
+
+Note: Changing the regional format settings will automatically convert any existing values and formulas in your spreadsheet.
+
+## Changing Regional Format Settings
+
+Changing Regional Format Settings is accessed in the options part of the File menu:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/fc2beb09-1a59-4651-bcdd-198fbe493198)
+
+Selecting this option will open a dialog box where you can choose your preferred regional language settings:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/a799444c-ee49-43ca-aee7-fb0ecdae043c)
+
+that is all it for lessons 2
+
+
