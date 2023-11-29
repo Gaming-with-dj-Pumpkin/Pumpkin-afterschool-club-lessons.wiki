@@ -1869,3 +1869,238 @@ Step by step:
 
 # Excel Format Colors
 
+## Colors
+
+Colors are specified by selection or by using Hexadecimal and RGB codes.
+
+Tip: You can learn more about colors in our [HTML/CSS Colors Tutorial.](https://www.w3schools.com/colors/default.asp)
+
+## Theme and Standard Colors
+
+Excel has a set of themes and standard colors available for use. You select a color by clicking it:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/ff27139f-72aa-4f35-b6c1-34e9285320be)
+
+The "More Colors" option allows you to select custom colors by entering a RGB or HEX code.
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/225e7f04-51f8-4641-be86-1d2e062469df)
+
+## Hexadecimal Colors
+
+Excel supports Hexadecimal color values
+
+A hexadecimal color is specified with: #RRGGBB.
+
+RR (red), GG (green) and BB (blue) are hexadecimal integers between 00 and FF specifying the intensity of the color.
+
+For example, #0000FF is displayed as blue, because the blue component is set to its highest value (FF) and the others are set to 00.
+
+## RGB Colors
+
+Excel supports RGB color values.
+
+An RGB color value is specified with: rgb( RED , GREEN , BLUE ).
+
+Each parameter defines the intensity of the color as an integer between 0 and 255.
+
+For example, rgb(0,0,255) is rendered as blue, because the blue parameter is set to its highest value (255) and the others are set to 0.
+
+Tip: Try W3schools.com color picker to find your color! https://www.w3schools.com/colors/colors_picker.asp
+
+## Applying colors
+
+Colors can be applied to cells, text and borders.
+
+Colors are applied to cells by using the "Fill color" function.
+
+How to apply colors to cells:
+
+1. Select color
+1. Select range
+1. Click the Fill Color button
+
+The "Fill color" button remembers the color you used the last time.
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/59bf21b7-ee83-45d0-86d7-0aaa588d4a55)
+
+
+Color options are explored by clicking on the arrow-down icon (), next to the Fill color command:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/709ed399-2cc9-4dbb-8d23-b470a01f254c)
+
+The option allows selection of theme colors, standard colors or use of HEX or RGB codes by clicking on the More Colors option:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/192a771d-a372-484f-8f8e-177e7f406e04)
+
+Colors are made from red, green, blue and are universal. Entering a color in one way will give you the code in the other. For example if you enter a HEX code, it will give you the RGB code for the same color.
+
+**Let's try some examples.**
+
+Starting with **theme and standard** colors:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/12d83897-054a-48f7-b312-02e40065252c)
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/b586808c-fe54-4385-aeb8-422584f12172)
+
+
+**Great!**
+
+Try to apply the following colors:
+
+* Theme color blue (accent 5) to A3:F3.
+* Theme color green (accent 6) and A5:F5.
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/647622e1-48c0-4042-aa32-017c755e904a)
+
+
+Did you make it?
+
+Let's apply colors using HEX and RGB codes.
+
+Apply HEX code #ffcb05 to A7:F7:
+
+Step by step:
+
+1. Select A7:F7
+1. Open color options
+1. Click More colors
+1. Insert #ffcb05 in the HEX input field
+1. Hit enter
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/f9e401c7-80e4-4dd7-a2d6-6bae15cefdca)
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/74afdfdb-d95c-4b00-8583-a8f8abb5e37d)
+
+Notice that applying the HEX code gives the RGB code for the same color, and shows where that color is positioned on the color map.
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/df8c386f-76c6-40e6-87ff-3c404c36aa7b)
+
+
+Apply RGB code 60, 90, 166 to A9:F9
+
+Step by step:
+
+* Select A9:F9
+* Open color options
+* Click More colors
+*  Insert 60, 90, 166 in the RGB input field
+*  Hit enter
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/a9be1ed0-4df7-4ba0-a22c-b0f7cce4eca2)
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/9aa2d46a-bd13-4d9b-bb35-d4b5c917879e)
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/617b4094-3c0d-4712-9352-716956568b49)
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/9919ba32-5049-487f-8ea4-67281cfd890e)
+
+Notice that entering the RGB code also gives the HEX code and shows you where the color is positioned on the color map.
+
+**Well done!** You have successfully applied colors using the standard, theme, HEX and RGB codes.
+
+# Excel Format Fonts
+
+## Format Fonts
+
+You can format fonts in four different ways: color, font name, size and other characteristics.
+
+## Font Color
+
+The default color for fonts is black.
+
+Colors are applied to fonts by using the "Font color" function.
+
+How to apply colors to fonts
+
+1. Select cell
+1. Select font color
+1. Type text
+
+The font color goes for both numbers and text.
+
+The Font color command remembers the color used last time.
+
+Note: Custom colors are applied in the same way for both cells and fonts. You can read more about it in the [Apply colors to cells chapter](https://www.w3schools.com/excel/excel_format_colors.php).
+
+
+Lets try an example, step by step:
+
+1. Select standard font color Red
+1. Type A1(Hello)
+1. Hit enter
+1. Select standard font color Green
+1. Type B1(World!)
+1. Hit enter
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/2aec583e-eb1e-4e9e-9eb3-977019ac2a54)
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/c2d045bb-ab85-49c2-9279-86f2930f88a3)
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/b07784d3-b3f0-43ca-b220-1562a9e51781)
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/51401633-3f84-4db4-bce9-95e64c3b6366)
+
+## Font Name
+
+The default font in Excel is Calibri.
+
+The font name can be changed for both numbers and text.
+
+Why change the font name in Excel?
+
+1. Make the data easier to read
+1. Make the presentation more appealing
+
+How to change the font name:
+
+1. Select a range
+1. Click the font name drop down menu
+1. Select a font
+
+Let's have a look at an example.
+
+1. Select A1:C4
+1. Click the font name drop down menu
+1. Select Arial
+
+The example has both text (A1:B1) and numbers (A4:C4)
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/45b584cc-7b57-4410-adb8-637814662418)
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/06396917-e08b-4c0c-8a00-2f3c1c7b9c73)
+
+Good job! You have successfully changed the fonts from Calibri to Arial for the range `A1:C4.`
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/c578dd0d-5398-4bf8-83bb-369d69b332f1)
+
+## Font Size
+
+To change the font size of the font, just click on the font size drop down menu:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/17eaa2d5-76ee-4887-bcf6-e6dd7a2f2efb)
+
+Font Characteristics
+You can apply different characteristics to fonts such as:
+
+* **Bold**
+* _Italic_
+* Underlined
+* Strike though
+
+The commands can be found below the font name drop down menu:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/f8c0aa30-4999-4678-b492-9950b31c6b99)
+
+Bold is applied by either clicking the Bold (B) icon in the Ribbon or using the keyboard shortcut CTRL + B or Command + B
+
+Italic is applied by either clicking the Italic (I) icon or using the keyboard shortcut CTRL + I or Command + I
+
+Underline is applied by either clicking the Underline (U) icon or using the keyboard shortcut CTRL + U or Command + U
+
+Strikethrough is applied by either clicking the Strikethrough (ab) icon or using the keyboard shortcut CTRL + 5 or Command + Shift + X
+
+### Chapter Summary
+Fonts can be changed in four different ways: color, font name, size and other characteristics. The fonts are changed to make the spreadsheet more readable and delicate.
+
+# Excel Format Borders
+
