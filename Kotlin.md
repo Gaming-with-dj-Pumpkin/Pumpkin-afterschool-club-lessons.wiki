@@ -918,3 +918,902 @@ You will learn more about conditions in the next chapter.
 
 # Kotlin If ... Else
 
+## Kotlin Conditions and If..Else
+
+Kotlin supports the usual logical conditions from mathematics:
+
+* Less than: `a < b`
+* Less than or equal to: `a <= b`
+* Greater than: `a > b`
+* Greater than or equal to: `a >= b`
+* Equal to `a == b`
+* Not Equal to: `a != b`
+
+You can use these conditions to perform different actions for different decisions.
+
+Kotlin has the following conditionals:
+
+* Use if to specify a block of code to be executed, if a specified condition is true
+* Use else to specify a block of code to be executed, if the same condition is false
+* Use else if to specify a new condition to test, if the first condition is false
+* Use when to specify many alternative blocks of code to be executed
+
+Note: Unlike Java, if..else can be used as a statement or as an expression (to assign a value to a variable) in Kotlin. See an example at the bottom of the page to better understand it.
+
+## Kotlin if
+
+Use if to specify a block of code to be executed if a condition is true.
+
+Syntax
+
+if (condition) {
+  // block of code to be executed if the condition is true
+}
+
+Note that if is in lowercase letters. Uppercase letters (If or IF) will generate an error.
+
+In the example below, we test two values to find out if 20 is greater than 18. If the condition is true, print some text:
+
+Example
+
+if (20 > 18) {
+  println("20 is greater than 18")
+}
+
+We can also test variables:
+
+Example
+
+val x = 20
+val y = 18
+if (x > y) {
+  println("x is greater than y")
+}
+
+Example explained
+
+In the example above we use two variables, x and y, to test whether x is greater than y (using the > operator). As x is 20, and y is 18, and we know that 20 is greater than 18, we print to the screen that "x is greater than y".
+
+## Kotlin else
+
+Use else to specify a block of code to be executed if the condition is false.
+
+Syntax
+
+if (condition) {
+  // block of code to be executed if the condition is true
+} else {
+  // block of code to be executed if the condition is false
+}
+
+Example
+
+val time = 20
+if (time < 18) {
+  println("Good day.")
+} else {
+  println("Good evening.")
+}
+// Outputs "Good evening."
+
+Example explained
+
+In the example above, time (20) is greater than 18, so the condition is `false`, so we move on to the else condition and print to the screen "Good evening". If the time was less than 18, the program would print "Good day".
+
+
+## Kotlin else if
+
+Use else if to specify a new condition if the first condition is false.
+
+Syntax
+
+if (condition1) {
+  // block of code to be executed if condition1 is true
+} else if (condition2) {
+  // block of code to be executed if the condition1 is false and condition2 is true
+} else {
+  // block of code to be executed if the condition1 is false and condition2 is false
+}
+
+Example
+
+val time = 22
+if (time < 10) {
+  println("Good morning.")
+} else if (time < 20) {
+  println("Good day.")
+} else {
+  println("Good evening.")
+}
+// Outputs "Good evening."
+
+Example explained
+
+In the example above, time (22) is greater than 10, so the first condition is false. The next condition, in the else if statement, is also false, so we move on to the else condition since condition1 and condition2 is both false - and print to the screen "Good evening".
+
+However, if the time was 14, our program would print "Good day."
+
+## Kotlin If..Else Expressions
+
+In Kotlin, you can also use if..else statements as expressions (assign a value to a variable and return it):
+
+Example
+
+val time = 20
+val greeting = if (time < 18) {
+  "Good day."
+} else {
+  "Good evening."
+}
+println(greeting)
+
+When using `if` as an expression, you must also include else (required).
+
+Note: You can ommit the curly braces` {}` when `if` has only one statement:
+
+Example
+
+fun main() {
+  val time = 20
+  val greeting = if (time < 18) "Good day." else "Good evening."
+  println(greeting)
+}
+
+Tip: This example is similar to the "ternary operator" (short hand if...else) in Java.
+
+# Kotlin When
+
+## Kotlin when
+
+Instead of writing many if..else expressions, you can use the when expression, which is much easier to read.
+
+It is used to select one of many code blocks to be executed:
+
+Example
+
+Use the weekday number to calculate the weekday name:
+
+val day = 4
+
+val result = when (day) {
+  1 -> "Monday"
+  2 -> "Tuesday"
+  3 -> "Wednesday"
+  4 -> "Thursday"
+  5 -> "Friday"
+  6 -> "Saturday"
+  7 -> "Sunday"
+  else -> "Invalid day."
+}
+println(result)
+
+// Outputs "Thursday" (day 4)
+
+The when expression is similar to the switch statement in Java.
+
+This is how it works:
+
+* The when variable (day) is evaluated once
+* The value of the day variable is compared with the values of each "branch"
+* Each branch starts with a value, followed by an arrow (->) and a result
+* If there is a match, the associated block of code is executed
+* else is used to specify some code to run if there is no match
+* In the example above, the value of day is `4,` meaning "Thursday" will be printed
+
+
+# Kotlin While Loop
+
+## Loops
+
+Loops can execute a block of code as long as a specified condition is reached.
+
+Loops are handy because they save time, reduce errors, and they make code more readable.
+
+## Kotlin While Loop
+
+The `while` loop loops through a block of code as long as a specified condition is `true`:
+
+Syntax
+
+while (condition) {
+  // code block to be executed
+}
+
+In the example below, the code in the loop will run, over and over again, as long as the counter variable (i) is less than 5:
+
+Example
+
+var i = 0
+while (i < 5) {
+  println(i)
+  i++
+} 
+
+Note: Do not forget to increase the variable used in the condition, otherwise the loop will never end.
+
+## The Do..While Loop
+
+The do..while loop is a variant of the while loop. This loop will execute the code block once, before checking if the condition is true, then it will repeat the loop as long as the condition is true.
+
+Syntax
+
+do {
+  // code block to be executed
+}
+while (condition);
+
+The example below uses a do/while loop. The loop will always be executed at least once, even if the condition is false, because the code block is executed before the condition is tested:
+
+Example
+
+var i = 0
+do {
+  println(i)
+  i++
+  }
+while (i < 5)
+ 
+Do not forget to increase the variable used in the condition, otherwise the loop will never end!
+
+# Kotlin Break and Continue
+
+## Kotlin Break
+
+The _`break`_ statement is used to jump out of a loop.
+
+This example jumps out of the loop when i is equal to 4:
+
+Example
+
+var i = 0
+while (i < 10) {
+  println(i)
+  i++
+  if (i == 4) {
+    break
+  }
+}
+
+## Kotlin Continue
+
+The _`continue`_ statement breaks one iteration (in the loop), if a specified condition occurs, and continues with the next iteration in the loop.
+
+This example skips the value of 4:
+
+Example
+
+var i = 0
+while (i < 10) {
+  if (i == 4) {
+    i++
+    continue
+  }
+  println(i)
+  i++
+}
+
+# Kotlin Arrays
+
+## Kotlin Arrays
+
+Arrays are used to store multiple values in a single variable, instead of creating separate variables for each value.
+
+To create an array, use the arrayOf() function, and place the values in a comma-separated list inside it:
+
+`val cars = arrayOf("Volvo", "BMW", "Ford", "Mazda")`
+
+## Access the Elements of an Array
+
+You can access an array element by referring to the index number, inside square brackets.
+
+In this example, we access the value of the first element in cars:
+
+Example
+
+val cars = arrayOf("Volvo", "BMW", "Ford", "Mazda")
+println(cars[0])
+// Outputs Volvo 
+
+Note: Just like with Strings, Array indexes start with 0: [0] is the first element. [1] is the second element, etc.
+
+## Change an Array Element
+
+To change the value of a specific element, refer to the index number:
+
+Example
+
+`cars[0] = "Opel"`
+
+Example
+
+val cars = arrayOf("Volvo", "BMW", "Ford", "Mazda")
+cars[0] = "Opel"
+println(cars[0])
+// Now outputs Opel instead of Volvo
+
+## Array Length / Size
+
+To find out how many elements an array have, use the size property:
+
+Example
+
+val cars = arrayOf("Volvo", "BMW", "Ford", "Mazda")
+println(cars.size)
+// Outputs 4 
+
+## Check if an Element Exists
+
+You can use the in operator to check if an element exists in an array:
+
+Example
+
+val cars = arrayOf("Volvo", "BMW", "Ford", "Mazda")
+if ("Volvo" in cars) {
+  println("It exists!")
+} else {
+  println("It does not exist.")
+}
+
+## Loop Through an Array
+
+Often when you work with arrays, you need to loop through all of the elements.
+
+You can loop through the array elements with the for loop, which you will learn even more about in the next chapter.
+
+The following example outputs all elements in the cars array:
+
+Example
+
+val cars = arrayOf("Volvo", "BMW", "Ford", "Mazda")
+for (x in cars) {
+  println(x)
+}
+
+# Kotlin For Loop
+
+## Kotlin For Loop
+
+Often when you work with arrays, you need to loop through all of the elements.
+
+To loop through array elements, use the for loop together with the in operator:
+
+Example
+
+Output all elements in the cars array:
+
+val cars = arrayOf("Volvo", "BMW", "Ford", "Mazda")
+for (x in cars) {
+  println(x)
+}
+
+You can loop through all kinds of arrays. In the example above, we used an array of strings.
+
+In the example below, we loop through an array of integers:
+
+Example
+
+val nums = arrayOf(1, 5, 10, 15, 20)
+for (x in nums) {
+  println(x)
+}
+
+## Traditional For Loop
+
+Unlike Java and other programming languages, there is no traditional for loop in Kotlin.
+
+In Kotlin, the for loop is used to loop through arrays, ranges, and other things that contains a countable number of values.
+
+You will learn more about ranges in the next chapter - which will create a range of values.
+
+# Kotlin Ranges
+
+## Kotlin Ranges
+
+With the [`for` loop](https://www.w3schools.com/kotlin/kotlin_for_loop.php), you can also create **ranges** of values with "`..`":
+
+Example
+
+Print the whole alphabet:
+
+for (chars in 'a'..'x') {
+  println(chars)
+}
+
+You can also create ranges of numbers:
+
+Example
+
+for (nums in 5..15) {
+  println(nums)
+} 
+
+_**Note:**_ The first and last value is included in the range.
+
+## Check if a Value Exists
+
+You can also use the `in` operator to check if a value exists in a range:
+
+Example
+
+val nums = arrayOf(2, 4, 6, 8)
+if (2 in nums) {
+  println("It exists!")
+} else {
+  println("It does not exist.")
+}
+
+Example
+
+val cars = arrayOf("Volvo", "BMW", "Ford", "Mazda")
+if ("Volvo" in cars) {
+  println("It exists!")
+} else {
+  println("It does not exist.")
+} 
+
+## Break or Continue a Range
+
+You can also use the `break` and `continue` keywords in a range/`for` loop:
+
+Example
+
+Stop the loop when nums is equal to 10:
+
+for (nums in 5..15) {
+  if (nums == 10) {
+    break
+  }
+  println(nums)
+}
+ 
+Example
+
+Skip the value of 10 in the loop, and continue with the next iteration:
+
+for (nums in 5..15) {
+  if (nums == 10) {
+    continue
+  }
+  println(nums)
+} 
+
+# Kotlin Functions
+
+A function is a block of code which only runs when it is called.
+
+You can pass data, known as parameters, into a function.
+
+Functions are used to perform certain actions, and they are also known as methods.
+
+## Predefined Functions
+
+So it turns out you already know what a function is. You have been using it the whole time through this tutorial!
+
+For example, println() is a function. It is used to output/print text to the screen:
+
+Example
+
+fun main() {
+  println("Hello World")
+}
+
+## Create Your Own Functions
+
+To create your own function, use the `fun` keyword, and write the name of the function, followed by parantheses **()**:
+
+Example
+
+Create a function named "myFunction" that should output some text:
+
+fun myFunction() {
+  println("I just got executed!")
+} 
+
+## Call a Function
+
+Now that you have created a function, you can execute it by calling it.
+
+To call a function in Kotlin, write the name of the function followed by two parantheses **()**.
+
+In the following example, myFunction() will print some text (the action), when it is called:
+
+Example
+
+fun main() {
+  myFunction() // Call myFunction
+}
+
+// Outputs "I just got executed!" 
+A function can be called multiple times, if you want:
+
+Example
+
+fun main() {
+  myFunction()
+  myFunction()
+  myFunction()
+}
+
+// I just got executed!
+// I just got executed!
+// I just got executed! 
+
+## Function Parameters
+
+Information can be passed to functions as parameter.
+
+Parameters are specified after the function name, inside the parentheses. You can add as many parameters as you want, just separate them with a comma. Just note that you must specify the type of each parameter (Int, String, etc).
+
+The following example has a function that takes a String called fname as parameter. When the function is called, we pass along a first name, which is used inside the function to print the full name:
+
+Example
+
+fun myFunction(fname: String) {
+  println(fname + " Doe")
+}
+
+fun main() {
+  myFunction("John")
+  myFunction("Jane")
+  myFunction("George")
+}
+  
+// John Doe
+// Jane Doe
+// George Doe 
+
+When a parameter is passed to the function, it is called an argument. So, from the example above: `fname `is a parameter, while `John`, `Jane `and `George` are arguments.
+
+## Multiple Parameters
+
+You can have as many parameters as you like:
+
+Example
+
+fun myFunction(fname: String, age: Int) {
+  println(fname + " is " + age)
+}
+
+fun main() {
+  myFunction("John", 35)
+  myFunction("Jane", 32)
+  myFunction("George", 15)
+}
+
+// John is 35
+// Jane is 32
+// George is 15 
+
+Note: When working with multiple parameters, the function call must have the same number of arguments as there are parameters, and the arguments must be passed in the same order.
+
+## Return Values
+
+In the examples above, we used functions to output a value. In the following example, we will use a function to return a value and assign it to a variable.
+
+To return a value, use the return keyword, and specify the return type after the function's parantheses (Int in this example):
+
+Example
+
+A function with one Int parameter, and Int return type:
+
+fun myFunction(x: Int): Int {
+  return (x + 5)
+}
+
+fun main() {
+  var result = myFunction(3)
+  println(result)
+}
+
+// 8 (3 + 5) 
+Using two parameters:
+
+Example
+
+A function with two Int parameters, and Int return type:
+
+fun myFunction(x: Int, y: Int): Int {
+  return (x + y)
+}
+
+fun main() {
+  var result = myFunction(3, 5)
+  println(result)
+}
+
+// 8 (3 + 5) 
+
+## Shorter Syntax for Return Values
+
+There is also a shorter syntax for returning values. You can use the = operator instead of return without specifying the return type. Kotlin is smart enough to automatically find out what it is:
+
+Example
+
+fun myFunction(x: Int, y: Int) = x + y
+
+fun main() {
+  var result = myFunction(3, 5)
+  println(result)
+}
+
+// 8 (3 + 5) 
+
+***
+
+That all for lesson 1 the next lesson is lesson 2 aka Kotlin Classes
+
+
+***
+
+# Lesson 2
+
+#  Kotlin Classes
+
+#  Kotlin OOP
+
+## Kotlin - What is OOP?
+
+OOP stands for Object-Oriented Programming.
+
+Procedural programming is about writing procedures or methods that perform operations on the data, while object-oriented programming is about creating objects that contain both data and methods.
+
+Object-oriented programming has several advantages over procedural programming:
+
+* OOP is faster and easier to execute
+* OOP provides a clear structure for the programs
+* OOP helps to keep the Kotlin code DRY "Don't Repeat Yourself", and makes the code easier to maintain, modify and debug
+* OOP makes it possible to create full reusable applications with less code and shorter development time
+
+Tip: The "Don't Repeat Yourself" (DRY) principle is about reducing the repetition of code. You should extract out the codes that are common for the application, and place them at a single place and reuse them instead of repeating it.
+
+## Kotlin - What are Classes and Objects?
+
+Classes and objects are the two main aspects of object-oriented programming.
+
+Look at the following illustration to see the difference between class and objects:
+
+### class
+
+Fruit
+
+### objects
+
+Apple
+
+Banana
+
+Mango
+
+Another example:
+
+### class
+
+Car
+
+### objects
+
+Volvo
+
+Audi
+
+Toyota
+
+So, a class is a template for objects, and an object is an instance of a class.
+
+When the individual objects are created, they inherit all the variables and methods from the class.
+
+You will learn much more about [classes and objects](https://www.w3schools.com/kotlin/kotlin_classes.php) in the next chapter.
+
+#  Kotlin Classes and Objects
+
+## Kotlin Classes/Objects
+
+Everything in Kotlin is associated with classes and objects, along with its properties and functions. For example: in real life, a car is an object. The car has properties, such as brand, weight and color, and functions, such as drive and brake.
+
+A Class is like an object constructor, or a "blueprint" for creating objects.
+
+## Create a Class
+
+To create a class, use the class keyword, and specify the name of the class:
+
+Example
+
+Create a Car class along with some properties (brand, model and year)
+
+class Car {
+  var brand = ""
+  var model = ""
+  var year = 0
+} 
+
+A property is basically a [variable](https://www.w3schools.com/kotlin/kotlin_variables.php) that belongs to the class.
+
+Good to Know: It is considered good practice to start the name of a class with an upper case letter, for better organization.
+
+## Create an Object
+
+Now we can use the class named Car to create objects.
+
+In the example below, we create an object of Car called c1, and then we access the properties of c1 by using the dot syntax (.), just like we did to access array and string properties:
+
+Example
+
+// Create a c1 object of the Car class
+val c1 = Car()
+
+// Access the properties and add some values to it
+c1.brand = "Ford"
+c1.model = "Mustang"
+c1.year = 1969
+
+println(c1.brand)   // Outputs Ford
+println(c1.model)   // Outputs Mustang
+println(c1.year)    // Outputs 1969 
+
+
+## Multiple Objects
+
+You can create multiple objects of one class:
+
+Example
+
+val c1 = Car()
+c1.brand = "Ford"
+c1.model = "Mustang"
+c1.year = 1969
+
+val c2 = Car()
+c2.brand = "BMW"
+c2.model = "X5"
+c2.year = 1999
+
+println(c1.brand)  // Ford
+println(c2.brand)  // BMW
+
+
+# Kotlin Constructors
+
+## Kotlin Constructor
+
+In the previous chapter, we created an object of a class, and specified the properties inside the class, like this:
+
+Example
+
+class Car {
+  var brand = ""
+  var model = ""
+  var year = 0
+}
+
+fun main() {
+  val c1 = Car()
+  c1.brand = "Ford"
+  c1.model = "Mustang"
+  c1.year = 1969
+}
+
+In Kotlin, there's a faster way of doing this, by using a constructor.
+
+A constructor is like a special [function](https://www.w3schools.com/kotlin/kotlin_functions.php), and it is defined by using two parantheses () after the class name. You can specify the properties inside of the parantheses (like passing parameters into a regular function).
+
+The constructor will initialize the properties when you create an object of a class. Just remember to specify the type of the property/variable:
+
+Example
+
+class Car(var brand: String, var model: String, var year: Int)
+
+fun main() {
+  val c1 = Car("Ford", "Mustang", 1969)
+}
+
+Now it's even easier to specify multiple objects of one class:
+
+Example
+
+class
+ Car(var brand: String, var model: String, var year: Int)
+
+fun main() {
+  val c1 = Car("Ford", "Mustang", 1969)
+  val c2 = Car("BMW", "X5", 1999)
+  val c3 = Car("Tesla", "Model S", 2020)
+}
+
+# Kotlin Class Functions
+
+## Kotlin Class Functions
+
+You can also use [functions](https://www.w3schools.com/kotlin/kotlin_functions.php) inside a class, to perfom certain actions:
+
+Example
+
+Create a drive() function inside the Car class and call it:
+
+class Car(var brand: String, var model: String, var year: Int) {
+  // Class function
+  fun drive() {
+    println("Wrooom!")
+  }
+}
+
+fun main() {
+  val c1 = Car("Ford", "Mustang", 1969)
+  
+  // Call the function
+  c1.drive()
+}
+
+Tip: When a function is declared inside a class, it is known as a class function, or member function.
+
+Note: When an object of the class is created, it has access to all of the class functions.
+
+## Class Function Parameters
+
+Just like with regular functions, you can pass parameters to a class function:
+
+Example
+
+Create two functions: drive() and speed(), and pass parameters to the speed() function:
+
+class Car(var brand: String, var model: String, var year: Int) {
+  // Class function
+  fun drive() {
+    println("Wrooom!")
+  }
+  
+  // Class function with parameters
+  fun speed(maxSpeed: Int) {
+    println("Max speed is: " + maxSpeed)
+  }
+}
+
+fun main() {
+  val c1 = Car("Ford", "Mustang", 1969)
+  
+  // Call the functions
+  c1.drive()
+  c1.speed(200)
+}
+
+# Kotlin Inheritance
+
+## Kotlin Inheritance (Subclass and Superclass)
+
+In Kotlin, it is possible to inherit class properties and functions from one class to another. We group the "inheritance concept" into two categories:
+
+* subclass (child) - the class that inherits from another class
+* superclass (parent) - the class being inherited from
+
+In the example below, MyChildClass (subclass) inherits the properties from the MyParentClass class (superclass):
+
+Example
+
+// Superclass
+open class MyParentClass {
+  val x = 5
+}
+
+// Subclass
+class MyChildClass: MyParentClass() {
+  fun myFunction() {
+    println(x) // x is now inherited from the superclass
+  }
+}
+
+// Create an object of MyChildClass and call myFunction
+fun main() {
+  val myObj = MyChildClass()
+  myObj.myFunction()
+} 
+
+## Example Explained
+
+Use the open keyword in front of the superclass/parent, to make this the class other classes should inherit properties and functions from.
+
+To inherit from a class, specify the name of the subclass, followed by a colon :, and then the name of the superclass.
+
+## Why And When To Use "Inheritance"?
+
+- It is useful for code reusability: reuse properties and functions of an existing class when you create a new class.
+
+that is all for lesson 1 and 2
