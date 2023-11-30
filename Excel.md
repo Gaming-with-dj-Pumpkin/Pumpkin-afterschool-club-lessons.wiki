@@ -3283,4 +3283,60 @@ Because the "z" in "Gzarados" comes later in the alphabet than the "y" in "Gyara
 
 ### Excel HCR - Less Than
 
+#### Highlight Cell Rules - Less Than
+
+Highlight Cell Rules is a premade type of conditional formatting in Excel used to change the appearance of cells in a range based on your specified conditions.
+
+Less Than... is one of the options for the condition.
+
+Here is the Highlight Cell Rules part of the conditional formatting menu:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/f28ca3bb-6150-40ab-baae-395e51f6782e)
+
+#### Highlight Cell Rule - Less Than Example
+
+The "Less Than..." Highlight Cell Rule will highlight a cell with one of the appearance options based on the cell value being less than to your specified value.
+
+The specified value is typically a number, but it also works with a text value.
+
+In this example, the specified value will be "55".
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/e67809d8-92cf-4a07-80b5-17e38fb1bcd7)
+
+You can [choose any range](https://www.w3schools.com/excel/excel_ranges.php) for where the Highlight Cell Rule should apply. It can be a a few cells, a single column, a single row, or a combination of multiple cells, rows and colums.
+
+Let's apply the rule to the Attack values.
+
+"Less Than..." Hightlight Cell Rule, step by step:
+
+1. Select the range D2:D8 for Attack values
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/a714858e-8795-4897-9cd7-8481e4085d4e)
+
+2. Click on the Conditional Formatting icon 
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/feed827a-8967-41b0-ae7c-734c2018c0af)
+ in the ribbon, from Home menu
+3. Select the Highlight Cell Rules from the drop-down menu
+4. Select the Less Than... from the menu
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/97aee9fd-4557-4bda-a2ed-c5497aad6791)
+
+This will open a dialog box where you can specify the value and the appearance option.
+
+5. Enter `55` into the input field
+
+6. Select the appearance option "Light Red Fill with Dark Red Text" from the dropdown menu
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/00c424da-7fb5-436c-ae98-9269f0785181)
+
+Now, the cells with values less than "55" will be highlighted in red:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/7220dd58-e39d-4376-94dd-3e465f2c0447)
+
+Only Magikarp and Ditto have Attack values less than 55, so these values are highlighted.
+
+Note: Eevees's Attack value is 55, but is not highlighted, since the rule does not include the specified value itself.
+
+Note: You can remove the Highlight Cell Rules with [Manage Rules](https://www.w3schools.com/excel/excel_cf_manage_rules.php).
+
 
