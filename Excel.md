@@ -2356,6 +2356,236 @@ Selecting this option will open a dialog box where you can choose your preferred
 
 ![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/a799444c-ee49-43ca-aee7-fb0ecdae043c)
 
+
 that is all it for lessons 2
 
+
+# Excel Data Analysis
+
+
+# Excel Sort
+
+## Excel Sorting
+
+Ranges can be sorted using the Sort Ascending and Sort Descending commands.
+
+Sort Ascending: from smallest to largest.
+
+Sort Descending: from largest to smallest.
+
+The sort commands work for text too, using A-Z order.
+
+Note: To sort a range that has more than one column, the whole range has to be selected. Sorting just one can breaks the relationship between columns.
+
+This is shown in an example later in this chapter.
+
+The commands are found in the Ribbon under the Sort & Filter menu ()
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/75954828-2d68-4eb7-a749-a671013dcf1e)
+
+Example Sort (text)
+
+Sort the Pokemons in the range A2:A21 by their Name, ascending from smallest to largest (A-Z).
+
+1. Select A2:A21
+1. Open the Sort & Filter menu
+1. Click Sort Ascending
+
+Note: A1 is not included as it is the header for the column. This is the row that is dedicated to the filter. Including it will blend it with the rest.
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/fd688e3c-1040-4545-ab19-6742ac1349ca)
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/8d08e049-386c-4158-8892-e907b5a9fabe)
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/d34655e1-f163-456f-be99-fe1e16c2c56f)
+
+The Sort Ascending function successfully sorted the Pokemons by their Name ascending from A-Z.
+
+Try again, this time with Sort Descending to see what that looks like!
+
+
+## Example Sort (numbers)
+
+Sort the Pokemons ascending by their Total stats from smallest to largest.
+
+1. Select A2:A21
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/823282e4-74b1-47cb-941f-4f6fe514e08c)
+
+
+2. Open the Sort & Filter menu
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/fb63e328-6ec6-40f8-a00d-cac7bf6c479c)
+
+3. Click Sort Ascending
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/e63d2546-a2f2-4b09-8df2-02dfcd20b670)
+
+Great! The Pokémons were successfully sorted by their Total stats from smallest to largest. The sort commands work for both text and numbers.
+
+## A Non-Working Example (sorting one column in a range)
+
+In this example we have two columns with related data. Column A is the Pokemons Names and Column B is their Total stats. Try sorting just one of the columns (A2:A21) ascending by their Names.
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/5957055e-5000-4d99-beb7-8da36677d497)
+
+The attempt to sort results in a warning.
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/2f7fc06d-2225-4298-b408-9d522d416556)
+
+It is not recommended to sort the names alone because it will break the relationship between the Pokémons Names and their Total stats.
+
+**Click "Just sort" to see what happens.**
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/feb27d6b-8563-4907-8445-1dea0a4fd80e)
+
+This breaks the relationship with Column A and B. The Pokemons now have wrong Total stats.
+
+Clicking the other option in the warning "Expand and Sort" makes the sort function include Column B and sorts them in relation to each other.
+
+## Sorting More Than One Column
+
+Select the whole range when sorting ranges with more than one column.
+
+Note: When sorting multiple columns, it will always sort by the first column (leftmost).
+
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/3b9bdfb8-1f78-4a58-a53e-9a26b3e328ca)
+
+Select A2:B21 and sort the range ascending.
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/f7477ecb-d180-45e8-9274-ca415afeb3a1)
+
+
+By selecting range `A2:B21` it sorts correctly, keeping the relationship between the data (Column A and B).
+
+In the next chapter you will learn about **Filter**.
+
+# Excel Filter
+
+## Excel Filter
+
+Filters can be applied to sort and hide data. It makes data analysis easier.
+
+Note: Filter is similar to formatting a table, but it can be applied and deactivated.
+
+The menu is accessed in the default Ribbon view or in the Data section in the navigation bar.
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/98d6cc87-f124-41da-ae1f-65370df08b2c)
+
+## Applying Filter
+
+Filters are applied by selecting a range and clicking the Filter command.
+
+It is important to have a row of headers when applying filters. Having headers is useful to make the data understandable.
+
+Note: Filters are applied to the top row in a range.
+
+Like in the example below, the dedicated row is row 1.
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/b0f160ec-e2c9-4931-9868-271b7433c606)
+
+Let's apply filters to the data set, step by step.
+
+1. Select range A1:E1
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/40edd5bb-1937-45f1-947d-b75feed2e407)
+
+2. Click the Sort & Filter menu
+
+3. Click the Filter command
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/2e7015b8-1f08-4a09-baef-513771aa94e6)
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/4b8e3576-f666-400b-a001-0903a3813708)
+
+New buttons have been added to the cells in the top row. This indicates that the **Filter** was successfully applied. The buttons can be clicked to access the different **Sort & Filter** options
+
+## A Non-Working Example
+
+Lets delete row **1** (the header row) and apply filters to the new row **1**, to see what happens.
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/9b719275-c4b8-459b-98cb-ab34f35374e4)
+
+The filter is applied and has replaced the header row. It is important to dedicate a header row for the filter.
+
+## Filter options
+
+The filter options allow for sorting and filtering.
+
+Applying filter keeps the relationship between the columns while sorting and filtering.
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/22f8eed8-d35f-4776-b5e1-a38174df701d)
+
+Clicking the options button opens the menu.
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/afa31a0f-435d-4657-8eb3-f119d04cb9a3)
+
+## Sorting
+
+Ranges can be sorted and the relationship between the columns is kept.
+
+Sort Ascending (A-Z) sorted from smallest to largest.
+
+Sort Descending (Z-A) sorts from largest to smallest.
+
+You can read more about Sorting in a previous [chapter](https://www.w3schools.com/excel/excel_sort.php).
+
+## Filtering
+
+Filters can be applied to hide and sort data.
+
+This is helpful for analysis, to select the data that you want to see or not.
+
+
+## Example Filter
+
+Use the filter option to filter on Pokémon that is **Type 1, Bug.**
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/e8a08263-241c-4e81-8e77-ca563a18a9fa)
+
+
+Step by step
+
+ 1. Click the drop down menu on C1 () and choose the Filter option. This is the Column which holds the Type 1 data.
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/4e9a3b3c-9ba5-4221-98a8-c4a7d6930726)
+
+Note: "Items" are the different categories in that column; Grass, Fire, Water and so on.
+
+All items are checked by default. The checked items are the ones that are shown. Uncheck to hide.
+
+2. Uncheck all items, except Bug, which is the type that we want to show.
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/2fecdd13-c433-4b7d-86b7-ac60d1f3cb89)
+
+3. Click OK
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/861d3783-740a-4c90-ae19-13d85468f0ef)
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/193cede3-67da-4f7b-be0e-624ceda4b0a1)
+
+Good job! The range was successfully sorted by Type 1, Bug. All shown Pokemons are Bug type.
+
+Note: The unchecked rows are hidden, not deleted.
+
+This is explained by looking at the row numbers. The numbers are jumping from 1 to 11 and 16 to 22. The rows in between are hidden.
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/50507041-b3f5-4777-9644-67ddc29824cf)
+
+Note: Checking the items will have the rows shown again.
+
+## Another Example
+
+Use the filter option to filter the Pokemons which have Type 1, Bug and Type 2, Poison.
+
+1. Click the filter option in **D1**
+1. Uncheck all items except **Poison**
+1. click **OK**
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/2702c517-c9b7-40db-a769-8ede560da484)
+
+That is on point! We have sorted the range based on Type 1, Bug and Type 2, Poison. The filter option is helpful to make ranges easier to analyse.
+
+# Excel Tables
 
