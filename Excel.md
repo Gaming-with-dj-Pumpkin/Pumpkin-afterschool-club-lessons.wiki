@@ -2589,3 +2589,255 @@ That is on point! We have sorted the range based on Type 1, Bug and Type 2, Pois
 
 # Excel Tables
 
+## Table
+
+Ranges can be converted into tables.
+
+Tables make it easier to structure and organize data.
+
+Note: The filter function is similar to a table. The filter can be better used if the only function needed is to sort and filter data.
+
+Tables connect cells in a range and put it into a fixed structure.
+
+The cells in the table range share the same formatting.
+
+Note: Tables can be used to prepare data for charts and pivot tables.
+
+Tables allow for options such as:
+
+* Sort & Filter
+* Formatting
+* AutoFilling
+
+**Note:** Tables can be [converted back to range](https://www.w3schools.com/excel/excel_convert_table_to_range.php).
+
+Example
+
+Formatting a range into a table will give it a new form with a fixed structure. Tables open access to new functionality such as: filtering, automations and styling.
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/fb4462b1-a365-4150-b949-3e47c2c8a3ce)
+
+## Example (Converting a Range to Table)
+
+How to convert range to table, step by step.
+
+Copy the values to follow along:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/2ed4b128-2496-49e6-8d5e-cf79883c75e7)
+
+1. Select range `A1:F22`
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/4dab5e15-4372-4191-abab-f1d0666e42d7)
+
+2. Click Insert, then Table (), in the Ribbon.
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/8af93668-f2b0-4da9-83fd-56889978d3ee)
+
+3. Click OK
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/34de3493-706f-47ac-8cbc-ab819639dfb5)
+
+Note: The range `(A1:F22)` already has headers in row 1. Unchecking the "My table has headers" option allows you to create a dedicated header if you do not already have it.
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/9627ccc9-1fda-4267-b59b-fd73e06a3bc4)
+
+Good job! The range A1:F22 was successfully converted from range to table.
+
+The range is now a fixed table structure and new options such as sorting and filtering are now enabled.
+
+Applying the filter keeps the relationship between the columns while sorting and filtering.
+
+Note: Read more about [Filtering](https://www.w3schools.com/excel/excel_filter.php) and [Sorting](https://www.w3schools.com/excel/excel_sort.php) in previous chapters.
+
+In the next chapter you will learn about Table Design.
+
+# Excel Table Design
+
+## Table Design
+
+Tables can be customized and styled in a few clicks.
+
+Converting a range into a table gives access to a menu called "Table Design".
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/54461e1f-b5d8-4d7d-9271-051ae4e6e76c)
+
+The menu appears when selecting a cell in the table's range.
+
+This menu has options and commands such as:
+
+* Resize
+* Remove duplicates
+* Convert to range
+* Style options (Total row, Header row, Banded row etc..)
+* Formatting
+
+## Table Name
+
+Excel gives tables default names such as: Table 1, Table 2, Table 3 and so on.
+
+Note: Tables cannot be renamed in the Excel online version.
+
+The name of the table can be found in the Table Design tab
+
+1. Select the table
+1. Click the Table design menu
+1. See the name input field
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/53dd16f3-402d-45d2-837a-c1d7647a00a1)
+
+Note: It is useful to know the table names when you have many tables in a workbook and are referring to them in formulas.
+
+In the next chapter you will learn about resizing a table.
+
+# Excel Table Resizing
+
+## Table Resizing
+
+The size of a table can be changed.
+
+Resizing is to increase or decrease the range of the table.
+
+There are three ways to resize a table
+
+* Resize table command
+* Drag to resize
+* Adding headers
+
+Note: Resizing will continue formatting and formulas. This will be covered in a later chapter.
+
+## Resize Table Command
+
+The resize table command allows you to change the size of the table by entering a range.
+
+For example by entering A1:D10.
+
+The command is found in the Ribbon under the Table Design tab.
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/49a8e2e5-a66f-4f21-8982-24fdbe1030a8)
+
+## Example - Resizing a Table
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/359f49da-0269-4a2a-b137-dd0818fd4128)
+
+Convert the range into a table.
+
+Lets resize the table from range `A1:F12 to A1:F20`
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/788bdef5-0ab6-4bce-9cc2-59c9b814450c)
+
+1. Select the table
+1. Click the Table Design menu
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/79695ba6-1fe1-4bc1-9461-5ac1c49dd6ae)
+
+3. Click the Resize Table command ()
+Clicking the Resize Table command allows you to set a new range for the table.
+
+4.Click the range input field
+
+5. Type the new range, A1:F20
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/14e145f6-0479-4f9f-8ca2-c7a7d4191f20)
+
+6. Click OK
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/778b8639-ddb4-411e-a221-74ccce979e50)
+
+Great! The table has been resized to from `A1:F12` to `A1:F20`.
+
+## Drag to Resize
+
+The table can be resized by dragging its corner.
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/86be3395-17d5-4ef9-957c-d9edeed8ea2a)
+
+## Example - Dragging to Resize, Smaller
+
+Change the tables size from `A1:F12` to `A1:D5`
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/be69259f-9012-4f05-92cb-11705aaa3866)
+
+
+1. Press and hold the bottom right corner of the table (
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/064e2a5f-bec9-41a2-8996-e4404fd80ee1)
+)
+
+2. Move the pointer, marking the range A1:D5
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/c896d214-ee62-4868-80a1-7d476397baf1)
+
+The table range has been changed from A1:F12 to A1:D5.
+
+Note: Cells outside of the table range are no longer included in the table. The connection between the cells created by the table is broken and they no longer have the table formatting.
+
+Let's try to sort the Pokémon by their names to see what happens.
+
+1. Click the filter option in A1
+1. Sort by Ascending (A-Z)
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/69310b55-7186-4082-860a-5a84aeea6dad)
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/f65399c4-1884-4fe8-a9ad-b96e2301c996)
+
+The filter option only includes the Pokemon in the tables range (A1:A5). The connection to the cells outside of the table is broken.
+
+Lets resize again, this time bigger.
+
+## Example - Dragging to Resize, Bigger
+
+Change the tables size from A1:D5 to A1:G13
+
+1. Press and hold the bottom right corner of the table (
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/36e09b96-2ffa-497b-890b-8b5f7a6ff2d3)
+)
+
+2. Move the pointer to mark A1:G13
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/1816abfc-66e7-416b-9368-959ae3d51538)
+
+The table range has been changed from A1:D5 to A1:G13.
+
+The rest of the cells are now included again, and the connection between the cells is back.
+
+Let's try to filter the Pokemon by their names to see what happens.
+
+1. Click the filter option in A1
+1. Sort by Ascending (A-Z)
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/fb36e1ee-a777-4a8d-b53b-ebf376237de0)
+
+Nice! The table has successfully sorted the Pokemon in the range A1:A12 by their names.
+
+Oh wait. Something has changed. A new column **(G)** has appeared...
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/07ca7484-38de-440f-8ad9-12f2a4c2650c)
+
+Increasing the table size will continue the formatting, formulas and add new columns.
+
+Note: It will not overwrite the name for existing headers. It will use the value that is typed in the header cell.
+
+The header name can be changed.
+
+1. Double click G1
+1. Delete the text
+1. Type "Mighty" to G1
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/cfedbc2c-90e8-4ab1-9d4d-d1a472c1791f)
+
+## Another Example - Resize By Adding Columns
+
+The table is automatically increased when new headers next to the table are added.
+
+1. Type "Mew" to H1
+1. Hit enter
+1. Type "Two" to I1
+1. Hit enter
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/a8fc74dc-2a0e-41e4-8b33-d30219f7579a)
+
+New columns with appropriate rows are automatically added when new headers are typed.
+
+In the next chapter you will learn about removing duplicates.
+
+# Excel Removing Duplicates
+
