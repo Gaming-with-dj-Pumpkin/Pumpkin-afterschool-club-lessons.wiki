@@ -2841,3 +2841,173 @@ In the next chapter you will learn about removing duplicates.
 
 # Excel Removing Duplicates
 
+## Removing Duplicates
+
+Excel has a command to remove duplicates in tables.
+
+Note: Duplicates are extra copies of values.
+
+Removing duplicates are helpful when cleaning a dataset and you do not want to include copies.
+
+The Remove Duplicate function is found in the Ribbon under the Table Design tab.
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/5c29dd21-9998-4db7-bcd8-c6c6f85b76fb)
+
+The command allows you to specify the column where you want to find and remove duplicates.
+
+Once applied it will return the number of deleted values and how many unique ones that remains.
+
+**Note:** The remove duplicate command will not ask for which duplicates to delete. Make sure that it does not delete useful data.
+
+
+## Examples - Remove Duplicates command
+
+Lets try an example removing the duplicate Pokémon in the range `A1:E13`
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/0c056795-b1f9-41d4-98d6-80ef91eebe99)
+
+Convert the range into a table.
+
+1. Select the table
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/5dbb4002-b820-4cd7-8214-02abb957784d)
+
+2. Click the Table Design tab (
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/672824fb-db0e-4548-9e37-91b44129fa66)
+)
+
+3. Click the Remove Duplicates command (
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/687b17b8-4917-4a77-aee4-2f7561d77295)
+)
+
+4. Leave all columns checked
+
+5. Click OK
+
+Note: Unchecking a column means that it will not remove duplicates for that column.
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/3db70409-6ebd-419b-bf2c-4fe8fe209636)
+
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/30765fc3-abc1-4498-83eb-408d1ff5a2e5)
+
+The command returns the number of found and removed duplicates and how many unique ones that remain.
+
+6. Click OK
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/7e9edbdf-6744-4b9f-bdfb-eeeae44d8090)
+
+The remove duplicates command has successfully removed the 9 duplicate Pokemon from the range and the table has been resized accordingly. The remaining 3 values are unique.
+
+#### Excel Converting a Table to Range
+
+Tables can be reversed and converted back to range.
+
+Tables can be converted to ranges by selecting a cell in the table range and clicking on the Convert to Range command.
+
+The command to convert to range is found in the Table Design tab, in the Tools group.
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/ea16f6ef-d03b-4bcf-b308-f8397ba7ba8c)
+
+
+
+##### Example - Convert Table to Range
+
+Type or copy the values to follow the example.
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/a10da509-1607-43c4-9b96-77991dad25df)
+
+
+## Convert the range into a table.
+
+1. Select a cell in the table range `(A1:F16)`
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/90531d04-958a-4a65-8ea5-46447905c345)
+
+
+2. Click the Design Table tab (
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/5e7792de-f4fc-44d8-8295-e1518922ead8)
+)
+
+3. Click the Convert to Range command (
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/69258072-3767-4ddd-9945-cf7818f1a96f)
+)
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/2aa49557-156a-4074-8ec5-1a59ea6abe0e)
+
+The table is now converted into a range and it no longer has the table options available.
+
+**Note:** The cell formatting is kept for the range after the conversion.
+
+### Excel Table Style
+
+#### Table Style
+
+Excel has many ready to use styles which can be applied for tables.
+
+Table styles is to change the appearance of the table.
+
+It can be changed to:
+
+1. Make it easier to read and understand
+1. Make it look better
+
+The table style is Blue, Table Style Medium 2 by default.
+
+Example: **Blue, Table Style Medium 2**, which is how the default looks like.
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/7d479123-5ad3-4526-8c8f-62482ba3880c)
+
+Excel has three main categories for Table styles:
+
+* Light; Light colors, more white space
+* Medium; Medium colors, medium white space
+* Dark; Dark colors, less white space
+
+The table style can be applied in a few steps.
+
+## Example - Applying Light Style
+
+Type or copy the values to follow along:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/f864b1c6-6008-48a2-991e-535e8b85cb10)
+
+Convert the range into a table.
+
+1.  Select a cell in the table range
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/56d0e2ca-013d-4b66-997a-2d6bd23710cc)
+
+
+1. Click the Design Table tab (
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/c97ed46d-50c0-4364-8c49-58bc5a34ca27)
+)
+
+1. Click on the Table Styles option button
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/960f9124-7db0-4427-93a5-0649850b933b)
+
+Note: The Table Style that is already applied has a green rectangle around it. In this case Blue, Table Style Medium 2.
+
+3. Clicking the Table Style option button opens a menu with different style options.
+
+Here the three categories are presented; Light, Medium and Dark.
+
+4. Click on the Light, Green, Table Style Light 21. Found in the Light category.
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/7410c443-bab6-40df-aa3d-3a9adadf3445)
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/8276d853-6d20-49f1-9531-5ff5b479b31c)
+
+Well done! The formatting of the table has changed to the light green style.
+
+Apply Gray, Table Style Dark 4. Found in the Dark category.
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/6e8ff89a-c46a-4162-97b3-93791fecdb9d)
+
+Did you make it?
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/5d1751d7-edff-4994-aef4-5e89b0dd5061)
+
+Note: Get familiar with the Table Styles. Try different options to see how they look.
+
