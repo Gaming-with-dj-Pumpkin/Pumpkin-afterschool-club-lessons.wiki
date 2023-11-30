@@ -3011,3 +3011,276 @@ Did you make it?
 
 Note: Get familiar with the Table Styles. Try different options to see how they look.
 
+# Excel Conditional Formatting
+
+## Conditional Formatting
+
+Conditional formatting is used to change the appearance of cells in a range based on your specified conditions.
+
+The conditions are rules based on specified numerical values or matching text.
+
+Changing the appearance of cells can visually highlight interesting data points for analysis.
+
+The browser version of Excel provides a number of built-in conditions and appearances:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/cd8da54b-606f-4af2-9370-110838bdc7dc)
+
+
+**Note:** The web browser version of Excel only offers a selection of built-in conditional formatting options.
+
+The Excel application has the option of creating fully customized conditional formatting rules.
+
+## Conditional Formatting Example
+
+Here, the Speed values of each Pokémon is formatted with a Color Scale:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/12278176-6737-4595-b85d-543f1f9c1666)
+
+**Note:** Excel has several different color scales to pick from.
+
+## Color Scale Formatting Example
+
+Highlight the Speed values of each Pokemon with Color scale conditional formatting.
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/eec27a64-ced2-4786-8776-ff624f6c9ef8)
+
+Conditional formatting, step by step:
+
+1. Select the range of Speed values `C2:C9`
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/6df6f8c1-70b5-46ae-bd53-c8f257823c77)
+
+2. Click on the Conditional Formatting icon 
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/1247216f-fc42-4bb2-9e45-646ff9385e0b)
+ in the ribbon, from the Home menu
+
+3. Select the Color Scales from the drop-down menu
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/7b090234-d60c-4fd2-b8f7-9bbc3c1e0b9d)
+
+There are 12 Color Scale options with different color variations.
+
+The color on the top of the icon 
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/cc9c9f93-1120-467f-a878-8703fa78d57a)
+ will apply to the highest values.
+
+4. Click on the "Green - Yellow - Red Colour Scale" icon
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/2181be54-5f5d-4e29-bda9-487fa23083b3)
+
+Now, the Speed value cells will have a colored background highlighting:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/4bc717bf-2bf3-4d64-a541-32e502d2eae1)
+
+Dark green is used for the highest values, and dark red for the lowest values.
+
+Charizard has the highest Speed value (100) and Squirtle has the lowest Speed value (43).
+
+All the cells in the range gradually change color from green, yellow, orange, then red.
+
+# Excel Highlight Cell Rules
+
+## Highlight Cell Rules
+
+Highlight Cell Rules is a premade type of conditional formatting in Excel used to change the appearance of cells in a range based on your specified conditions.
+
+The conditions are rules based on specified numerical values, matching text, calendar dates, or duplicated and unique values.
+
+Here is the Highlight Cell Rules part of the conditional formatting menu:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/19a88efe-1512-4e9a-b782-1a0b89184c9a)
+
+
+## Appearance Options
+
+The web browser version of Excel offers the following appearance options for conditionally formatted cells:
+
+* Light Red Fill with Dark Red Text
+* Yellow Fill with Dark Yellow Text
+* Green Fill with Dark Green Text
+* Light Red Fill
+* Red Text
+* Red Border
+
+Here is how the options look in a spreadsheet:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/6ae981d0-c3c9-4296-aa8d-69e181cdd04f)
+
+## Cell Rule Types
+
+Excel offers the following cell rule types:
+
+1. [Greater Than...](https://www.w3schools.com/excel/excel_cf_greater_than.php)
+2. [Less Than...](https://www.w3schools.com/excel/excel_cf_less_than.php)
+3. [Between...](https://www.w3schools.com/excel/excel_cf_between.php)
+4. [Equal To...](https://www.w3schools.com/excel/excel_cf_equal_to.php)
+5. [Text That Contains...](https://www.w3schools.com/excel/exceL_cf_text_that_contains.php)
+6. [A Date Occurring...](https://www.w3schools.com/excel/excel_cf_date_occurring.php)
+7. [Duplicate/Unique Values](https://www.w3schools.com/excel/excel_cf_duplicate_unique.php)
+
+## Highlight Cell Rule Example
+
+The "Equal To..." Highlight Cell Rule will highlight a cell with one of the appearance options based on the cell value being equal to your specified value.
+
+The specified value could be a particular number or particular text.
+
+In this example, the specified value will be "48".
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/790a23d1-c0dc-49f6-8d0a-5838ade37d32)
+
+You can [choose any range](https://www.w3schools.com/excel/excel_ranges.php) for where the Highlight Cell Rule should apply. It can be a a few cells, a single column, a single row, or a combination of multiple cells, rows and colums.
+
+Let's apply the rule to all of the different stat values.
+
+"Equal To..." Hightlight Cell Rule, step by step:
+
+1. Select the range `C2:H8` for all of the stat values
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/d6f9a720-a510-4c00-8c7f-bdfd821fe154)
+
+1. Click on the Conditional Formatting icon 
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/220cf76d-061e-413c-921c-eab7eb42e8df)
+ in the ribbon, from Home menu
+1. Select the **Highlight Cell Rules** from the drop-down menu
+1. Select the **Equal** To... from the menu
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/0dffabc8-8b42-49b4-96b3-c21045c0d687)
+
+This will open a dialog box where you can specify the value and the appearance option.
+
+1. Enter 48 into the input field
+1. Select the appearance option "Yellow Fill with Dark Yellow Text" from the dropdown menu
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/308a7eee-b6bd-49d5-a5f0-5c21a9bcd0fe)
+
+Now, the cells with values equal to "48" will be highlighted in yellow:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/d2440c96-af23-4608-aced-c2b7f4bf48a4)
+
+All of Ditto's stat values are 48, so they are hightlighted.
+
+Note: You can remove the Highlight Cell Rules with [Manage Rules](https://www.w3schools.com/excel/excel_cf_manage_rules.php).
+
+### Excel HCR - Greater Than
+
+#### Highlight Cell Rules - Greater Than
+
+Highlight Cell Rules is a premade type of conditional formatting in Excel used to change the appearance of cells in a range based on your specified conditions.
+
+Greater Than... is one of the options for the condition.
+
+Here is the Highlight Cell Rules part of the conditional formatting menu:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/b02ca225-93c3-45be-9db5-43f78b48c1ce)
+
+
+#### Highlight Cell Rule - Greater Than Example
+
+The "Greater Than..." Highlight Cell Rule will highlight a cell with one of the appearance options based on the cell value being greater than to your specified value.
+
+The specified value is typically a number, but it also works with a text value.
+
+In this example, the specified value will be "65".
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/0f72424f-2f86-45af-a5b9-f2239bad59dd)
+
+You can [choose any range](https://www.w3schools.com/excel/excel_ranges.php) for where the Highlight Cell Rule should apply. It can be a a few cells, a single column, a single row, or a combination of multiple cells, rows and colums.
+
+Let's apply the rule to the HP values.
+
+"Greater Than..." Hightlight Cell Rule, step by step:
+
+1. Select the range C2:C8 for HP values
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/64256da5-818d-4161-9364-db30ab41462d)
+
+2. Click on the Conditional Formatting icon 
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/b60a1caa-d654-497f-b24d-82e3d918895e)
+ in the ribbon, from Home menu
+
+3. Select the Highlight Cell Rules from the drop-down menu
+
+4. Select the Greater Than... from the menu
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/dd4f5480-4fa6-4723-b096-5a39a84a94e0)
+
+This will open a dialog box where you can specify the value and the appearance option.
+
+5. Enter 65 into the input field
+
+6. Select the appearance option "Green Fill with Dark Green Text" from the dropdown menu
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/8696de75-4136-40ee-95e0-b53c711e6bd6)
+
+Now, the cells with values greater than "65" will be highlighted in green:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/ea8731c4-1d28-4e25-a215-22b2fe2691f4)
+
+Gyarados, Lapras and Vaporeon have HP values greater than 65, so they are hightlighted.
+
+Note: Jolteon's HP value is 65, but is not highlighted, since the rule does not include the specified value itself.
+
+Note: You can remove the Highlight Cell Rules with [Manage Rules](https://www.w3schools.com/excel/excel_cf_manage_rules.php).
+
+## Highlight Cell Rule - Greater Than Example (with Text)
+
+The "Greater Than..." Highlight Cell Rule also works with text values.
+
+Excel will use alphabetical order (A-Z) to highlight the text values that starts with a letter that is later in the alphabet than the specified value.
+
+In this example, the specified text value will be "Gyarados".
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/03441b6f-c796-4d10-8e22-b6da2c5a81df)
+
+You can [choose any range](https://www.w3schools.com/excel/excel_ranges.php) for where the Highlight Cell Rule should apply. It can be a a few cells, a single column, a single row, or a combination of multiple cells, rows and colums.
+
+Let's apply the rule to the Name values.
+
+"Greater Than..." Hightlight Cell Rule, step by step:
+
+1. Select the range A2:A8 for Name values
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/144da48c-b8c4-426d-93b1-a7f9cc0d803a)
+
+2. Click on the Conditional Formatting icon 
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/6354b880-14ce-4522-8a15-84fa27181ebb)
+ in the ribbon, from Home menu
+
+3. Select the Highlight Cell Rules from the drop-down menu
+
+4. Select the Greater Than... from the menu
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/9c66b259-ceab-441a-9793-6653558758b7)
+
+This will open a dialog box where you can specify the value and the appearance option.
+
+5. Enter `Gyarados` into the input field
+
+6. Select the appearance option "Yellow Fill with Dark Yellow Text" from the dropdown menu
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/19758450-3901-45ea-9d9c-f917ed6d565d)
+
+Now, the cells with text values later in the alphabet than "Gyarados" will be highlighted in yellow:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/0a1a19ce-be1c-4700-936c-eda212d6affa)
+
+
+Magikarp starts with "M", Lapras with "L", Vaporeon with "V", and Jolteon with "J".
+
+"M", "L", "V", and "J" are all later in the alphabet than "G", which Gyarados starts with, so these all are highlighted.
+
+**But, what about the rest of the letters in the text value?**
+
+Let's see what happens if we add a fictional pokemon with a new name:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/7a090b47-9d2b-4781-81b9-9a6744ba2c77)
+
+Notice that the fictional "Gzarados" is highlighted.
+
+The Excel condition checks each letter in the specified text value from left to right.
+
+Because the "z" in "Gzarados" comes later in the alphabet than the "y" in "Gyarados", this is considered Greater Than and is highlighted.
+
+### Excel HCR - Less Than
+
+
