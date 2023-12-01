@@ -3508,3 +3508,457 @@ Here is the Highlight Cell Rules part of the conditional formatting menu:
 
 ![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/92eb3d30-19f7-4257-bdc2-5c4f13fbeb36)
 
+#### Highlight Cell Rule - Text That Contains Example (with Text)
+
+The "Text That Contains..." Highlight Cell Rule will highlight a cell with one of the appearance options based on a part of the cell value containing your specified value.
+
+The specified value is typically text, but also works with a numerical value.
+
+In this example, the specified value will be "Pidge".
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/64fb110d-ff3e-4406-a3da-6a1a0b6dee28)
+
+You can [choose any range](https://www.w3schools.com/excel/excel_ranges.php) for where the Highlight Cell Rule should apply. It can be a a few cells, a single column, a single row, or a combination of multiple cells, rows and colums.
+
+Let's apply the rule to the Name values.
+
+"Text That Contains..." Hightlight Cell Rule, step by step:
+
+1. Select the range A2:A8 for the Name values
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/c6c22601-5969-44dc-999a-25bdc28117cf)
+
+2. Click on the Conditional Formatting icon 
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/1106094c-c559-4824-9321-f3832bf2ae9e)
+ in the ribbon, from Home menu
+3. Select the Highlight Cell Rules from the drop-down menu
+4. Select the Text That Contains... from the menu
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/4c7564f4-e491-43a3-b56e-a3c2dd74fecc)
+
+This will open a dialog box where you can specify the value and the appearance option.
+
+5. Enter Pidge into the input field
+
+6. Select the appearance option "Yellow Fill with Dark Yellow Text" from the dropdown menu
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/d848ede3-491f-40ad-bd5b-6f2a6b3dfc9f)
+
+Now, the cells with values Text That Contains "Pidge" will be highlighted in yellow:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/fd3a7098-74a4-4f73-a56d-7425f236b6f4)
+
+The names "Pidgey", "Pidgeot", and "Pidgeotto" all start with "Pidge", so all these cells are highlighted.
+
+Note: The Text That Contains rule works with any part of the cell values.
+
+Like in the example below:
+
+#### Highlight Cell Rule - Text That Contains Example 2 (with Text)
+
+The "Text That Contains..." Highlight Cell Rule will highlight a cell with one of the appearance options based on a part of the cell value containing your specified value.
+
+The specified value is typically text, but also works with a numerical value.
+
+In this example, the specified value will be "row".
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/9b51c650-810e-4436-a951-12c6a28115d1)
+
+You can [choose any range](https://www.w3schools.com/excel/excel_ranges.php) for where the Highlight Cell Rule should apply. It can be a a few cells, a single column, a single row, or a combination of multiple cells, rows and colums.
+
+Let's apply the rule to the Name values.
+
+"Text That Contains..." Hightlight Cell Rule, step by step:
+
+1. Select the range A2:A8 for the Name values
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/1e730db5-4b88-4ad8-bddf-177b45e47f71)
+
+2. Click on the Conditional Formatting icon 
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/a7c6aefb-790d-48b1-bee5-9aaa8b2dbc0c)
+ in the ribbon, from Home menu
+
+3. Select the Highlight Cell Rules from the drop-down menu
+
+4. Select the Text That Contains... from the menu
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/c08cb0d4-6ccb-4a30-b552-78d320fc8135)
+
+This will open a dialog box where you can specify the value and the appearance option.
+
+5. Enter row into the input field
+
+6. Select the appearance option "Yellow Fill with Dark Yellow Text" from the dropdown menu
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/267e9424-2ab0-48a8-a808-dba0d52baab4)
+
+Now, the cells with values Text That Contains "row" will be highlighted in yellow:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/57708ecf-af13-4c0e-907a-5aae510d9a19)
+
+The names "Spearow" and "Fearow" both end with "row", so both cells are highlighted.
+
+Note: You can remove the Highlight Cell Rules with [Manage Rules](https://www.w3schools.com/excel/excel_cf_manage_rules.php).
+
+#### Highlight Cell Rule - Text That Contains Example (with Numbers)
+
+The "Text That Contains..." Highlight Cell Rule also works with numbers.
+
+In this example, the specified text value will be "7".
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/d4f17e30-3f59-4616-a9e1-549f9d97cc7a)
+
+You can [choose any range](https://www.w3schools.com/excel/excel_ranges.php) for where the Highlight Cell Rule should apply. It can be a a few cells, a single column, a single row, or a combination of multiple cells, rows and colums.
+
+Let's apply the rule to all the different stat values.
+
+"Text That Contains..." Hightlight Cell Rule, step by step:
+
+1. Select the range C2:H8 for all the stat values
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/a7440f88-64fd-49cf-9de3-9f986445ab7a)
+
+2. Click on the Conditional Formatting icon 
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/b49c445b-2385-416e-b24e-fff055bfcc39)
+ in the ribbon, from Home menu
+3. Select the Highlight Cell Rules from the drop-down menu
+4. Select the Text That Contains... from the menu
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/3419efa0-ec4d-4660-9ad4-cb8a504c1dd2)
+
+This will open a dialog box where you can specify the value and the appearance option.
+
+5. Enter 7 into the input field
+6. Select the appearance option "Green Fill with Dark Green Text" from the dropdown menu
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/b12f9e85-c926-49d6-9c4f-689844f50cc4)
+
+Now, the cells with values That Contains "7" anywhere will be highlighted in green:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/a4975f9e-0f47-48ee-9660-84fbbb04554e)
+
+Note: The Text That Contains... Highlight Cell Rule will highlight cells that have values with any part matching the specified value.
+
+You can use the [Equal To...](https://www.w3schools.com/excel/excel_cf_equal_to.php) rule for highlighting cells that exactly matches the specified value.
+
+### Excel HCR - A Date Occurring
+
+#### Highlight Cell Rules - A Date Occurring
+
+Highlight Cell Rules is a premade type of conditional formatting in Excel used to change the appearance of cells in a range based on your specified conditions.
+
+A Date Occurring... is one of the options for the condition.
+
+Here is the Highlight Cell Rules part of the conditional formatting menu:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/fd2b3891-7717-4157-8ad1-ef81dc06af53)
+
+#### Highlight Cell Rule - A Date Occurring Example
+
+The "A Date Occurring..." Highlight Cell Rule will highlight a cell with one of the appearance options based on the cell value relative to a specified time frame.
+
+The time frame can be:
+
+* Yesterday
+* Today
+* Tomorrow
+* In the last 7 days
+* Last Week
+* This Week
+* Next Week
+* Last Month
+* This Month
+* Next Month
+
+In this example, the specified time frame will be "next month".
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/e445de85-48b0-4d9b-820c-e2cb9ab8d12e)
+
+You can [choose any range](https://www.w3schools.com/excel/excel_ranges.php) for where the Highlight Cell Rule should apply. It can be a a few cells, a single column, a single row, or a combination of multiple cells, rows and colums.
+
+Let's apply the rule to the Birthday values.
+
+"A Date Occurring..." Hightlight Cell Rule, step by step:
+
+1. Select the range C2:C19 for the Birthday values
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/217f4d95-730a-4b36-a9fe-9d3a6a68b495)
+
+2. Click on the Conditional Formatting icon 
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/e0a5f22a-59d8-46d9-b793-ddd759379d31)
+ in the ribbon, from Home menu
+3. Select the Highlight Cell Rules from the drop-down menu
+4. Select the A Date Occurring... from the menu
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/8a679f25-bc44-4bfb-9357-218c2e282244)
+
+This will open a dialog box where you can specify the value and the appearance option.
+
+5. Select "Next Month" from the dropdown menu
+6. Select the appearance option "Yellow Fill with Dark Yellow Text" from the dropdown menu
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/3944e5f8-f522-40ac-877d-1bf2a5f69507)
+
+Now, the cells with values A Date Occurring next month will be highlighted in yellow:
+
+Note: In this example, the next month happens to be September.
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/bcab18e3-8453-4efa-a1d6-49139f7de03c)
+
+Turtwig, Chimchar, Piplup, Snivy, Tepig, and Oshawott all have birthdays in September, so their cells are hightlighted.
+
+Note: You can remove the Highlight Cell Rules with [Manage Rules](https://www.w3schools.com/excel/excel_cf_manage_rules.php).
+
+### Excel HCR - Duplicate and Unique Values
+
+#### Highlight Cell Rules - Duplicate and Unique Values
+
+Highlight Cell Rules is a premade type of conditional formatting in Excel used to change the appearance of cells in a range based on your specified conditions.
+
+Duplicate Values.. is one of the options for the condition, and can check for both duplicate and unique values.
+
+Here is the Highlight Cell Rules part of the conditional formatting menu:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/3732d158-d6fa-49c7-a6b2-f6ffd917d422)
+
+#### Highlight Cell Rule - Duplicate Value Example
+
+The "Duplicate Value..." Highlight Cell Rule will highlight a cell with one of the appearance options based on the cell value being the same as other cells in the range.
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/f2b9951b-6239-4ed8-9049-b3a39bf7c292)
+
+You can [choose any range](https://www.w3schools.com/excel/excel_ranges.php) for where the Highlight Cell Rule should apply. It can be a a few cells, a single column, a single row, or a combination of multiple cells, rows and columns.
+
+Let's apply the rule to all of the cells values.
+
+"Equal To..." Hightlight Cell Rule, step by step:
+
+1. Select the range A2:H8
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/9ca1045b-d4a4-4800-b5a7-859cf019f533)
+
+2. Click on the Conditional Formatting icon 
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/4613e126-c557-4cdf-8624-cd2c381905b3)
+ in the ribbon, from Home menu
+3. Select the Highlight Cell Rules from the drop-down menu
+4. Select the Duplicate Values... from the menu
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/0e7a2a76-d0df-4e1c-9001-b426ddb86a9f)
+
+This will open a dialog box where you can specify the value and the appearance option.
+
+5. Select Duplicate
+6. Select the appearance option "Yellow Fill with Dark Yellow Text" from the dropdown menu
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/1688ce62-39e5-4ea7-a9c3-edf2f86be87b)
+
+Now, all the cells in the range that have the same value as another cell are hightlighted in yellow:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/4d2010cc-ea1f-48fc-ad1a-73d1adc47214)
+
+All of Ditto's stat values are 48 and all of Mew's stat values are 100, so they are all hightlighted.
+
+All of the Dittos and all of the Normal Type values are also highlighted.
+
+Note: You can remove the Highlight Cell Rules with [Manage Rules](https://www.w3schools.com/excel/excel_cf_manage_rules.php).
+
+#### Highlight Cell Rule - Unique Value Example
+
+The "Duplicate Values..." Highlight Cell Rule can also find and highlight Unique Values.
+
+Let's apply this to the same set of data:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/06d8f02c-a3de-41df-94b4-652eddb5c130)
+
+You can [choose any range](https://www.w3schools.com/excel/excel_ranges.php) for where the Highlight Cell Rule should apply. It can be a a few cells, a single column, a single row, or a combination of multiple cells, rows and columns.
+
+Let's apply the rule to all of the cells values.
+
+"Equal To..." Hightlight Cell Rule, step by step:
+
+1. Select the range `A2:H8`
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/383cd093-c6ee-4d01-8567-d9b778516da5)
+
+2. Click on the Conditional Formatting icon 
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/cd579877-8bb1-4d38-96bb-44d2e33498f0)
+ in the ribbon, from Home menu
+3. Select the Highlight Cell Rules from the drop-down menu
+4. Select the Duplicate Value... from the menu
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/c17313bb-c301-472f-b39b-13974fe54d58)
+
+
+This will open a dialog box where you can specify the value and the appearance option.
+
+5. Select Unique from the dropdown menu
+6. Select the appearance option "Green Fill with Dark Green Text" from the dropdown menu
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/7ddefe9f-ddce-4e08-9950-df4921b48668)
+
+Now, the cells with unique values will be highlighted in green:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/a22752a4-4ba2-48cd-9a3b-3ddbac06305c)
+
+Mew and Psychic only appears once in the range, so these values are highlighted.
+
+Note: You can remove the unwanted duplicates from a table with [Removing Duplicate Function](https://www.w3schools.com/excel/excel_table_removing_duplicates.php).
+
+# Excel Top/Bottom Rules
+
+## Top/Bottom Rules
+
+Top/Bottom Rules are premade types of conditional formatting in Excel used to change the appearance of cells in a range based on your specified conditions.
+
+Here is the Top/Bottom Rules part of the conditional formatting menu:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/6eceec4c-9733-4426-99da-5d66cb046785)
+
+## Appearance Options
+
+The web browser version of Excel offers the following appearance options for conditionally formatted cells:
+
+* Light Red Fill with Dark Red Text
+* Yellow Fill with Dark Yellow Text
+* Green Fill with Dark Green Text
+* Light Red Fill
+* Red Text
+* Red Border
+
+Here is how the options look in a spreadsheet:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/17dad5d5-44b9-4ea8-bec1-66de7dc20873)
+
+## Top/Bottom 10 Items Example
+
+The "Top 10 Items..." and "Bottom 10 Items..." rules will highlight cells with one of the appearance options based on the cell value being the top or bottom values in a range.
+
+Note: The default number of items is 10, but you can specify any whole number up to 1000 for Top/Bottom Items to be highlighted.
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/99f26692-5ecf-40b8-9680-182fd15d315b)
+
+You can [choose any range](https://www.w3schools.com/excel/excel_ranges.php) for where the Highlight Cell Rule should apply. It can be a a few cells, a single column, a single row, or a combination of multiple cells, rows and colums.
+
+Let's first apply the Top 10 Items... rule to the Speed values.
+
+"Top 10 Items..." Rule, step by step:
+
+1. Select the range C2:C31 for Speed values
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/4f5d87d9-8a47-4ff4-9976-69148c9dad87)
+
+2. Click on the Conditional Formatting icon 
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/8070af9a-0fb1-4736-9db1-0c0395fce4bd)
+ in the ribbon, from Home menu
+3. Select the Top/Bottom Rules from the drop-down menu
+4. Select the Top 10 Items... from the menu
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/66e6f552-f144-4ad2-be4a-04b77634f2dc)
+
+This will open a dialog box where you can specify the value and the appearance option.
+
+5. Leave the default value `10` in the input field
+6. Select the appearance option "Green Fill with Dark Green Text" from the dropdown menu
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/afc2ac60-6314-4f92-b56a-173087bff70e)
+
+Now, the 10 cells with the top values will be highlighted in green:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/3eea276b-b6f8-4de2-919a-40bcf078760c)
+
+**Great! Now, the top 10 Speed values are easily identified.**
+
+Let's try the same with the bottom 10 Speed values.
+
+Note: Multiple rules can be applied to the same range.
+
+Repeat the steps, but instead choose Bottom 10 Items... in the menu and select the "Light Red Fill with Dark Red Text" appearance option.
+
+Now, the slowest values are also highlighted:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/6555276b-1a93-4b57-9a96-1ea5c2994ff3)
+
+Notice that there are actually 11 items highlighted in red. Why could this be?
+
+Let's [sort the table](https://www.w3schools.com/excel/excel_sort.php) with descending Speed values for a clue:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/b3e12791-9b09-4d0d-8d01-46f413c0acb9)
+
+We can see that both Pidgey and Nidorina have a Speed of 56. So, they are tied for the 10th bottom value.
+
+Note: When using the Top/Bottom 10... conditional formatting, values that tie will all be highlighted.
+
+## Top/Bottom 10% Example
+
+The "Top 10%..." and "Bottom 10%..." rules will highlight cells with one of the appearance options based on the cell value being the top or bottom percent of values in a range.
+
+Note: The default percent of items is 10, but you can specify any whole number up to 100 for Top/Bottom Percent to be highlighted.
+
+Let's apply Top and Bottom 10% rules to the same dataset with sorted Speed values:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/06f5c3c0-ac8a-4c05-bb57-449a3e35f9ab)
+
+You can [choose any range](https://www.w3schools.com/excel/excel_ranges.php) for where the Highlight Cell Rule should apply. It can be a a few cells, a single column, a single row, or a combination of multiple cells, rows and colums.
+
+Let's first apply the Bottom 10%... rule to the Speed values.
+
+"Bottom 10%..." Rule, step by step:
+
+1. Select the range `C2:C31` for Speed values
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/c157901f-c1ba-4e79-9eeb-13586c5084ba)
+
+2. Click on the Conditional Formatting icon 
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/1d0c85b3-2ae4-4f8d-840e-4afe3c1648a5)
+ in the ribbon, from Home menu
+3. Select the Top/Bottom Rules from the drop-down menu
+4. Select the Bottom 10%... from the menu
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/e83e8ef0-2c0b-41e1-8404-dbd0a24e5ea0)
+
+This will open a dialog box where you can specify the value and the appearance option.
+
+5. Leave the default value `10` in the input field
+6. Select the appearance option "Light Red Fill with Dark Red Text" from the dropdown menu
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/a427942d-24eb-450c-93ba-256dafdde389)
+
+Now, the bottom 10% of cells will be highlighted in red:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/1fc73cdc-ec36-439b-8f17-b755a88ae737)
+
+Notice that there are 3 highlighted cells.
+
+There are 30 cells in the range, so 10% of that is 3 cells.
+
+Note: The number of cells will be rounded down to the closest whole number based on the percent.
+
+For example:
+
+* 6% of 30 is 1.8, which will be rounded down to 1 cell
+* 7% of 30 is 2.1, which will be rounded down to 2 cells
+
+Let's try the same with the top 10% Speed values.
+
+Repeat the steps, but instead choose Top 10%... in the menu and select the "Green Fill with Dark Green Text" appearance option.
+
+Now, the fastest values are also highlighted:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/ae0176df-ee18-4cd6-a380-36b3eb8a043c)
+
+Notice that there are actually 4 items highlighted in green.
+
+We can see that both Charizard and Fearow have a Speed of 100. So, they are tied for the 3rd top value.
+
+Both are included in the top 10% and are highlighted.
+
+Note: You can remove the Highlight Cell Rules with [Manage Rules](https://www.w3schools.com/excel/excel_cf_manage_rules.php).
+
+### Excel Above and Below Average Rules
+
+#### Above and Below Average Rules
+
+Above and Below Average Rules are premade types of conditional formatting in Excel used to change the appearance of cells in a range based on your specified conditions.
+
+Above and Below Average Rules are found in the Top/Bottom Rules part of the conditional formatting menu:
+
