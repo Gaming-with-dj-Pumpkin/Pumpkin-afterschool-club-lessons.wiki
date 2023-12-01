@@ -3962,3 +3962,437 @@ Above and Below Average Rules are premade types of conditional formatting in Exc
 
 Above and Below Average Rules are found in the Top/Bottom Rules part of the conditional formatting menu:
 
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/277a9d44-b2e9-442e-82fb-9fcb8beafa5f)
+
+#### Appearance Options
+
+The web browser version of Excel offers the following appearance options for conditionally formatted cells:
+
+* Light Red Fill with Dark Red Text
+* Yellow Fill with Dark Yellow Text
+* Green Fill with Dark Green Text
+* Light Red Fill
+* Red Text
+* Red Border
+
+Here is how the options look in a spreadsheet:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/c94a6041-eb12-481b-8de9-690b170779bd)
+
+
+#### Above and Below Average Example
+
+The "Above Average" rule will highlight cells with one of the appearance options based on the cell value being the above the average value in a range.
+
+Note: You can use Excel to calcluate the [the average value](https://www.w3schools.com/excel/excel_average.php) of a range, like in the example data below:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/624262cb-7894-4e83-8f22-a69d81363b73)
+
+Note: The Average value row is separated from the data with a visual border. Check out how to add this in the [format borders chapter](https://www.w3schools.com/excel/excel_format_borders.php).
+
+You can [choose any range](https://www.w3schools.com/excel/excel_ranges.php) for where the Highlight Cell Rule should apply. It can be a a few cells, a single column, a single row, or a combination of multiple cells, rows and colums.
+
+Let's first apply the Above Average rule to the HP values.
+
+"Above Average" Rule, step by step:
+
+1. Select the range C2:C11 for HP values
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/cb2b06cb-d1cd-48d6-ba7b-5c5107fde12e)
+
+2. Click on the Conditional Formatting icon 
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/5dccee58-4bb5-4bf3-9928-beab26f9bbd7)
+ in the ribbon, from Home menu
+3. Select the Top/Bottom Rules from the drop-down menu
+4. Select Above Average from the menu
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/c3907ffc-ba07-42fa-adca-29f8dd34edab)
+
+This will open a dialog box where you can specify the value and the appearance option.
+
+5. Select the appearance option "Green Fill with Dark Green Text" from the dropdown menu
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/779f46bb-74a5-4398-b735-2de2b17de3a7)
+
+Now, the cells with above average HP values (more than 77.2) will be highlighted in green:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/837f2080-79cb-4500-870d-eddd98cb8af2)
+
+Let's try the same with the below average HP values.
+
+**Note:** Multiple rules can be applied to the same range.
+
+Repeat the steps, but instead choose Below Average in the menu and select the "Light Red Fill with Dark Red Text" appearance option.
+
+Now, the below average values are also highlighted:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/726e2a78-2904-4409-a88e-41bac13b6e9b)
+
+Note: You can remove the Highlight Cell Rules with [Manage Rules](https://www.w3schools.com/excel/excel_cf_manage_rules.php).
+
+Notice that there are more below average values than above average values. Why could this be?
+
+The number of above or below average value cells in a range will depend on the actual values in the range.
+
+If some values in the range are extra large this will increase the average by a lot.
+
+Let's add a fictional Pokemon with a very high HP stat value to illustrate this:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/3f4d9173-f141-4d3c-b69a-620b6ce6dc9c)
+
+The fictional Wigglytuffest has 1000 HP, which increases the average value all the way up to more than 161.
+
+Now, only Wigglytuffest has an above average HP stat value, and every other Pokemon has below average HP stat values.
+
+Note: This kind of average value is referred to as the mean.
+
+You can learn more about different kinds of average values are calculated in the [Statistics - Average chapter](https://www.w3schools.com/statistics/statistics_mean.php).
+
+# Excel Data Bars
+
+## Data Bars
+
+Data Bars are premade types of conditional formatting in Excel used to add colored bars to cells in a range to indicate how large the cell values are compared to the other values.
+
+Here is the Data Bars part of the conditional formatting menu:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/d933844d-e3ed-4499-a009-bd911f4ec09a)
+
+## Data Bars Example
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/14b6c29e-70ea-4709-89bc-15ce4635334f)
+
+You can [choose any range](https://www.w3schools.com/excel/excel_ranges.php) for where the Highlight Cell Rule should apply. It can be a a few cells, a single column, a single row, or a combination of multiple cells, rows and colums.
+
+Note: The size of the data bars depends on the smallest and largest cell value in the range.
+
+Let's apply the Data Bars conditional formatting to the Speed values.
+
+"Data Bars", step by step:
+
+1. Select the range `C2:C10 `for Speed values
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/77ce9517-1dfb-4d10-9301-0a8672c66993)
+
+2. Click on the Conditional Formatting icon 
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/124a7212-bce7-44c2-a766-c7046393d995)
+ in the ribbon, from Home menu
+3. Select Data Bars from the drop-down menu
+4. Select the "Green Data Bars" color option from the Gradient Fill menu
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/d5c6cda0-5e1f-4311-b6e1-53c06f3507f6)
+
+Note: Both Gradient Fill and Solid Fill work the same way. The only difference between those, and the color options are aesthetic.
+
+Now, all of the Speed value cells have a green bar showing how big the value is compared to the other values in the range:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/99dbbb9b-2b10-491d-aeb3-4ba928c8304e)
+
+Electrode has the highest value, 140, so the bar fills the entire cell.
+
+The other bars are scaled relative to the highest value and 0 by default.
+
+Exeggcute has the lowest value, 40, so this is the shortest bar. Though, it is larger than 0, so there is still a small bar.
+
+Let's see what happens if we add a fictional Pokemon with a 0 Speed value:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/363acc72-0b6c-4a58-9e5b-757e21c3e6a6)
+
+The fictional Neutrinode has a Speed value of 0, so this becomes an invisible "minimum" bar.
+
+Let's see what happens if we add another fictional Pokemon with a negative Speed value:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/ff767e0d-dbed-4f4c-9c59-a9e74607fd32)
+
+Now, the fictional Positrode has the lowest Speed value, -140, so this becomes an invisible "minimum" bar.
+
+**Notice that all the other bars have now been scaled relative to the new minimum (-140).**
+
+Neutrinode's Speed value of 0 is now in the middle between -140 and 140, so the cell has a bar filling half the cell.
+
+Electrode still has the highest Speed value, 140, so this bar still fills the entire cell.
+
+Note: You can remove the Highlight Cell Rules with [Manage Rules](https://www.w3schools.com/excel/excel_cf_manage_rules.php).
+
+# Excel Color Scales
+
+## Color Scales
+
+Color Scales are premade types of conditional formatting in Excel used to highlight cells in a range to indicate how large the cell values are compared to the other values in the range.
+
+Here is the Color Scales part of the conditional formatting menu:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/80d1bf3b-9ccc-4986-8d74-7322a55bc059)
+
+## Color Scale Formatting Example
+
+Highlight the Speed values of each Pokemon with Color Scale conditional formatting.
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/f20f337e-8238-495e-b01d-b8c1cde43d53)
+
+Color Scales, step by step:
+
+1. Select the range of Speed values `C2:C8`
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/d5cab596-0e06-4447-afcb-d1607823e082)
+
+2. Click on the Conditional Formatting icon 
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/5c283a60-c95c-41aa-93a1-ac8cb3570ecb)
+ in the ribbon, from the Home menu
+3. Select the Color Scales from the drop-down menu
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/b16a64c3-14b1-42a4-831a-ec08487fc2e1)
+
+There are 12 Color Scale options with different color variations.
+
+The color on the top of the icon 
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/bfbf851e-1c96-424c-8a9e-b6f8dac03759)
+ will apply to the highest values.
+
+4. Click on the "Green - Yellow - Red Colour Scale" icon
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/6f9ad2df-932e-4a11-870b-00ceb11f8bbc)
+
+Now, the Speed value cells will have a colored background highlighting:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/e8b4daf9-8360-4a8d-8163-8a21aa3142e6)
+
+Dark green is used for the highest values, and dark red for the lowest values.
+
+Rapidash has the highest Speed value (105) and Slowpoke has the lowest Speed value (15).
+
+All the cells in the range gradually change color from green, yellow, orange, then red.
+
+**Note**: The color formatting is relative to the smallest and largest cell values in the range.
+
+Let's see what happens if we add a fictional Pokemon with an even slower Speed value than Slowpoke:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/5e6b64fc-dc72-4db0-b011-05aae658b906)
+
+Now, the fictional Slowestpoke has the lowest Speed value of 1, which is highlighted in dark red.
+
+Notice that the color of Slowpoke's Speed value now is highlighted in orange instead of dark red.
+
+Let's see what happens if we add another fictional Pokemon that is faster than any of the other Pokemon:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/edbb5657-11f2-4d42-ae33-211e54435309)
+
+The fictional Fastestpoke has a higher Speed value (200) than any of the other pokemon and is highlighted in dark green.
+
+Rapidash' Speed value of 105 is no longer the highest value and is highlighted with a lighter green.
+
+Notice that the Speed values of the other Pokemon also change as the highest value in the range is now 200 instead of 105.
+
+Note: You can remove the Highlight Cell Rules with [Manage Rules](https://www.w3schools.com/excel/excel_cf_manage_rules.php).
+
+# Excel Icon Sets
+
+## Icon Sets
+
+Icon Sets are premade types of conditional formatting in Excel used to add icons to cells in a range to indicate how large the cell values are compared to the other values in the range.
+
+Note: Icon Sets can be used together with other conditional formatting rules.
+
+## Icon Sets Options
+
+Excel has a number of different icon sets, organized as:
+
+## Directional
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/b4967efb-4de6-4a2f-b533-1afda33d71c9)
+
+## Shapes
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/c28c0c16-5d3d-4058-bc47-963e96afcc07)
+
+## Indicators
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/21f5c547-d7bb-49a4-aab6-336959633a9d)
+
+## Ratings
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/2b0e83f2-bb1c-4579-9395-f3ffcea4550f)
+
+## Icon Set Formatting Example
+
+Add icons to the Speed values of each Pokemon with Icon Set conditional formatting.
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/c5e45939-cb57-4c69-b2de-699547b33394)
+
+Icon Sets, step by step:
+
+1. Select the range of Speed values `C2:C10`
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/8db33c34-42a8-403a-a102-4baa01db158a)
+
+2. Click on the Conditional Formatting icon 
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/a7f27d57-c8bc-4940-a31e-40326d3ee064)
+ in the ribbon, from the Home menu
+3. Select the Icon Sets from the drop-down menu
+4. Click on the "3 Traffic Lights (Unrimmed)" option
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/e8846d8e-1305-4586-81c6-b8277e4f5808)
+
+Now, the Speed value cells will have icons indicating how large the values are compared to the other values in the range:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/608dd077-148d-46d3-b133-95c802fe3f42)
+
+The green traffic light is used for the highest values, yellow for the middle values, and red for the lowest values.
+
+Excel automatically calculates and chooses which values get which colored traffic light icon.
+
+**Note:** You can remove the Highlight Cell Rules with [Manage Rules](https://www.w3schools.com/excel/excel_cf_manage_rules.php).
+
+# Excel Manage Rules
+
+## Excel Manage Rules
+
+Conditional Formatting rules can be managed and removed using the Clear Rules and Manage Rules features.
+
+Here is the Clear Rules part of the conditional formatting menu:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/23efa173-7e93-44e3-9e80-45ecd13b4feb)
+
+You can remove all the rules from a selected range of cells or from the entire spreadsheet using the Clear Rules menu options.
+
+## Conditional Formatting - Manage Rules Example
+
+You can also use the Manage Rules menu option to clear conditional formatting rules.
+
+Let's remove the Color Scale rule applied to all the Stat values:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/61070784-f53f-4636-9b51-9b26fb4593ea)
+
+1. Select the range `C2:H9`.
+
+2. Select the Manage Rules option from the Conditional Formatting menu 
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/76f4dbd1-eb8f-4552-94e9-842afdee85b7)
+ in the Home menu
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/74139f3f-a64a-4db3-97b5-289a0fcd7b57)
+
+This box will appear on the right-hand side of your spreadsheet:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/ef80d432-5f91-44ad-86af-26344179e5db)
+
+This will show all the active rules that are applied to the selected range.
+
+It will also indicate which cells the rule is applied to. Which, in this example, is `C2:H9`.
+
+Note: In the web browswer version of Excel, the only thing that can be managed is removing the rules.
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/022703fa-8487-497f-b599-2810353dc368)
+
+Clicking on the recycling bin icon will remove a particular rule.
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/570294a2-c5cd-4045-8b9c-c01b2f968292)
+
+Now, the cells no longer have conditional formatting.
+
+# Excel Charts
+
+## Excel Charts
+
+Charts are visual representations of data used to make it more understandable.
+
+Commonly used charts are:
+
+* Pie chart
+* Column chart
+* Line chart
+
+Different charts are used for different types of data.
+
+Note: Charts are also called graphs and visualizations.
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/74e97848-b409-4f96-bb05-929199e918b1)
+
+The chart above is a column chart representing the number of Pokemons in each generation.
+
+Note: In some cases the data has to be processed before plotted into a chart.
+
+Charts can easily be created in a few steps in Excel.
+
+## Creating a Chart in Excel
+
+Creating a chart, step by step:
+
+1. Select the range A1:A8
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/baf0e355-5a28-4384-8880-d87bea720210)
+
+2. Click on the Insert menu, then click on the Line menu (
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/03337dcd-f97b-4874-97ad-a5e3d5dca857)
+) and choose Line (
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/4931235c-240a-45b2-bfbf-cd24840bc7b4)
+) from the drop-down menu
+
+Note: This menu is accessed by [expanding the ribbon](https://www.w3schools.com/excel/excel_formatting.php).
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/1d51e3c5-1a77-495a-af73-9daa6b1ab9ad)
+
+You should now get this chart:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/dd967a28-ec17-40ad-a744-51844b255e62)
+
+Excellent! You have now created your first chart.
+
+Note: The cells 9 and 10 were not selected in the range, and therefore not included in the graph.
+
+## Creating Another Chart in Excel
+
+Lets compare the stats for the Pokemons; Charmander, Squirtle and Bulbasaur using a column chart.
+
+1. Select the range A1:G4
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/24fa523a-816c-4949-b38b-432fc1e7839d)
+
+Click on the insert menu, then click on the column menu (
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/78f95eb4-29c9-4e28-a2a0-197581bf866e)
+) and choose **Clustered Column** (
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/76c9f372-8cd0-4965-a72d-cae38ee2aca0)
+) from the drop-down menu
+
+Note: This menu is accessed by [expanding the ribbon](https://www.w3schools.com/excel/excel_formatting.php).
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/e3475b2f-e6b3-4fcc-9b2a-67b1a190640c)
+
+
+You should now get this chart:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/6338a818-8bda-4c8c-a392-ce6a57d3f0d2)
+
+The chart gives a visual overview for the Pokemons stats.
+
+Charmander, represented by the orange bars, and has the highest speed. Squirtle, represented by the gray bars, has the highest defense.
+
+Note: The default chart title is "Chart Title". It can be changed. You will learn about [chart customization](https://www.w3schools.com/excel/excel_charts_customization.php) in a later chapter.
+
+### Excel Bar Charts
+
+#### Bar Charts
+
+Bar charts show the data as vertical bars.
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/1f9aac1b-173b-42a1-a2b2-053f14c219d7)
+
+The chart above represents the number of Pokemons in each generation.
+
+Similar to column charts, bar charts are suited for representing values of qualitative (categorical) data.
+
+Note: You can read more qualitative (categorical) data at [Statistics Data Types](https://www.w3schools.com/statistics/statistics_data_types.php).
+
+There are three different type of bar charts:
+
+* Clustered bar(
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/68a6e61e-a11a-461a-99dc-47accb030c1e)
+)
+* Stacked bar(
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/886386d1-b5bd-496b-92ac-f6d9c8f8310a)
+)
+* 100% stacked bar(
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/2c3240d7-4832-4248-9fa3-5958474568c2)
+)
+
+#### Clustered Bar Chart
+
