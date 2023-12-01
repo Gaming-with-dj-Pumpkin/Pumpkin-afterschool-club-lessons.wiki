@@ -3339,4 +3339,172 @@ Note: Eevees's Attack value is 55, but is not highlighted, since the rule does n
 
 Note: You can remove the Highlight Cell Rules with [Manage Rules](https://www.w3schools.com/excel/excel_cf_manage_rules.php).
 
+##### Highlight Cell Rule - Less Than Example (with Text)
+
+The "Less Than..." Highlight Cell Rule also works with text values.
+
+Excel will use alphabetical order (A-Z) to highlight the text values that starts with a letter that is earlier in the alphabet than the specified value
+
+In this example, the specified text value will be "Electric".
+
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/d809ab11-d83b-43cf-97a5-e2d619040b5a)
+
+You can [choose any range](https://www.w3schools.com/excel/excel_ranges.php) for where the Highlight Cell Rule should apply. It can be a a few cells, a single column, a single row, or a combination of multiple cells, rows and colums.
+
+Let's apply the rule to the Type 1 values.
+
+"Less Than..." Hightlight Cell Rule, step by step:
+
+1. Select the range B2:B8 for Type 1 values
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/df65ebf0-7d64-4ca6-95bc-c76c93caef26)
+
+
+2. Click on the Conditional Formatting icon 
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/ccb71575-9af5-402f-abe4-5ab72de0f850)
+ in the ribbon, from Home menu
+3. Select the Highlight Cell Rules from the drop-down menu
+4. Select the Less Than... from the menu
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/50e35e88-0cbe-46a2-aeb8-341d08867a1a)
+
+This will open a dialog box where you can specify the value and the appearance option.
+
+5. Enter `Electric` into the input field
+6. Select the appearance option "Yellow Fill with Dark Yellow Text" from the dropdown menu
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/7614320e-34dc-447c-98e5-2b6bb421548c)
+
+Now, the cells with text values earlier in the alphabet than "Electric" will be highlighted in yellow:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/c815ce81-2106-44b1-a858-783e3d9fa3a2)
+
+Nothing seems to have changed!
+
+Water starts with "W" and Normal starts with "N".
+
+"W"and "N" are all later in the alphabet than "E", which Electric starts with, so none of these are highlighted.
+
+Note: The specified value "Electric" itself is also not highlighted, because the rule only hightlights text values that are earlier in the alphabet.
+
+So, what about the rest of the letters in the text value?
+
+Let's see what happens if we add a fictional pokemon with a new Name and Type:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/a98c2ec0-4d39-4ab9-8c7e-f5ebefa98918)
+
+Notice that the fictional "Ficteon" has the type "Eclectic", which is highlighted.
+
+The Excel condition checks each letter in the specified text value from left to right.
+
+Because the "c" in "Eclectic" comes earlier in the alphabet than the "l" in "Electric", this is considered Less Than and is highlighted.
+
+### Excel HCR - Equal To
+
+#### Highlight Cell Rules - Equal To
+
+Highlight Cell Rules is a premade type of conditional formatting in Excel used to change the appearance of cells in a range based on your specified conditions.
+
+Equal To... is one of the options for the condition.
+
+Here is the Highlight Cell Rules part of the conditional formatting menu:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/fcbcc27e-05c9-4f86-8f0b-62159442cc9a)
+
+#### Highlight Cell Rule - Equal To Example (with Numbers)
+
+The "Equal To..." Highlight Cell Rule will highlight a cell with one of the appearance options based on the cell value being equal to your specified value.
+
+The specified value could be a particular number or particular text.
+
+In this example, the specified value will be "48".
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/75f9e610-c148-4100-92c2-4606a90f8eee)
+
+You can [choose any range](https://www.w3schools.com/excel/excel_ranges.php) for where the Highlight Cell Rule should apply. It can be a a few cells, a single column, a single row, or a combination of multiple cells, rows and colums.
+
+Let's apply the rule to all of the different stat values.
+
+"Equal To..." Hightlight Cell Rule, step by step:
+
+1. Select the range C2:H8 for all of the stat values
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/ecc00efe-cf30-401e-8b9e-328743f61d90)
+
+2. Click on the Conditional Formatting icon 
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/c1dec3e6-24fd-4093-8922-2d50f11be0e2)
+ in the ribbon, from Home menu
+3. Select the Highlight Cell Rules from the drop-down menu
+4. Select the Equal To... from the menu
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/40fbb805-fc74-4c12-81e3-9af0d0bcd9af)
+
+This will open a dialog box where you can specify the value and the appearance option.
+
+5. Enter 48 into the input field
+6. Select the appearance option "Yellow Fill with Dark Yellow Text" from the dropdown menu
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/27183592-79d9-43a4-a2ea-d3f2a440cb8f)
+
+Now, the cells with values equal to "48" will be highlighted in yellow:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/8b102694-50c8-412a-bda2-168b4a5a8a0e)
+
+All of Ditto's stat values are 48, so they are hightlighted.
+
+Note: You can remove the Highlight Cell Rules with [Manage Rules](https://www.w3schools.com/excel/excel_cf_manage_rules.php).
+
+#### Highlight Cell Rule - Equal To Example (with Text)
+
+The "Equal To..." Highlight Cell Rule also works with text values.
+
+In this example, the specified text value will be "Magikarp".
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/ebae6a81-9ad5-4495-a3a3-e46521a5bf97)
+
+You can [choose any range](https://www.w3schools.com/excel/excel_ranges.php) for where the Highlight Cell Rule should apply. It can be a a few cells, a single column, a single row, or a combination of multiple cells, rows and colums.
+
+Let's apply the rule to the Name values.
+
+"Equal To..." Hightlight Cell Rule, step by step:
+
+1. Select the range A2:A8 for Name values
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/136ac608-7549-4677-b9ac-1866ea63d8d9)
+
+2. Click on the Conditional Formatting icon 
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/12f3227a-f7b0-4b4c-ac1f-f7c8788ae8d9)
+ in the ribbon, from Home menu
+3. Select the Highlight Cell Rules from the drop-down menu
+4. Select the Equal To... from the menu
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/555d9726-2a33-4d93-b2db-d94612fd4734)
+
+This will open a dialog box where you can specify the value and the appearance option.
+
+5. Enter `Magikarp` into the input field
+6. Select the appearance option "Yellow Fill with Dark Yellow Text" from the dropdown menu
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/cfc29d67-94aa-4453-97b7-5346ca8761aa)
+
+Now, the cells with text values equal to "Magikarp" will be highlighted in yellow:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/9e0cd0c3-d587-40e2-8ccc-c78177d54f12)
+
+Note: The Equal To... Highlight Cell Rule will highlight cells that exactly matches the specified value.
+
+You can use the [Text That Contains](https://www.w3schools.com/excel/excel_cf_text_that_contains.php) rule for highlighting cells that have values with any part matching the specified value.
+
+### Excel HCR - Text That Contains
+
+#### Highlight Cell Rules - Text That Contains
+
+Highlight Cell Rules is a premade type of conditional formatting in Excel used to change the appearance of cells in a range based on your specified conditions.
+
+Text That Contains... is one of the options for the condition.
+
+Here is the Highlight Cell Rules part of the conditional formatting menu:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/92eb3d30-19f7-4257-bdc2-5c4f13fbeb36)
 
