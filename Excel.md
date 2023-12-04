@@ -4396,3 +4396,13 @@ There are three different type of bar charts:
 
 #### Clustered Bar Chart
 
+Clustered Bar charts are used when the value of data is important but the order is not.
+
+Example With One Data Column
+
+We want to find the number of generation 1 Pokemons with types "Grass", "Fire", "Water" and "Bug".
+
+You can copy the values to follow along:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/343ecbcb-0324-410a-a33f-b18c00f758f3)
+
