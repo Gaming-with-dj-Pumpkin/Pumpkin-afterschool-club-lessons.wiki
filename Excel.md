@@ -5159,3 +5159,218 @@ Let's compare the stats for Bulbasaur, Charmander and Squirtle.
 
 Copy the values to follow along:
 
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/9d32d5fb-d335-48da-8c5c-18955dc36746)
+
+1. Select the range `A1:G4`
+
+Note: This menu is accessed by [expanding the ribbon](https://www.w3schools.com/excel/excel_formatting.php).
+
+2. Click on the **Insert** menu, then click on the Other Charts menu (
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/badc6f0a-fc43-4a1d-949f-a47ddcf3bc09)
+) and choose **Radar** (
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/51926a67-24aa-456f-b073-bfa6f4f71809)
+) from the drop-down menu
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/b8511c3a-1342-4ca5-8f2d-8715876ade16)
+
+You should get the chart below:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/ebc667d4-eb90-4f3f-b572-a16f3d6143c7)
+
+The chart gives a visual overview for the Pokemon stats.
+
+Bulbasaur is shown in blue, Charmander in orange and Squirtle in gray.
+
+The chart shows that Charmander has the highest speed and lowest special defense. Squirtle has the highest defense and lowest special attack. The three Pokemon have similar HP and attack stats.
+
+### Radar With Markers
+
+Radar with Markers is similar to radar chart. The only difference is that the data points are highlighted with markers.
+
+Example
+
+Let's compare the stats for Bulbasaur evolutions to Ivysaur and Venusaur.
+
+Copy the values to follow along:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/19a039fe-5f20-462d-8a78-b8058fba0b42)
+
+1. Select the range `A1:G4`
+
+Note: This menu is accessed by [expanding the ribbon](https://www.w3schools.com/excel/excel_formatting.php).
+
+2. Click on the Insert menu, then click on the Other Charts menu (
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/6bf6d2c6-8d62-48c2-a089-1314a5d9a3d1)
+) and choose **Radar with Markers **(
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/183d1c9d-6469-483f-94c6-c180a61be815)
+) from the drop-down menu
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/371b9e87-f835-4cfe-b0ea-4f78286902a7)
+
+You should get the chart below:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/8f72881f-385f-483a-a970-c84ed6b9a967)
+
+The chart gives a visual overview for the Pokemon stats.
+
+Bulbasaur is shown in blue, Ivysaur in orange and Venusaur in gray.
+
+The chart shows that with each evolution, the stats increase in a similar manner.
+
+### Filled Radar
+
+Filled radar is similar to radar chart. The only difference is that inside the charts are filled with color.
+
+#### Example
+
+Let's compare the stats for Bulbasaur, Charmander and Squirtle.
+
+Copy the values to follow along:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/e5b32f02-ec3b-41e7-8eff-51fe5e344dd6)
+
+1. Select the range `A1:G4`
+
+Note: This menu is accessed by [expanding the ribbon](https://www.w3schools.com/excel/excel_formatting.php).
+
+2. Click on the Insert menu, then click on the Other Charts menu (
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/9fdd3aaf-4b9c-4894-83c7-701ddae8f0e6)
+) and choose **Radar** (
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/9bf9feee-a560-4a8e-aad8-e99d17d7c1a4)
+) from the drop-down menu
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/df2a9daa-03fa-4947-9ca5-77763acc5fbd)
+
+You should get the chart below:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/0428862a-2b2e-46b8-b5ee-c4ac1529153e)
+
+The chart gives a visual overview for the Pokemon stats.
+
+Bulbasaur is shown in blue, Charmander in orange and Squirtle in gray.
+
+The chart shows that Charmander has the highest speed.
+
+Note that since the charts are overshadowing each other, the chart cannot give any more information.
+
+`_**Caution:** It's better to avoid using filled radar charts with multiple data columns because some data columns can overshadow others._`
+
+#### Example (The Extreme Case)
+
+Let's compare the stats for Bulbasaur evolutions to Ivysaur and Venusaur.
+
+Copy the values to follow along:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/1856108d-a7e5-44ad-ae1c-57da0a04a6ca)
+
+1. Select the range `A1:G4`
+
+Note: This menu is accessed by [expanding the ribbon](https://www.w3schools.com/excel/excel_formatting.php).
+
+2. Click on the **Insert **menu, then click on the Other Charts menu (
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/4deb4af7-894f-43aa-8a11-f12205221e78)
+) and choose **Radar with Markers** (
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/691af666-deae-41f8-8c83-0bd9d31823d4)
+) from the drop-down menu
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/4b6d821e-64cd-42a3-bc02-fe08abadf3db)
+
+You should get the chart below:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/617211e4-b826-4a55-97c6-9a4704ef007a)
+
+In this chart, Venusaur, which is shown in gray, overshadows all the other Pokemon.
+
+The only information this chart gives is that Venusaur has larger or equal stat values than both Bulbasaur and Ivysaur.
+
+### Excel Chart Customization
+
+#### Chart Customization
+
+Charts in Excel can be customized.
+
+Customization can be helpful to make the data easier to understand. For example to highlight key points, give additional information and make it look better.
+
+Excel has many options for how to customize a chart. You will learn more about the different options in this chapter.
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/5159bb59-2dbb-4b83-bd02-bbb05d9f74f1)
+
+This doughnut chart shows the ratio of different Pokemon types in generations 1 and 2.
+
+The "Water" type, shown in gray has the most Pokemons in both generations. Then there are types "Bug", shown in yellow, "Grass", shown in blue and "Fire", shown in orange.
+
+Note: Different charts can be customized in different ways.
+
+#### Moving Charts
+
+Excel charts can be moved around the spreadsheet.
+
+How to move a chart, step by step:
+
+1. Select the chart by clicking on it.
+
+**Note:** Selecting a chart highlights its borders.
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/4701769c-ea8d-40d3-b4f7-7f2b8fc89416)
+
+2. Drag the chart and place it where you want
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/9901c5a1-c2b8-4083-90e4-db731c787654)
+
+#### Resizing Charts
+
+Excel charts can be resized.
+
+Resizing will scale all the elements in the chart except the text.
+
+How to resize a chart, step by step:
+
+1. Select the chart by clicking on it.
+
+2. Click and drag one of the 8 points shown on the chart border and drag them
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/a4ef68c6-39ea-44f8-a1f2-505cd3be0e46)
+
+**Note:** The arrows in the image above are pointing to where you can drag to resize the chart.
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/2b91abb6-530b-423c-84b8-361936bb504f)
+
+The chart is now resized. This can be done as many times as needed to get the right size.
+
+#### Changing The Chart Title
+
+The default chart title in Excel is "Chart Title". This is not informative. The title should describe the chart.
+
+Changing the title, step by step:
+
+1. Double click on the chart
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/e61d7a56-4513-4a54-85e6-232e29d56e5d)
+
+This opens up a menu on the right side of your screen.
+
+2. Find "Chart Title" text in the newly opened menu and change it
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/223b755a-fd8d-4abc-b6bd-58c6720f1f3d)
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/8eaeefbd-9f5e-456f-879c-c769aa0481e4)
+
+Now, the title has changed to "Pokemon Stats".
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/cb9e0056-072a-4ed7-b862-1bf3582854bc)
+
+**Note:** You can remove the chart title by clicking on it and pressing the Deletekey on your keyboard.
+
+#### Customization Options
+
+Charts can be customized in different ways, here are some elements you can change:
+
+* Legends
+* Axis
+* Data labels
+* Grid lines
+* Styling and formatting
+
+
+
+That is all it for lesson 3 aka Excel Data Analysis and that all the lessons for this Afterschool program and if you want to do the rest of the lessons that don't matter in this Afterschool Program visit this link [the rest of the Excel lessons](https://www.w3schools.com/excel/excel_table_pivot_intro.php)
