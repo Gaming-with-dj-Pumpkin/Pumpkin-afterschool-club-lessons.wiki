@@ -4979,4 +4979,183 @@ Copy the values to follow along:
 
 1. Select the range A1:D7 for labels and data
 
+Note: This menu is accessed by [expanding the ribbon](https://www.w3schools.com/excel/excel_formatting.php).
+
+2. Click on the Insert menu, then click on the Line menu (
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/91d32668-7ef3-4abc-9f2b-a3a56521337a)
+) and choose Stacked Line (
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/bac96025-b76f-4c19-81f3-3e232ef8f4c7)
+) from the drop-down menu
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/23931044-7b26-4a4d-a183-7568bba4af3d)
+
+You should get the chart below:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/a92291b0-5213-4787-a06a-6ddc7961e21a)
+
+The chart gives a visual overview for the average Pokemon stats over generations.
+
+The blue line shows the average HP, the orange line show the addition of average HP and Average attack. Finally, the gray line shows the sum of all the stats once all the average stats are added.
+
+This chart shows that 4th generation Pokemon have the highest stats on average.
+
+### Stacked Line with Markers
+
+Stacked line with markers highlights data points with markers on a stacked line chart.
+
+Example
+
+Let's see how the average stats add up across Pokemon generations
+
+Copy the values to follow along:
+
+Note: This data is rounded to one decimal.
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/1e5a8dff-7d93-4826-bab4-98af9648472c)
+
+1. Select the range A1:D7 for labels and data
+
+Note: This menu is accessed by [expanding the ribbon](https://www.w3schools.com/excel/excel_formatting.php).
+
+2. Click on the Insert menu, then click on the Line menu (
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/70beb01a-d02b-420e-a3fa-d756bfb8bc89)
+) and choose Stacked Line with Markers (
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/7a56c15b-b45b-4b0a-a4a5-32288b141d36)
+) from the drop-down menu
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/0e4eed93-a63c-4bfd-bfd2-82b9c3a6ebeb)
+
+You should get the chart below:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/c4f027ac-0736-4b4e-9414-164c9b7d63eb)
+
+The chart gives a visual overview for the average Pokemon stats over generations.
+
+The blue line shows the average HP, the orange line show the addition of average HP and Average attack. Finally, the gray line shows the sum of all the stats once all the average stats are added.
+
+This chart shows that 4th generation Pokemon have the highest stats on average.
+
+### Excel 100% Stacked Line Charts
+
+#### 100% Stacked Line
+
+100% Stacked Line charts show the proportion of contribution to trends in the data.
+
+This is done by scaling the lines so that the total is 100%.
+
+100% Stacked Line charts are used with data which can be placed in an order, from low to high.
+
+The charts are used when you have more than one data column which all add up to the total trend.
+
+Note: Data which can be placed in an order, from low to high, like numbers and letter grades from A to F are called ordinal data. You can read more about ordinal data at [Statistics - Measurement Levels.](https://www.w3schools.com/statistics/statistics_measurement_levels.php)
+
+#### Example
+
+Let's see how the average stats add up across Pokemon generations
+
+Copy the values to follow along:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/d65eb6c4-2f88-4d1d-9443-285597d02683)
+
+1. Select the range A1:D7 for labels and data
+
+Note: This menu is accessed by [expanding the ribbon](https://www.w3schools.com/excel/excel_formatting.php).
+
+2. Click on the Insert menu, then click on the Line menu (
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/67e23522-4e66-42b2-8221-84941951423e)
+) and choose **100% Stacked Line** (
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/861ce191-c7d2-42e3-9847-593f6e36c0a4)
+) from the drop-down menu
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/f26358c0-ba16-4d98-88a9-39d490595ff5)
+
+You should get the chart below:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/c385f85f-349f-4aac-9251-1cc6d6f6aee9)
+
+The chart gives a visual overview for the average Pokemon stats over generations.
+
+The blue line shows how much the average HP contribute to the overall. The orange line shows how much the average Attack contribute to the total and finally, the gray line shows all the sum of all the stats scaled to 100%.
+
+This chart shows that in the second generation, HP contributes more to the overall compared to other generations.
+
+### 100% Stacked Line with Markers
+
+100% stacked line with markers highlights data points with markers on a 100% stacked line chart.
+
+#### Example
+
+Let's see how the average stats add up across Pokemon generations
+
+Copy the values to follow along:
+
+Note: This data is rounded to one decimal.
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/40513220-a3a7-4393-b762-46ee33026567)
+
+1. Select the range A1:D7 for labels and data
+
+Note: This menu is accessed by [expanding the ribbon](https://www.w3schools.com/excel/excel_formatting.php).
+
+2. Click on the Insert menu, then click on the Line menu (
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/db44f06d-61f1-49ca-bedc-dd1e4ba1ae8a)
+) and choose 100% Stacked Line with Markers (
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/ac8a4189-84d3-493e-b33d-84b76a77711e)
+) from the drop-down menu
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/35dd087f-bcde-497e-81f4-24fd09787745)
+
+You should get the chart below:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/5ddf5627-89a0-4d17-950d-4b5a5ddc34d3)
+
+The chart gives a visual overview for the average Pokemon stats over generations.
+
+The blue line shows how much the average HP contribute to the overall. The line orange line shows how much the average Attack contribute to the total and finally, the gray line shows all the sum of all the stats scaled to 100%.
+
+This chart shows that in the 2nd generation, HP contributes more to the overall compared to other generations.
+
+### Excel Radar Charts
+
+#### Radar Charts
+
+Radar charts show multivariate data as values relative to a center point.
+
+Note: Multivariate data has more than one variables. For example, a dataset containing age and height is multivariate because it has two variables.
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/1da2e80c-e7bf-4284-850f-2e0bff401174)
+
+Radar charts can only show data that can be ordered from low to high.
+
+Note: Data which can be placed in an order, from low to high, like numbers and letter grades from A to F are called ordinal data. You can read more about ordinal data at [Statistics - Measurement Levels.](https://www.w3schools.com/statistics/statistics_measurement_levels.php)
+
+Radar charts are suited for showing similarities and outliers in the data.
+
+Note: An outlier is a data point that has unusually large/small values compared to the rest of the data.
+
+Excel has three types of radar charts:
+
+* Radar (
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/d5b847c6-2253-424c-ac06-cef7ccb4a2b1)
+)
+* Radar with markers (
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/3e4ff64b-fa55-443d-8c8d-8de699fc893c)
+)
+* Filled radar (
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/7549a067-bfbb-4746-a1e4-f052034d9355)
+)
+
+Note: Radar chart is also known as web chart, spider chart and star chart.
+
+#### Radar
+
+Radar charts show data as as vertices on a polygon.
+
+The relevant distance from the center of the polygon shows the value of the data point.
+
+Example
+
+Let's compare the stats for Bulbasaur, Charmander and Squirtle.
+
+Copy the values to follow along:
 
