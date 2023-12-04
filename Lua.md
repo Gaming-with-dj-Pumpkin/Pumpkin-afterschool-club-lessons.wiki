@@ -1,8 +1,8 @@
 Welcome to Lua programming lessons 
 
-you always have to start with Print."Hello world"
-
 # 1 – Getting Started
+
+you always have to start with `Print."Hello world"`
 
 To keep with the tradition, our first program in Lua just prints "Hello World":
 
