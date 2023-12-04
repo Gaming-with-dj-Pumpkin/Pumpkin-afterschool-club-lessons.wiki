@@ -4975,5 +4975,8 @@ Let's see how the average stats add up across Pokemon generations
 
 Copy the values to follow along:
 
-![Uploading image.png…]()
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/b4f82f4c-7382-4a16-9934-53b157b21386)
+
+1. Select the range A1:D7 for labels and data
+
 
