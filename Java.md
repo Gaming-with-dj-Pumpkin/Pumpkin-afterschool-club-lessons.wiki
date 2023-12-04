@@ -167,3 +167,25 @@ You should also note that each code statement must end with a semicolon (`;`).
 
 # Java Output / Print
 
+## Print Text
+
+You learned from the previous chapter that you can use the `println()` method to output values or print text in Java:
+
+Example
+
+`System.out.println("Hello World!");`
+
+You can add as many println() methods as you want. Note that it will add a new line for each method:
+
+Example
+
+`System.out.println("Hello World!");`
+`System.out.println("I am learning Java.");`
+`System.out.println("It is awesome!");`
+
+## Double Quotes
+
+When you are working with text, it must be wrapped inside double quotations marks "".
+
+If you forget the double quotes, an error occurs:
+
