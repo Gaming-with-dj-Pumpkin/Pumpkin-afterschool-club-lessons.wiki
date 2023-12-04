@@ -4406,3 +4406,574 @@ You can copy the values to follow along:
 
 ![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/343ecbcb-0324-410a-a33f-b18c00f758f3)
 
+1. Select the range A1:B5
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/d4d82697-48aa-41a5-8b18-937d617240e8)
+
+2. Click on the insert menu, then click on the bar menu (
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/ea467b40-854b-4f3d-bb50-449ddaa554a8)
+) and choose Clustered Bar (
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/6f838fb2-3246-4ebc-a9a5-b2676bbc27f0)
+) from the drop-down menu
+
+Note: This menu is accessed by [expanding the ribbon](https://www.w3schools.com/excel/excel_formatting.php).
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/5918514e-0211-4f9b-8eb6-3d52d3cc342b)
+
+**Well Done!** Following the steps above will give you the chart below.
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/cdd0e69f-ef5f-491e-9d99-f604e9754248)
+
+The chart gives a visual overview for the "Grass", "Fire", "Water" and "Bug" type Pokemons in generation 1.
+
+Type "Water" has the most Pokemons in the first generation.
+
+#### Example With Two Data Columns
+
+Now let's do the same for generation 2 Pokemons and compare the results with the last example.
+
+1. Select the range A1:C5
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/31f4c7ca-1f19-48c6-b547-a38b74f7c5d7)
+
+Click on the insert menu, then click on the bar menu (
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/272df4f4-4154-4b0e-918e-4bfb1dfca0b8)
+) and choose Clustered Bar (
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/9660dbcc-7903-4738-aae9-871fa88bb5a1)
+) from the drop-down menu
+
+Note: This menu is accessed by [expanding the ribbon](https://www.w3schools.com/excel/excel_formatting.php).
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/f159b42a-910b-460d-9d23-de0930c68327)
+
+You should get the chart below:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/dab70fac-4856-4a11-bfda-b7113ea49e73)
+
+The chart gives a visual overview for the "Grass", "Fire", "Water" and "Bug" type Pokemons in generation 1 and 2.
+
+Generation 1 is shown in blue and generation 2 is shown in orange.
+
+Type "Water" has the most Pokemons in both generations
+
+Also, all the types in generation 2 have less members than generation 1.
+
+### Excel Stacked Bar Charts
+
+#### Stacked Bar Chart
+
+Stacked bar charts are used to highlights the total amount of contribution for each category.
+
+This is done by stacking the bars at the end of each other.
+
+The charts are used when you have more than one data column.
+
+Example
+
+We want to find out the total number of generation 1 and 2 Pokemons in each of these type 1 categories: "Grass", "Fire", "Water" and "Bug".
+
+You can copy the values to follow along:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/0bc70445-f29f-4828-9b56-c2272f792847)
+
+1. Select the range A1:C5
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/90451569-f787-40d6-b070-bd38ebb16c80)
+
+2. Click on the insert menu, then click on the bar menu (
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/f9a4e8cd-fff6-4cfb-aa34-9e06a55015d9)
+) and choose Stacked Bar (
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/0daa665d-03f0-44f7-96f9-94c404793d17)
+) from the drop-down menu
+
+Note: This menu is accessed by [expanding the ribbon](https://www.w3schools.com/excel/excel_formatting.php).
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/38130160-0dc8-4f4d-a92e-67404db55462)
+
+Following the steps above, you will get the following chart:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/21b44697-5f88-43d8-87a2-c18625e3072d)
+
+The chart gives a visual overview for the total number of "Grass", "Fire", "Water" and "Bug" type Pokemons in both generation 1 and 2.
+
+Generation 1 Pokemons are shown in blue and generation 2 Pokemons are shown in orange.
+
+This chart shows that "Water" type Pokemons are the most common and "Fire" type Pokemons are the least common.
+
+#### 100% Stacked Bar Chart
+
+100% Stacked Bar is used to highlights the proportion of contribution for each data column in a category.
+
+This is done by scaling the total value of each category in a stacked bar chart to 100.
+
+The charts are used when you have more than one data column.
+
+#### Example
+
+We want to find out the proportion of Pokemon types "Grass", "Fire", "Water" and "Bug" in generation 1 and 2.
+
+You can copy the values to follow along:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/c930c667-bc19-4e91-8b6e-098ace599cc9)
+
+1. Select the range A1:C5
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/6da11257-0bc1-45a3-9a1a-0ebb261141be)
+
+2. Click on the insert menu, then click on the bar menu (
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/c4171071-0a2d-472f-bb4e-c72ae084a888)
+) and choose 100% Stacked Bar (
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/a67b7cae-f238-4cc8-84d3-fd93ce8fd01c)
+) from the drop-down menu
+
+Note: This menu is accessed by [expanding the ribbon](https://www.w3schools.com/excel/excel_formatting.php).
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/55bb857f-4d7b-4054-bf5e-eadd7effd6a8)
+
+Following the steps above, you will get the following chart:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/907d566f-23a1-43f1-98da-4681cfbd1075)
+
+The chart gives a visual overview for the proportion of "Grass", "Fire", "Water" and "Bug" type Pokemons in both generation 1 and 2.
+
+Generation 1 Pokemons are shown in blue and generation 2 Pokemons are shown in orange.
+
+This chart shows that more than half of Pokemons are in generation 1.
+
+### Excel Column Charts
+
+#### Column Charts
+
+Column charts show the data as vertical bars.
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/e7ffcbff-b1e0-4052-a29f-d5ae7bd66923)
+
+Column charts are suited for representing values of qualitative (categorical) data.
+
+Note: You can read more qualitative (categorical) data at [Statistics Data Types](https://www.w3schools.com/statistics/statistics_data_types.php).
+
+Excel has three different types of column charts:
+
+* Clustered column(
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/2c28ba56-7880-48fa-b997-a0477a62a106)
+)
+* Stacked column(
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/6606e49f-2c99-4726-8cff-a4c49a5a64fc)
+)
+* 100% Stacked column(
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/219e0547-4f9c-4f15-a0ed-651005f9d3a1)
+)
+
+#### Clustered Column Chart
+
+Clustered Column charts are used when the value of data is important but the order is not.
+
+##### Example With One Data Column
+We want to find the number of generation 1 Pokemons with types "Grass", "Fire", "Water" and "Bug".
+
+You can copy the values to follow along:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/82aa9f04-a24a-4bea-a792-4e20bd566c69)
+
+1. Select the range A1:B5
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/e3fba20c-d2d2-4ac4-ac17-ed8db039f4d6)
+
+2. Click on the insert menu, then click on the column menu () and choose Clustered Column () from the drop-down menu
+
+Note: This menu is accessed by [expanding the ribbon](https://www.w3schools.com/excel/excel_formatting.php).
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/5bbe6e55-4e96-4280-bd2d-704fd31ab4db)
+
+Nicely Done! Following the steps above will give you the chart below.
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/1bbb3e3c-8f5c-419e-833d-de11a74e9e1f)
+
+The chart gives a visual overview for the "Grass", "Fire", "Water" and "Bug" type Pokemons in generation 1.
+
+Type "Water" has the most Pokemons in the first generation.
+
+##### Example With Two Data Columns
+
+Now let's do the same for generation 2 Pokemons and compare the results with the last example.
+
+1. Select the range A1:C5
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/9b699753-3804-4cfb-bc6e-5d1e622abe66)
+
+Click on the insert menu, then click on the column menu (
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/79fc193e-ef4d-48ef-b039-354a5aec752e)
+) and choose Clustered Column (
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/981e7336-5ff7-4e04-b5c3-9229e0041c88)
+) from the drop-down menu
+
+Note: This menu is accessed by [expanding the ribbon](https://www.w3schools.com/excel/excel_formatting.php).
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/c8361a8f-89e2-4cff-8764-f6db485a3831)
+
+You should get the chart below:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/ef380ea8-9766-46a0-9519-e9cc90753262)
+
+The chart gives a visual overview for the "Grass", "Fire", "Water" and "Bug" type Pokemons in generation 1 and 2.
+
+Generation 1 is shown in blue and generation 2 is shown in orange.
+
+Type "Water" has the most Pokemons in both generations
+
+Also, there are more Pokemons in generation 1 than 2.
+
+### Excel Stacked Column Charts
+
+#### Stacked Column Chart
+
+Stacked Column charts are used to highlights the total amount of contribution for each category.
+
+This is done by stacking columns on top of each other.
+
+The charts are used when you have more than one data column.
+
+Example
+
+We want to find out the total number of generation 1 and 2 Pokemons in each of these type 1 categories: "Grass", "Fire", "Water" and "Bug".
+
+You can copy the values to follow along:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/573b292f-56b0-43f7-a0d1-a44ac11ba0b7)
+
+1. Select the range A1:C5
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/951a0dec-0af3-412c-9e89-3f092d51afbe)
+
+2. Click on the insert menu, then click on the column menu (
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/857c8ceb-919a-4910-9747-39c96bb361bd)
+) and choose Clustered Column (
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/62d415a1-f50a-4c31-85e0-e1ce905c6c60)
+) from the drop-down menu
+
+Note: This menu is accessed by [expanding the ribbon](https://www.w3schools.com/excel/excel_formatting.php).
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/51ce54f6-3a71-4b58-a8c4-bec636cf9925)
+
+Following the steps above, you will get the following chart:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/4ce6c9fd-cd16-40f5-a7de-3cb1676ad38d)
+
+The chart gives a visual overview for the total number of "Grass", "Fire", "Water" and "Bug" type Pokemons in both generation 1 and 2.
+
+Generation 1 Pokemons are shown in blue and generation 2 Pokemons are shown in orange.
+
+This chart shows that "Water" type Pokemons are the most common and "Fire" type Pokemons are the least common.
+
+### 100% Stacked Column Chart
+
+100% Stacked Column is used to highlights the proportion of contribution for each data column in a category.
+
+This is done by scaling the total value of each category in a stacked column chart to 100.
+
+The charts are used when you have more than one data column.
+
+#### Example
+
+We want to find out the proportion of Pokemon types "Grass", "Fire", "Water" and "Bug" in generation 1 and 2.
+
+You can copy the values to follow along:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/322d53e7-c479-46d8-9b65-50a34c397b64)
+
+1. Select the range A1:C5
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/26be0c2a-2e91-43b3-b3e4-320e37025356)
+
+Click on the insert menu, then click on the column menu (
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/104a40af-eb23-443b-b4b2-afbdbf2732cf)
+) and choose Clustered Column (
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/3547d34f-aafd-47be-bced-cb3229e4118c)
+) from the drop-down menu
+
+Note: This menu is accessed by [expanding the ribbon](https://www.w3schools.com/excel/excel_formatting.php).
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/9d1801ba-aaf7-4b09-a20b-482399745368)
+
+Following the steps above, you will get the following chart:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/a6221aeb-f360-45cf-bfb3-fed306425893)
+
+The chart gives a visual overview for the proportion of "Grass", "Fire", "Water" and "Bug" type Pokemons in both generation 1 and 2.
+
+Generation 1 Pokemons are shown in blue and generation 2 Pokemons are shown in orange.
+
+This chart shows that more than half of Pokemons are in generation 1.
+
+### Excel Pie Charts
+
+#### Pie Charts
+
+Pie charts arrange the data as slices in a circle.
+
+Pie charts are used for representing values of qualitative (categorical) data.
+
+Pie charts show the contribution of each category to the total.
+
+Note: You can read more about qualitative (categorical) data at [Statistics Data Types](https://www.w3schools.com/statistics/statistics_data_types.php).
+
+Excel has two types of pie charts:
+
+* 2-D pie (
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/cab5b7aa-4045-4e28-b663-cdc5c2171a20)
+)
+* Doughnut (
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/6782803b-1ae0-44de-ad9c-dd303d867f36)
+)
+
+#### 2-D Pie Chart
+
+Pie charts arrange the data as slices in a circle.
+
+2-D pie charts are used when you only have one data column.
+
+Example
+
+Showing the proportion of 1st generation Grass, Fire, Water, and Bug type Pokemon.
+
+You can copy the values to follow along:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/67f8d63e-71fe-4b16-b327-d608b50d0a99)
+
+1. Select the range A1:B5
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/8c3e5a50-ba37-4450-9361-1a37d0589a61)
+
+2. Click on the Insert menu, then click on the Pie menu (
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/e4380742-3b9e-42bc-99d9-22522868a6c8)
+) and choose Pie (
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/f89c662e-f5c4-4c23-bd33-674a2924841a)
+) from the drop-down menu
+
+Note: This menu is accessed by [expanding the ribbon](https://www.w3schools.com/excel/excel_formatting.php).
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/f4fd0b97-c16f-4602-8bbe-91a68fe9389c)
+
+You should get the chart below:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/e0c18aae-ba1c-40a3-8259-ab3eff64842f)
+
+The chart gives a visual overview of the number of 1st generation Grass, Fire, Water and Bug type Pokemon.
+
+Type "Grass" is shown in blue, "Fire" in orange, "Water" in gray and "Bug" in yellow.
+
+Type "Water" has the most Pokemon in the first generation.
+
+Note: The chart can be customized by adding labels. This can make it easier to understand the differences between categories.
+
+### Doughnut Chart
+
+Doughnut charts arrange the data as slices in a circle with hollow center.
+
+Doughnut charts are often used when you have more than one data column.
+
+Note: A doughnut chart with one data column shows the same information as a 2-D pie chart.
+
+Example
+
+We want to find the proportion of types "Grass", "Fire", "Water" and "Bug". in generation 1 Pokemon and compare it to the proportions in generation 2.
+
+You can copy the values to follow along:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/53c9791d-fc67-4e11-8b3e-2276b043eb82)
+
+1. Select the range A1:C5
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/50fcb82a-166e-4a0e-822e-ab8e64334ab6)
+
+2. Click on the Insert menu, then click on the Pie menu (
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/19d6a3a7-4599-49a0-936f-ac7549c615ab)
+) and choose Doughnut (
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/f953c878-71f0-4772-aa9a-23b2a3b88efd)
+) from the drop-down menu
+
+Note: This menu is accessed by [expanding the ribbon](https://www.w3schools.com/excel/excel_formatting.php).
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/725ec532-8829-40c0-9b34-0536dfa8658c)
+
+Following the steps above, you will get the following chart:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/b4998e26-9171-4ece-a6c0-eaaba91799e7)
+
+The chart gives a visual overview of the number of 1st and 2nd generation Grass, Fire, Water and Bug type Pokemon.
+
+Generation 1 Pokemon are shown in the inner circle and generation 2 Pokemon are shown in the outer circle.
+
+Type "Grass" is shown in blue, "Fire" in orange, "Water" in gray and "Bug" in yellow.
+
+This chart shows that "Water" type Pokemon are the most common in both generations.
+
+Note: The chart can be customized by adding labels. This can make it easier to understand the differences between different categories.
+
+_**Note:** Based on this chart, you cannot say which generation has more Pokemon._
+
+### Excel Line Charts
+
+#### Line Charts
+
+Line charts show the data as a continuous line.
+
+Line charts are typically used for showing trends over time.
+
+In Line charts, the horizontal axis typically represents time.
+
+Line charts are used with data which can be placed in an order, from low to high.
+
+Note: Data which can be placed in an order, from low to high, like numbers and letter grades from A to F are called ordinal data. You can read more about ordinal data at [Statistics - Measurement Levels.](https://www.w3schools.com/statistics/statistics_measurement_levels.php)
+
+Excel has six types of line charts:
+
+* Line (
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/bfcce4b3-af2c-4eca-9033-8645781eaf0e)
+)
+* Line with Markers (
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/908116cc-edec-49db-8896-4d46d55f0e30)
+)
+* Stacked Line (
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/e983fabd-96ff-4074-a161-707111e88144)
+)
+* Stacked Line with Markers (
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/3e012f4e-5839-4636-b8e1-775c9b2f02e0)
+)
+* 100% Stacked Line (
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/5cdffbeb-918e-4065-bd33-7493bdf0e78c)
+)
+* 100% Stacked Line with Markers (
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/8d1a4bd5-d825-4cf4-8ca1-8d71951ca44e)
+)
+
+#### Line
+
+Line charts are used for showing data ordered from low to high.
+
+#### Example
+
+Let's see the stats change for Bulbasaur evolutions.
+
+Copy the values to follow along:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/33be5654-6dee-4467-aec5-b7b49bd09fd9)
+
+1. Select the range A1:C4 for labels and data
+
+Note: This menu is accessed by [expanding the ribbon](https://www.w3schools.com/excel/excel_formatting.php).
+
+2. Click on the Insert menu, then click on the Line menu (
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/0e259a53-3d05-4466-a908-7da4295e54c6)
+) and choose Line (
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/6524b90e-b8c9-4904-b3d5-189a9a481351)
+) from the drop-down menu
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/ab28a0a6-de61-45c3-a47b-1661071ad40a)
+
+You should get the chart below:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/cbb37d79-4941-4a97-b46d-b1870e4cfe1c)
+
+The chart gives a visual overview for the Pokemon stats.
+
+Bulbasaur evolutions are shown on the horizontal axis.
+
+HP stat is shown in blue and Attack stat is shown in orange.
+
+The chart shows that with each evolution, the stats increase.
+
+Fantastic! Now let's plot more stats on the chart.
+
+1. Select the range A1:D4 for labels and data
+
+2. Click on the Insert menu, then click on Line menu (
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/f7e1dc2c-8003-41c0-bb60-67456da641c5)
+) and choose Line (
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/764efee7-be1d-41c8-a7b2-feedf208af32)
+) from the drop-down menu
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/8ba1415b-af89-430a-a396-35bb7cf31b8f)
+
+You should get the chart below:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/a14e272b-4b8e-4947-8cdf-1ae0b035994e)
+
+Wait a minute. Something doesn't seem right.
+
+Suddenly, Bulbasaur's evolutions are not shown on the horizontal axis. Instead, it is the stats.
+
+What's happening?
+
+Note: Excel checks the number of rows and columns included in the chart and automatically places the larger number on the horizontal axis.
+
+Luckily, there is a simple fix.
+
+Click on the the chart, then chick on the Chart tab and finally Click on Switch Row/Column.
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/604d5ac1-0d11-4737-9d82-a0be0e6f48a7)
+
+The outcome is this chart which has Bulbasaur evolutions on the horizontal axis.
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/a12cda81-5f79-4364-b98a-a4c05632eb00)
+
+### Line with Markers
+
+Line with markers highlights data points with markers on a line chart.
+
+Example
+
+Let's chart the average HP, Attack and Defense over all the Pokemon generations.
+
+Copy the values to follow along:
+
+Note: This data is rounded to one decimal.
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/b844f12a-7b4e-4d37-89d8-a1081c41c8d6)
+
+1. Select the range A1:D7 for labels and data
+
+Note: This menu is accessed by [expanding the ribbon](https://www.w3schools.com/excel/excel_formatting.php).
+
+2. Click on the Insert menu, then click on the Line menu (
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/11a2524b-202a-44b7-a4e7-ca64f77dbc17)
+) and choose Line with Markers (
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/1f421bfc-abc9-4eba-b715-2510d6b3095e)
+) from the drop-down menu
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/f3c9fdd1-6c82-4262-8e66-86d27b1a616c)
+
+You should get the chart below:
+
+![image](https://github.com/Gaming-with-dj-Pumpkin/Pumpkin-afterschool-club-lessons/assets/150399374/2e505355-3efe-485d-8a6f-b0b741fd8736)
+
+The chart gives a visual overview for average Pokemon stats over generations.
+
+Average HP is shown in blue, average attack is shown in orange and average defense is shown in gray.
+
+The horizontal axis shows the generations.
+
+This chart shows that the average of all stats in the 2nd generation is very close to each other and 5th generation Pokemon have on average the highest attack.
+
+### Excel Stacked Line Charts
+
+#### Stacked Line
+
+Stacked Line charts show the contribution to trends in the data.
+
+This is done by stacking lines on top of each other.
+
+Stacked Line charts are used with data which can be placed in an order, from low to high.
+
+The charts are used when you have more than one data column which all add up to the total trend.
+
+Note: Data which can be placed in an order, from low to high, like numbers and letter grades from A to F are called ordinal data. You can read more about ordinal data at [Statistics - Measurement Levels.](https://www.w3schools.com/statistics/statistics_measurement_levels.php)
+
+Example
+
+Let's see how the average stats add up across Pokemon generations
+
+Copy the values to follow along:
+
+![Uploading image.png…]()
+
