@@ -1094,3 +1094,221 @@ Other common escape sequences that are valid in Java are:
 
 # Java Math
 
+The Java Math class has many methods that allows you to perform mathematical tasks on numbers.
+
+## Math.max(x,y)
+
+The Math.max(x,y) method can be used to find the highest value of x and y:
+
+Example
+
+[Get your own Java Server](https://www.w3schools.com/java/java_server.asp)
+
+Math.max(5, 10);
+
+## Math.min(x,y)
+
+The Math.min(x,y) method can be used to find the lowest value of x and y:
+
+Example
+
+Math.min(5, 10);
+
+## Math.sqrt(x)
+
+The Math.sqrt(x) method returns the square root of x:
+
+Example
+
+Math.sqrt(64);
+
+## Math.abs(x)
+
+The Math.abs(x) method returns the absolute (positive) value of x:
+
+Example
+
+Math.abs(-4.7);
+
+## Random Numbers
+
+Math.random() returns a random number between 0.0 (inclusive), and 1.0 (exclusive):
+
+Example
+
+Math.random();
+
+To get more control over the random number, for example, if you only want a random number between 0 and 100, you can use the following formula:
+
+Example
+
+int randomNum = (int)(Math.random() * 101);  // 0 to 100
+
+## Complete Math Reference
+
+For a complete reference of Math methods, go to our [Java Math Methods Reference](https://www.w3schools.com/java/java_ref_math.asp).
+
+# Java Booleans
+
+Java Booleans
+Very often, in programming, you will need a data type that can only have one of two values, like:
+
+* YES / NO
+* ON / OFF
+* TRUE / FALSE
+
+For this, Java has a boolean data type, which can store true or false values.
+
+## Boolean Values
+
+A boolean type is declared with the boolean keyword and can only take the values true or false:
+
+Example
+
+[Get your own Java Server](https://www.w3schools.com/java/java_server.asp)
+
+boolean isJavaFun = true;
+
+boolean isFishTasty = false;
+
+System.out.println(isJavaFun);     // Outputs true
+
+System.out.println(isFishTasty);   // Outputs false
+
+However, it is more common to return boolean values from boolean expressions, for conditional testing (see below).
+
+## Boolean Expression
+
+A Boolean expression returns a boolean value: true or false.
+
+This is useful to build logic, and find answers.
+
+For example, you can use a [comparison operator](https://www.w3schools.com/java/java_operators.asp), such as the greater than (>) operator, to find out if an expression (or a variable) is true or false:
+
+Example
+
+int x = 10;
+
+int y = 9;
+
+System.out.println(x > y); // returns true, because 10 is higher than 9
+
+Or even easier:
+
+Example
+
+System.out.println(10 > 9); // returns true, because 10 is higher than 9
+
+In the examples below, we use the equal to (==) operator to evaluate an expression:
+
+Example
+
+int x = 10;
+
+System.out.println(x == 10); // returns true, because the value of x is equal to 10
+
+Example
+
+System.out.println(10 == 15); // returns false, because 10 is not equal to 15
+
+## Real Life Example
+
+Let's think of a "real life example" where we need to find out if a person is old enough to vote.
+
+In the example below, we use the >= comparison operator to find out if the age (25) is greater than OR equal to the voting age limit, which is set to 18:
+
+Example
+
+int myAge = 25;
+
+int votingAge = 18;
+
+System.out.println(myAge >= votingAge);
+
+Cool, right? An even better approach (since we are on a roll now), would be to wrap the code above in an if...else statement, so we can perform different actions depending on the result:
+
+Example
+
+Output "Old enough to vote!" if myAge is greater than or equal to 18. Otherwise output "Not old enough to vote.":
+
+int myAge = 25;
+
+int votingAge = 18;
+
+
+if (myAge >= votingAge) {
+
+  System.out.println("Old enough to vote!");
+
+} else {
+
+  System.out.println("Not old enough to vote.");
+
+}
+
+Booleans are the basis for all Java comparisons and conditions.
+
+You will learn more about [conditions (if...else)](https://www.w3schools.com/java/java_conditions.asp) in the next chapter.
+
+### Java If ... Else
+
+#### Java Conditions and If Statements
+
+You already know that Java supports the usual logical conditions from mathematics:
+
+* Less than: a < b
+* Less than or equal to: a <= b
+* Greater than: a > b
+* Greater than or equal to: a >= b
+* Equal to a == b
+* Not Equal to: a != b
+
+You can use these conditions to perform different actions for different decisions.
+
+Java has the following conditional statements:
+
+* Use if to specify a block of code to be executed, if a specified condition is true
+* Use else to specify a block of code to be executed, if the same condition is false
+* Use else if to specify a new condition to test, if the first condition is false
+* Use switch to specify many alternative blocks of code to be executed
+
+#### The if Statement
+
+Use the if statement to specify a block of Java code to be executed if a condition is true.
+
+Syntax
+
+[Get your own Java Server](https://www.w3schools.com/java/java_server.asp)
+
+`if (condition) {
+`
+  `// block of code to be executed if the condition is true
+`
+`}`
+
+Note that if is in lowercase letters. Uppercase letters (If or IF) will generate an error.
+
+In the example below, we test two values to find out if 20 is greater than 18. If the condition is true, print some text:
+
+if (20 > 18) {
+
+  System.out.println("20 is greater than 18");
+}
+
+We can also test variables:
+
+Example
+
+int x = 20;
+
+int y = 18;
+
+if (x > y) {
+
+  System.out.println("x is greater than y");
+}
+
+Example explained
+
+In the example above we use two variables, x and y, to test whether x is greater than y (using the > operator). As x is 20, and y is 18, and we know that 20 is greater than 18, we print to the screen that "x is greater than y".
+
