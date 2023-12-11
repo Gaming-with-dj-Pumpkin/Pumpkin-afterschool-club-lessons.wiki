@@ -759,3 +759,203 @@ public class Main {
 }
 
 # Java Operators
+
+## Java Operators
+
+Operators are used to perform operations on variables and values.
+
+In the example below, we use the + operator to add together two values:
+
+Example
+
+[Get your own Java Server](https://www.w3schools.com/java/java_server.asp)
+
+int x = 100 + 50;
+
+Although the + operator is often used to add together two values, like in the example above, it can also be used to add together a variable and a value, or a variable and another variable:
+
+Example
+
+int sum1 = 100 + 50;        // 150 (100 + 50)
+
+int sum2 = sum1 + 250;      // 400 (150 + 250)
+
+int sum3 = sum2 + sum2;     // 800 (400 + 400)
+
+Java divides the operators into the following groups:
+
+* Arithmetic operators
+* Assignment operators
+* Comparison operators
+* Logical operators
+* Bitwise operators
+
+## Arithmetic Operators
+
+Arithmetic operators are used to perform common mathematical operations.
+
+<html>
+<body>
+<!--StartFragment-->
+Operator | Name | Description | Example | Try it
+-- | -- | -- | -- | --
++ | Addition | Adds together two values | x + y | Try it »
+- | Subtraction | Subtracts one value from another | x - y | Try it »
+* | Multiplication | Multiplies two values | x * y | Try it »
+/ | Division | Divides one value by another | x / y | Try it »
+% | Modulus | Returns the division remainder | x % y | Try it »
+++ | Increment | Increases the value of a variable by 1 | ++x | Try it »
+-- | Decrement | Decreases the value of a variable by 1 | --x
+
+<!--EndFragment-->
+</body>
+</html>
+
+## Java Assignment Operators
+
+Assignment operators are used to assign values to variables.
+
+In the example below, we use the assignment operator (`=`) to assign the value 10 to a variable called x:
+
+Example
+
+int x = 10;
+
+The addition assignment operator (+=) adds a value to a variable:
+
+Example
+
+int x = 10;
+
+x += 5;
+
+A list of all assignment operators:
+
+<html>
+<body>
+<!--StartFragment-->
+Operator | Example | Same As | Try it
+-- | -- | -- | --
+= | x = 5 | x = 5 | Try it »
++= | x += 3 | x = x + 3 | Try it »
+-= | x -= 3 | x = x - 3 | Try it »
+*= | x *= 3 | x = x * 3 | Try it »
+/= | x /= 3 | x = x / 3 | Try it »
+%= | x %= 3 | x = x % 3 | Try it »
+&= | x &= 3 | x = x & 3 | Try it »
+\|= | x \|= 3 | x = x \| 3 | Try it »
+^= | x ^= 3 | x = x ^ 3 | Try it »
+>>= | x >>= 3 | x = x >> 3 | Try it »
+<<= | x <<= 3 | x = x << 3
+
+<!--EndFragment-->
+</body>
+</html>
+
+## Java Comparison Operators
+
+Comparison operators are used to compare two values (or variables). This is important in programming, because it helps us to find answers and make decisions.
+
+The return value of a comparison is either true or false. These values are known as Boolean values, and you will learn more about them in the [Booleans](https://www.w3schools.com/java/java_booleans.asp) and [If..Else](https://www.w3schools.com/java/java_conditions.asp) chapter.
+
+In the following example, we use the greater than operator (>) to find out if 5 is greater than 3:
+
+Example
+
+int x = 5;
+
+int y = 3;
+
+System.out.println(x > y); // returns true, because 5 is higher than 3
+
+<html>
+<body>
+<!--StartFragment-->
+Operator | Name | Example | Try it
+-- | -- | -- | --
+== | Equal to | x == y | Try it »
+!= | Not equal | x != y | Try it »
+> | Greater than | x > y | Try it »
+< | Less than | x < y | Try it »
+>= | Greater than or equal to | x >= y | Try it »
+<= | Less than or equal to | x <= y
+
+<!--EndFragment-->
+</body>
+</html>
+
+## Java Logical Operators
+
+You can also test for true or false values with logical operators.
+
+Logical operators are used to determine the logic between variables or values:
+
+<html>
+<body>
+<!--StartFragment-->
+Operator | Name | Description | Example | Try it
+-- | -- | -- | -- | --
+&& | Logical and | Returns true if both statements are true | x < 5 &&  x < 10 | Try it »
+\|\| | Logical or | Returns true if one of the statements is true | x < 5 \|\| x < 4 | Try it »
+! | Logical not | Reverse the result, returns false if the result is true | !(x < 5 && x < 10)
+
+<!--EndFragment-->
+</body>
+</html>
+
+# Java Strings
+
+## Java Strings
+
+Strings are used for storing text.
+
+A String variable contains a collection of characters surrounded by double quotes:
+
+Example[Get your own Java Server](https://www.w3schools.com/java/java_server.asp)
+
+Create a variable of type String and assign it a value:
+
+String greeting = "Hello";
+
+## String Length
+
+A String in Java is actually an object, which contain methods that can perform certain operations on strings. For example, the length of a string can be found with the length() method:
+
+Example
+
+String txt = "ABCDEFGHIJKLMNOPQRSTUVWXYZ";
+
+System.out.println("The length of the txt string is: " + txt.length());
+
+## More String Methods
+
+There are many string methods available, for example toUpperCase() and toLowerCase():
+
+Example
+
+String txt = "Hello World";
+
+System.out.println(txt.toUpperCase());   // Outputs "HELLO WORLD"
+
+System.out.println(txt.toLowerCase());   // Outputs "hello world"
+
+## Finding a Character in a String
+
+The indexOf() method returns the index (the position) of the first occurrence of a specified text in a string (including whitespace):
+
+Example
+
+String txt = "Please locate where 'locate' occurs!";
+
+System.out.println(txt.indexOf("locate")); // Outputs 7
+
+Java counts positions from zero.
+
+0 is the first position in a string, 1 is the second, 2 is the third ...
+
+## Complete String Reference
+
+For a complete reference of String methods, go to our [Java String Methods Reference](https://www.w3schools.com/java/java_ref_string.asp).
+
+The reference contains descriptions and examples of all string methods.
+
