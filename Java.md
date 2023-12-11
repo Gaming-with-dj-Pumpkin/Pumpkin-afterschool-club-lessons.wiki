@@ -651,3 +651,111 @@ Boolean values are mostly used for conditional testing.
 
 You will learn much more about [booleans](https://www.w3schools.com/java/java_booleans.asp) and [conditions](https://www.w3schools.com/java/java_conditions.asp) later in this tutorial.
 
+### Java Characters
+
+#### Characters
+
+The char data type is used to store a single character. The character must be surrounded by single quotes, like 'A' or 'c':
+
+Example
+
+[Get your own Java Server](https://www.w3schools.com/java/java_server.asp)
+
+char myGrade = 'B';
+
+System.out.println(myGrade);
+
+Alternatively, if you are familiar with ASCII values, you can use those to display certain characters:
+
+Example
+
+char myVar1 = 65, myVar2 = 66, myVar3 = 67;
+
+System.out.println(myVar1);
+
+System.out.println(myVar2);
+
+System.out.println(myVar3);
+
+Tip: A list of all ASCII values can be found in our [ASCII Table Reference](https://www.w3schools.com/charsets/ref_html_ascii.asp).
+
+#### Strings
+
+The `String` data type is used to store a sequence of characters (text). String values must be surrounded by double quotes:
+
+Example
+
+String greeting = "Hello World";
+
+System.out.println(greeting);
+
+The String type is so much used and integrated in Java, that some call it "the special **ninth** type".
+
+A String in Java is actually a non-primitive data type, because it refers to an object. The String object has methods that are used to perform certain operations on strings. **Don't worry if you don't understand the term "object" just yet**. We will learn more about strings and objects in a later chapter.
+
+### Java Non-Primitive Data Types
+
+#### Non-Primitive Data Types
+
+Non-primitive data types are called reference types because they refer to objects.
+
+The main difference between primitive and non-primitive data types are:
+
+* Primitive types are predefined (already defined) in Java. Non-primitive types are created by the programmer and is not defined by Java (except for `String`).
+* Non-primitive types can be used to call methods to perform certain operations, while primitive types cannot.
+* A primitive type has always a value, while non-primitive types can be `null`.
+* A primitive type starts with a lowercase letter, while non-primitive types starts with an uppercase letter.
+
+Examples of non-primitive types are [Strings](https://www.w3schools.com/java/java_strings.asp), [Arrays](https://www.w3schools.com/java/java_arrays.asp), [Classes, ](https://www.w3schools.com/java/java_classes.asp)[Interface](https://www.w3schools.com/java/java_interface.asp), etc. You will learn more about these in a later chapter.
+
+# Java Type Casting
+
+## Java Type Casting
+
+Type casting is when you assign a value of one primitive data type to another type.
+
+In Java, there are two types of casting:
+
+Widening Casting (automatically) - converting a smaller type to a larger type size
+
+`byte` -> `short `-> `char `-> `int `-> `long `-> `float `-> `double`
+
+Narrowing Casting (manually) - converting a larger type to a smaller size type
+
+`double `-> `float `-> `long `-> `int `-> `char `-> `short `-> `byte`
+
+## Widening Casting
+
+Widening casting is done automatically when passing a smaller size type to a larger size type:
+
+Example
+
+[Get your own Java Server](https://www.w3schools.com/java/java_server.asp)
+
+public class Main {
+  public static void main(String[] args) {
+    int myInt = 9;
+    double myDouble = myInt; // Automatic casting: int to double
+
+    System.out.println(myInt);      // Outputs 9
+    System.out.println(myDouble);   // Outputs 9.0
+  }
+}
+
+## Narrowing Casting
+
+Narrowing casting must be done manually by placing the type in parentheses in front of the value:
+
+Example
+
+public class Main {
+  public static void main(String[] args) {
+    double myDouble = 9.78d;
+    int myInt = (int) myDouble; // Manual casting: double to int
+
+    System.out.println(myDouble);   // Outputs 9.78
+    System.out.println(myInt);      // Outputs 9
+  }
+}
+
+# Java Operators
