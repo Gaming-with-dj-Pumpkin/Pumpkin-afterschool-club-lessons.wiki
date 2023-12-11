@@ -1481,3 +1481,96 @@ When a match is found, and the job is done, it's time for a break. There is no n
 
 A break can save a lot of execution time because it "ignores" the execution of all the rest of the code in the switch block.
 
+## The default Keyword
+
+The default keyword specifies some code to run if there is no case match:
+
+Example
+
+`int day = 4;`
+`switch (day) {`
+  `case 6:`
+    `System.out.println("Today is Saturday");`
+    `break;`
+  `case 7:`
+    `System.out.println("Today is Sunday");`
+    `break;`
+  `default:`
+    `System.out.println("Looking forward to the Weekend");`
+`}`
+`// Outputs "Looking forward to the Weekend"`
+ 
+
+Note that if the default statement is used as the last statement in a switch block, it does not need a break.
+
+# Java While Loop
+
+## Loops
+
+Loops can execute a block of code as long as a specified condition is reached.
+
+Loops are handy because they save time, reduce errors, and they make code more readable.
+
+## Java While Loop
+
+The while loop loops through a block of code as long as a specified condition is true:
+
+Syntax
+
+[Get your own Java Server](https://www.w3schools.com/java/java_server.asp)
+
+`while (condition) {`
+  `// code block to be executed`
+`}`
+
+In the example below, the code in the loop will run, over and over again, as long as a variable (i) is less than 5:
+
+Example
+
+`int i = 0;
+`
+`while (i < 5) {
+`
+  `System.out.println(i);
+`
+  `i++;
+`
+`}`
+
+Note: Do not forget to increase the variable used in the condition, otherwise the loop will never end!
+
+## The Do/While Loop
+
+The do/while loop is a variant of the while loop. This loop will execute the code block once, before checking if the condition is true, then it will repeat the loop as long as the condition is true.
+
+Syntax
+
+`do {`
+  `// code block to be executed`
+`}`
+`while (condition);`
+
+The example below uses a do/while loop. The loop will always be executed at least once, even if the condition is false, because the code block is executed before the condition is tested:
+
+Example
+
+`int i = 0;`
+`do {`
+  `System.out.println(i);`
+  `i++;`
+`}`
+`while (i < 5);`
+
+Do not forget to increase the variable used in the condition, otherwise the loop will never end!
+
+### Java For Loop
+
+#### Java For Loop
+
+When you know exactly how many times you want to loop through a block of code, use the for loop instead of a while loop:
+
+Syntax[Get your own Java Server](https://www.w3schools.com/java/java_server.asp)
+for (statement 1; statement 2; statement 3) {
+  // code block to be executed
+}
+
