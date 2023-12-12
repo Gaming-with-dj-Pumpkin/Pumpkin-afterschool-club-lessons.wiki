@@ -9387,9 +9387,451 @@ When JavaScript tries to operate on a "wrong" data type, it will try to convert 
 
 The result is not always what you expect:
 
-5 + null    // returns 5         because null is converted to 0
-"5" + null  // returns "5null"   because null is converted to "null"
-"5" + 2     // returns "52"      because 2 is converted to "2"
-"5" - 2     // returns 3         because "5" is converted to 5
-"5" * "2"   // returns 10        because "5" and "2" are converted to 5 and 2
+`5 + null    // returns 5         because null is converted to 0`
 
+`"5" + null  // returns "5null"   because null is converted to "null"`
+
+`"5" + 2     // returns "52"      because 2 is converted to "2"`
+
+`"5" - 2     // returns 3         because "5" is converted to 5`
+
+`"5" * "2"   // returns 10        because "5" and "2" are converted to 5 and 2`
+
+## Automatic String Conversion
+
+JavaScript automatically calls the variable's toString() function when you try to "output" an object or a variable:
+
+document.getElementById("demo").innerHTML = myVar;
+
+// if myVar = {name:"Fjohn"}  // toString converts to "[object Object]"
+
+// if myVar = [1,2,3,4]       // toString converts to "1,2,3,4"
+
+// if myVar = new Date()      // toString converts to "Fri Jul 18 2014 09:08:55 GMT+0200"
+
+Numbers and booleans are also converted, but this is not very visible:
+
+// if myVar = 123             // toString converts to "123"
+
+// if myVar = true            // toString converts to "true"
+
+// if myVar = false           // toString converts to "false"
+
+## JavaScript Type Conversion Table
+
+This table shows the result of converting different JavaScript values to Number, String, and Boolean:
+
+<html>
+<body>
+<!--StartFragment--><div class="w3-responsive" style="box-sizing: inherit; display: block; overflow-x: auto; color: rgb(0, 0, 0); font-family: Verdana, sans-serif; font-size: 15px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial; margin: -16px 0px;">
+OriginalValue | Convertedto Number | Convertedto String | Convertedto Boolean | Try it
+-- | -- | -- | -- | --
+false | 0 | "false" | false | Try it »
+true | 1 | "true" | true | Try it »
+0 | 0 | "0" | false | Try it »
+1 | 1 | "1" | true | Try it »
+"0" | 0 | "0" | true | Try it »
+"000" | 0 | "000" | true | Try it »
+"1" | 1 | "1" | true | Try it »
+NaN | NaN | "NaN" | false | Try it »
+Infinity | Infinity | "Infinity" | true | Try it »
+-Infinity | -Infinity | "-Infinity" | true | Try it »
+"" | 0 | "" | false | Try it »
+"20" | 20 | "20" | true | Try it »
+"twenty" | NaN | "twenty" | true | Try it »
+[ ] | 0 | "" | true | Try it »
+[20] | 20 | "20" | true | Try it »
+[10,20] | NaN | "10,20" | true | Try it »
+["twenty"] | NaN | "twenty" | true | Try it »
+["ten","twenty"] | NaN | "ten,twenty" | true | Try it »
+function(){} | NaN | "function(){}" | true | Try it »
+{ } | NaN | "[object Object]" | true | Try it »
+null | 0 | "null" | false | Try it »
+undefined | NaN | "undefined" | false | Try it »
+
+</div><br class="Apple-interchange-newline"><!--EndFragment-->
+</body>
+</html>
+
+Values in quotes indicate string values.
+
+**Red values** indicate values (some) programmers might not expect.
+
+# JavaScript Bitwise Operations
+
+## JavaScript Bitwise Operators
+
+
+Operator	Name	Description
+
+&	AND	Sets each bit to 1 if both bits are 1
+
+|	OR	Sets each bit to 1 if one of two bits is 1
+
+^	XOR	Sets each bit to 1 if only one of two bits is 1
+
+~	NOT	Inverts all the bits
+
+<<	Zero fill left shift	Shifts left by pushing zeros in from the right and let the leftmost bits fall off
+
+>>	Signed right shift	Shifts right by pushing copies of the leftmost bit in from the left, and let the rightmost bits fall off
+
+>>>	Zero fill right shift	Shifts right by pushing zeros in from the left, and let the rightmost bits fall off
+
+
+Examples
+
+<html>
+<body>
+<!--StartFragment-->
+Operation | Result | Same as | Result
+-- | -- | -- | --
+5 & 1 | 1 | 0101 & 0001 | 0001
+5 \| 1 | 5 | 0101 \| 0001 | 0101
+~ 5 | 10 | ~0101 | 1010
+5 << 1 | 10 | 0101 << 1 | 1010
+5 ^ 1 | 4 | 0101 ^ 0001 | 0100
+5 >> 1 | 2 | 0101 >> 1 | 0010
+5 >>> 1 | 2 | 0101 >>> 1 | 0010
+
+<!--EndFragment-->
+</body>
+</html>
+
+## JavaScript Uses 32 bits Bitwise Operands
+
+JavaScript stores numbers as 64 bits floating point numbers, but all bitwise operations are performed on 32 bits binary numbers.
+
+Before a bitwise operation is performed, JavaScript converts numbers to 32 bits signed integers.
+
+After the bitwise operation is performed, the result is converted back to 64 bits JavaScript numbers.
+
+The examples above uses 4 bits unsigned binary numbers. Because of this ~ 5 returns 10.
+
+Since JavaScript uses 32 bits signed integers, it will not return 10. It will return -6.
+
+00000000000000000000000000000101 (5)
+
+11111111111111111111111111111010 (~5 = -6)
+
+A signed integer uses the leftmost bit as the minus sign.
+
+## JavaScript Bitwise AND
+
+When a bitwise AND is performed on a pair of bits, it returns 1 if both bits are 1.
+
+One bit example:
+
+<html>
+<body>
+<!--StartFragment--><div class="w3-half" style="box-sizing: inherit; float: left; width: 445.906px; padding: 0px 8px; color: rgb(0, 0, 0); font-family: Verdana, sans-serif; font-size: 15px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">
+Operation | Result
+-- | --
+0 & 0 | 0
+0 & 1 | 0
+1 & 0 | 0
+1 & 1 | 1
+
+</div><!--EndFragment-->
+</body>
+</html>
+
+## JavaScript Bitwise XOR
+
+When a bitwise XOR is performed on a pair of bits, it returns 1 if the bits are different:
+
+One bit example: 4 bits example:
+
+<html>
+<body>
+<!--StartFragment--><div class="w3-half" style="box-sizing: inherit; float: left; width: 445.906px; padding: 0px 8px; color: rgb(0, 0, 0); font-family: Verdana, sans-serif; font-size: 15px; font-style: normal; font-variant-ligatures: normal; font-variant-caps: normal; font-weight: 400; letter-spacing: normal; orphans: 2; text-align: start; text-indent: 0px; text-transform: none; widows: 2; word-spacing: 0px; -webkit-text-stroke-width: 0px; white-space: normal; background-color: rgb(255, 255, 255); text-decoration-thickness: initial; text-decoration-style: initial; text-decoration-color: initial;">
+Operation | Result
+-- | --
+0 ^ 0 | 0
+0 ^ 1 | 1
+1 ^ 0 | 1
+1 ^ 1 | 0
+
+</div><!--EndFragment-->
+</body>
+</html>
+
+## JavaScript Bitwise AND (&)
+
+Bitwise AND returns 1 only if both bits are 1:
+
+<html>
+<body>
+<!--StartFragment-->
+Decimal | Binary
+-- | --
+5 | 00000000000000000000000000000101
+1 | 00000000000000000000000000000001
+5 & 1 | 00000000000000000000000000000001 (1)
+
+<!--EndFragment-->
+</body>
+</html>
+
+Example
+
+let x = 5 & 1;
+
+## JavaScript Bitwise OR (|)
+
+Bitwise OR returns 1 if one of the bits is 1:
+
+<html>
+<body>
+<!--StartFragment-->
+Decimal | Binary
+-- | --
+5 | 00000000000000000000000000000101
+1 | 00000000000000000000000000000001
+5 \| 1 | 00000000000000000000000000000101 (5)
+
+<!--EndFragment-->
+</body>
+</html>
+
+Example
+
+let x = 5 | 1;
+
+## JavaScript Bitwise XOR (^)
+
+Bitwise XOR returns 1 if the bits are different:
+
+<html>
+<body>
+<!--StartFragment-->
+Decimal | Binary
+-- | --
+5 | 00000000000000000000000000000101
+1 | 00000000000000000000000000000001
+5 ^ 1 | 00000000000000000000000000000100 (4)
+
+<!--EndFragment-->
+</body>
+</html>
+
+Example
+
+let x = 5 ^ 1;
+
+## JavaScript Bitwise NOT (~)
+
+<html>
+<body>
+<!--StartFragment-->
+Decimal | Binary
+-- | --
+5 | 00000000000000000000000000000101
+~5 | 11111111111111111111111111111010 (-6)
+
+<!--EndFragment-->
+</body>
+</html>
+
+Example
+
+let x = ~5;
+
+## JavaScript (Zero Fill) Bitwise Left Shift (<<)
+
+This is a zero fill left shift. One or more zero bits are pushed in from the right, and the leftmost bits fall off:
+
+<html>
+<body>
+<!--StartFragment-->
+Decimal | Binary
+-- | --
+5 | 00000000000000000000000000000101
+5 << 1 | 00000000000000000000000000001010 (10)
+
+<!--EndFragment-->
+</body>
+</html>
+
+Example
+
+let x = 5 << 1;
+
+## JavaScript (Sign Preserving) Bitwise Right Shift (>>)
+
+This is a sign preserving right shift. Copies of the leftmost bit are pushed in from the left, and the rightmost bits fall off:
+
+<html>
+<body>
+<!--StartFragment-->
+Decimal | Binary
+-- | --
+-5 | 11111111111111111111111111111011
+-5 >> 1 | 11111111111111111111111111111101 (-3)
+
+<!--EndFragment-->
+</body>
+</html>
+
+Example
+
+let x = -5 >> 1;
+
+## JavaScript (Zero Fill) Right Shift (>>>)
+
+This is a zero fill right shift. One or more zero bits are pushed in from the left, and the rightmost bits fall off:
+
+<html>
+<body>
+<!--StartFragment-->
+Decimal | Binary
+-- | --
+5 | 00000000000000000000000000000101
+5 >>> 1 | 00000000000000000000000000000010 (2)
+
+<!--EndFragment-->
+</body>
+</html>
+
+Example
+
+let x = 5 >>> 1;
+
+## Binary Numbers
+
+Binary numbers with only one bit set are easy to understand:
+
+<html>
+<body>
+<!--StartFragment-->
+Binary Representation | Decimal value
+-- | --
+00000000000000000000000000000001 | 1
+00000000000000000000000000000010 | 2
+00000000000000000000000000000100 | 4
+00000000000000000000000000001000 | 8
+00000000000000000000000000010000 | 16
+00000000000000000000000000100000 | 32
+00000000000000000000000001000000 | 64
+
+<!--EndFragment-->
+</body>
+</html>
+
+Setting a few more bits reveals the binary pattern:
+
+<html>
+<body>
+<!--StartFragment-->
+Binary Representation | Decimal value
+-- | --
+00000000000000000000000000000101 | 5 (4 + 1)
+00000000000000000000000000001101 | 13 (8 + 4 + 1)
+00000000000000000000000000101101 | 45 (32 + 8 + 4 + 1)
+
+<!--EndFragment-->
+</body>
+</html>
+
+JavaScript binary numbers are stored in two's complement format.
+
+This means that a negative number is the bitwise NOT of the number plus 1:
+
+<html>
+<body>
+<!--StartFragment-->
+Binary Representation | Decimal value
+-- | --
+00000000000000000000000000000101 | 5
+11111111111111111111111111111011 | -5
+00000000000000000000000000000110 | 6
+11111111111111111111111111111010 | -6
+00000000000000000000000000101000 | 40
+11111111111111111111111111011000 | -40
+
+<!--EndFragment-->
+</body>
+</html>
+
+## **Joke:**
+There are only 10 types of people in the world: those who understand binary and those who don't.
+
+## Converting Decimal to Binary
+
+Example
+
+function dec2bin(dec){
+
+  return (dec >>> 0).toString(2);
+
+}
+
+
+## Converting Binary to Decimal
+
+Example
+
+function bin2dec(bin){
+
+  return parseInt(bin, 2).toString(10);
+
+}
+
+# JavaScript Regular Expressions
+
+A regular expression is a sequence of characters that forms a search pattern.
+
+The search pattern can be used for text search and text replace operations.
+
+## What Is a Regular Expression?
+
+A regular expression is a sequence of characters that forms a search pattern.
+
+When you search for data in a text, you can use this search pattern to describe what you are searching for.
+
+A regular expression can be a single character, or a more complicated pattern.
+
+Regular expressions can be used to perform all types of text search and text replace operations.
+
+Syntax
+
+_/pattern/modifiers;_
+
+Example
+
+`/w3schools/i;`
+
+Example explained:
+
+**/w3schools/i**  is a regular expression.
+
+_**w3schools  **_is a pattern (to be used in a search).
+
+**_i_**  is a modifier (modifies the search to be case-insensitive).
+
+## Using String Methods
+
+In JavaScript, regular expressions are often used with the two string methods: search() and replace().
+
+The search() method uses an expression to search for a match, and returns the position of the match.
+
+The replace() method returns a modified string where the pattern is replaced.
+
+## Using String search() With a String
+
+The search() method searches a string for a specified value and returns the position of the match:
+
+Example
+
+Use a string to do a search for "W3schools" in a string:
+
+let text = "Visit W3Schools!";
+
+let n = text.search("W3Schools");
+
+The result in n will be:
+
+
+6
+
+## Using String search() With a Regular Expression
