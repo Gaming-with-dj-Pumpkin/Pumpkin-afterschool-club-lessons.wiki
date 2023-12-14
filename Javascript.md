@@ -9835,3 +9835,157 @@ The result in n will be:
 6
 
 ## Using String search() With a Regular Expression
+
+Example
+
+Use a regular expression to do a case-insensitive search for "w3schools" in a string:
+
+let text = "Visit W3Schools";
+
+let n = text.search(/w3schools/i);
+
+The result in n will be:
+
+6
+
+## Using String replace() With a String
+
+The replace() method replaces a specified value with another value in a string:
+
+let text = "Visit Microsoft!";
+
+let result = text.replace("Microsoft", "W3Schools");
+
+## Use String replace() With a Regular Expression
+
+Example
+
+Use a case insensitive regular expression to replace Microsoft with W3Schools in a string:
+
+let text = "Visit Microsoft!";
+
+let result = text.replace(/microsoft/i, "W3Schools");
+
+The result in res will be:
+
+Visit W3Schools!
+
+## Did You Notice?
+
+Regular expression arguments (instead of string arguments) can be used in the methods above.
+
+Regular expressions can make your search much more powerful (case insensitive for example).
+
+## Regular Expression Modifiers
+
+Modifiers can be used to perform case-insensitive more global searches:
+
+<html>
+<body>
+<!--StartFragment-->
+Modifier | Description | Try it
+-- | -- | --
+i | Perform case-insensitive matching | Try it »
+g | Perform a global match (find all matches rather than stopping after the first match) | Try it »
+m | Perform multiline matching | Try it »
+
+<br class="Apple-interchange-newline"><!--EndFragment-->
+</body>
+</html>
+
+## Regular Expression Patterns
+
+Brackets are used to find a range of characters:
+
+<html>
+<body>
+<!--StartFragment-->
+Expression | Description | Try it
+-- | -- | --
+[abc] | Find any of the characters between the brackets | Try it »
+[0-9] | Find any of the digits between the brackets | Try it »
+(x\|y) | Find any of the alternatives separated with \|
+
+<!--EndFragment-->
+</body>
+</html>
+
+**Metacharacters **are characters with a special meaning:
+
+<html>
+<body>
+<!--StartFragment-->
+Metacharacter | Description | Try it
+-- | -- | --
+\d | Find a digit | Try it »
+\s | Find a whitespace character | Try it »
+\b | Find a match at the beginning of a word like this: \bWORD, or at the end of a word like this: WORD\b | Try it »Try it »
+\uxxxx | Find the Unicode character specified by the hexadecimal number xxxx
+
+<!--EndFragment-->
+</body>
+</html>
+
+**Quantifiers** define quantities:
+
+<html>
+<body>
+<!--StartFragment-->
+Quantifier | Description | Try it
+-- | -- | --
+n+ | Matches any string that contains at least one n | Try it »
+n* | Matches any string that contains zero or more occurrences of n | Try it »
+n? | Matches any string that contains zero or one occurrences of n
+
+<!--EndFragment-->
+</body>
+</html>
+
+## Using the RegExp Object
+
+In JavaScript, the RegExp object is a regular expression object with predefined properties and methods.
+
+## Using test()
+
+The `test()` method is a RegExp expression method.
+
+It searches a string for a pattern, and returns true or false, depending on the result.
+
+The following example searches a string for the character "e":
+
+Example
+
+const pattern = /e/;
+
+pattern.test("The best things in life are free!");
+
+Since there is an "e" in the string, the output of the code above will be:
+
+true
+
+You don't have to put the regular expression in a variable first. The two lines above can be shortened to one:
+
+/e/.test("The best things in life are free!");
+
+## Using exec()
+
+The exec() method is a RegExp expression method.
+
+It searches a string for a specified pattern, and returns the found text as an object.
+
+If no match is found, it returns an empty (null) object.
+
+The following example searches a string for the character "e":
+
+Example
+
+/e/.exec("The best things in life are free!");
+
+## Complete RegExp Reference
+
+For a complete reference, go to our [Complete JavaScript RegExp Reference](https://www.w3schools.com/jsref/jsref_obj_regexp.asp).
+
+The reference contains descriptions and examples of all RegExp properties and methods.
+
+# JavaScript Operator Precedence
+
