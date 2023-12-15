@@ -569,3 +569,38 @@ _`SELECT * FROM Customers`_
 
 _`WHERE NOT Country = 'Germany' AND NOT Country = 'USA';`_
 
+# MySQL ORDER BY Keyword
+
+## The MySQL ORDER BY Keyword
+
+The `ORDER` BY keyword is used to sort the result-set in ascending or descending order.
+
+The `ORDER` BY keyword sorts the records in ascending order by default. To sort the records in descending order, use the DESC keyword.
+
+## ORDER BY Syntax
+
+`_SELECT column1, column2, ..._`
+
+`_FROM table_name_`
+
+`_ORDER BY column1, column2, ... ASC|DESC;_`
+
+## Demo Database
+
+Below is a selection from the "Customers" table in the Northwind sample database:
+
+<html>
+<body>
+<!--StartFragment-->
+CustomerID | CustomerName | ContactName | Address | City | PostalCode | Country
+-- | -- | -- | -- | -- | -- | --
+1 | Alfreds Futterkiste | Maria Anders | Obere Str. 57 | Berlin | 12209 | Germany
+2 | Ana Trujillo Emparedados y helados | Ana Trujillo | Avda. de la Constitución 2222 | México D.F. | 05021 | Mexico
+3 | Antonio Moreno Taquería | Antonio Moreno | Mataderos 2312 | México D.F. | 05023 | Mexico
+4 | Around the Horn | Thomas Hardy | 120 Hanover Sq. | London | WA1 1DP | UK
+5 | Berglunds snabbköp | Christina Berglund | Berguvsvägen 8 | Luleå | S-958 22 | Sweden
+
+<!--EndFragment-->
+</body>
+</html>
+
