@@ -10,3 +10,7 @@ and visit our No more Smoking website to learn how to quit and stop smoking at [
 
 And visit our Depressions destroyer to learn how to Destroy Depression and not become depression at  [Depression destroyer](https://sites.google.com/view/depressions-destroyers/home) 
 
+and meet us on YouTube at [Gaming with dj pumpkin](https://www.youtube.com/@gamingwithdjpumpkin9793/featured)
+and at [Gaming with dj pumpkin22](https://www.youtube.com/@gamingwithdjpumpkin22/videos)
+
+
